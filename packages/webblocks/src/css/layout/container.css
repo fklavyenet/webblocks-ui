@@ -27,21 +27,34 @@
 .wb-section-lg { padding-block: calc(var(--wb-s12) * 2); }
 
 /* ── Stack — vertical spacing ─────────────────────────────── */
-/* Children spaced vertically; no margin on last child */
+/* Space rendered flex items; hidden inputs and panels do not create gaps. */
 
 .wb-stack {
+  --wb-stack-gap: var(--wb-s4);
   display: flex;
   flex-direction: column;
 }
 
-.wb-stack > * + * { margin-top: var(--wb-s4); }
+/* Explicit gap utilities and component gaps retain precedence, regardless of
+   build order. Reset the default on each stack so nested stacks do not inherit
+   their parent's size. */
+:where(.wb-stack) { gap: var(--wb-stack-gap); }
 
-.wb-stack-1 > * + * { margin-top: var(--wb-s1); }
-.wb-stack-2 > * + * { margin-top: var(--wb-s2); }
-.wb-stack-3 > * + * { margin-top: var(--wb-s3); }
-.wb-stack-4 > * + * { margin-top: var(--wb-s4); }
-.wb-stack-6 > * + * { margin-top: var(--wb-s6); }
-.wb-stack-8 > * + * { margin-top: var(--wb-s8); }
+.wb-stack-1 { --wb-stack-gap: var(--wb-s1); }
+.wb-stack-2 { --wb-stack-gap: var(--wb-s2); }
+.wb-stack-3 { --wb-stack-gap: var(--wb-s3); }
+.wb-stack-4 { --wb-stack-gap: var(--wb-s4); }
+.wb-stack-6 { --wb-stack-gap: var(--wb-s6); }
+.wb-stack-8 { --wb-stack-gap: var(--wb-s8); }
+
+/* Preserve the supported block-flow shorthand without making cards, tabs and
+   other existing roots flex containers. New stacks include the base class. */
+.wb-stack-1:where(:not(.wb-stack)) > * + * { margin-top: var(--wb-s1); }
+.wb-stack-2:where(:not(.wb-stack)) > * + * { margin-top: var(--wb-s2); }
+.wb-stack-3:where(:not(.wb-stack)) > * + * { margin-top: var(--wb-s3); }
+.wb-stack-4:where(:not(.wb-stack)) > * + * { margin-top: var(--wb-s4); }
+.wb-stack-6:where(:not(.wb-stack)) > * + * { margin-top: var(--wb-s6); }
+.wb-stack-8:where(:not(.wb-stack)) > * + * { margin-top: var(--wb-s8); }
 
 /* ── Cluster — horizontal wrapping flex ───────────────────── */
 

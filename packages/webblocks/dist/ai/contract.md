@@ -1,6 +1,6 @@
 # WebBlocks UI AI Contract
 
-Version: v2.42.0
+Version: v2.42.1
 
 This is the canonical downstream AI usage contract for WebBlocks UI. Downstream projects should reference the copy shipped with the pinned WebBlocks UI release.
 
@@ -32,6 +32,7 @@ When a question requires deeper source inspection, use this priority order:
 - Use `wb-slider` for media/content carousel sections such as hero sliders, split sections, and contained sliders.
 - Use `wb-card` as the only generic framed content surface.
 - Compose layout with shipped helpers such as `wb-stack`, `wb-cluster`, `wb-split`, `wb-grid`, and `wb-grid-auto` before adding project-specific CSS.
+- `wb-stack` uses a flex gap; add `wb-stack-1/2/3/4/6/8` for its size. Explicit `wb-gap-*` utilities win and do not add a second spacing layer. Hidden inputs and non-rendered children create no gaps. Child margins remain additive; use nested stacks for deliberate larger intervals. Existing size-only roots retain their block-flow margin spacing for compatibility; include the base class in new stacks.
 
 ## Admin List Contract
 

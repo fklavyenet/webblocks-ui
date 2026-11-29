@@ -2430,6 +2430,31 @@ Shipped primitives:
 - split: `wb-split`
 - grid primitives: `wb-grid`, `wb-grid-2`, `wb-grid-3`, `wb-grid-4`, `wb-grid-auto`, `wb-grid-auto-sm`, `wb-grid-auto-lg`
 
+#### Stack spacing and compatibility
+
+Use `wb-stack` with an optional `wb-stack-1/2/3/4/6/8` size. The base is a
+column flex container with a default `--wb-s4` gap. Only in-flow rendered items
+participate: hidden inputs, `[hidden]`, and `display: none` panels create no
+leading, trailing, or intermediate spacing. `visibility: hidden` still reserves
+its normal layout space. Nested stacks reset to their own default size.
+
+An explicit `wb-gap-*` utility (including `wb-gap-0`) or a component's own gap
+takes precedence over the stack default and size. Do not add sibling margins
+to reproduce the same spacing. Previously, `wb-stack wb-gap-*` accidentally
+combined the utility gap with a default sibling margin; it now uses one gap.
+Authored child margins remain intact and add to that gap. Replace an intentional
+larger interval with nested stacks rather than relying on margin replacement.
+
+The existing size-only form, such as `wb-card-body wb-stack-4`, keeps its block
+flow and margin spacing for compatibility. It does not become a flex container.
+Use the base `wb-stack` in new markup; migrate size-only roots deliberately when
+their children and component layout have been reviewed.
+
+Open `tests/stack.html` through a local server in an existing browser session to
+run the dependency-free layout regression fixture against the built stylesheet.
+The fixture reports individual checks and a terminal pass/fail summary; it does
+not launch a browser.
+
 ### Navbar
 
 ```html

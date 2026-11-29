@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.42.1] — 2026-11-29
+
+### Fixed
+- Space `wb-stack` children with one flex gap so hidden inputs and panels do not offset visible controls.
+- Preserve size-only stack layouts, explicit gap utilities, component gaps and independent nested stack sizes.
+- Add dependency-free browser regressions for stack sizes, density settings, hidden children and existing spacing combinations.
+
 ## [2.42.0] — 2026-11-28
 
 ### Added
