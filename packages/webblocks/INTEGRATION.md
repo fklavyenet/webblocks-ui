@@ -77,6 +77,63 @@ Use [`../../PATTERNS.md`](../../PATTERNS.md) to choose a canonical auth, dashboa
 - build order is strict: foundation -> base -> UI primitive source files -> layouts -> patterns -> utilities
 - if you modify source CSS, JS, or icons in this package, rebuild `dist/` with `./build.sh`
 
+### Table layout, column widths and text overflow
+
+The default `wb-table` remains a full-width native table with automatic layout.
+Existing headers, body wrapping, key/action columns and `wb-table-break` keep
+their behavior. All options below are CSS-only and opt-in.
+
+| Option | Placement and behavior |
+| --- | --- |
+| `wb-table-fixed` | On `table.wb-table`: use native `table-layout: fixed`. Widths come from `colgroup`, then first-row cells; unspecified columns share the remaining space. Without widths, columns share it equally. |
+| `wb-table-col` | On `col`, `th` or `td`: set `--wb-table-col-width` to a CSS length or percentage, e.g. `9rem` or `25%`. Prefer `colgroup` for a whole column. In fixed layout, cell widths must be in the first row. |
+| `wb-table-fit` | On `th`/`td` in automatic layout: keep a column compact and its text unbroken, like a short ID, status or date. Put it on the header and relevant body cells. |
+| `wb-table-wrap-text` | On `th`/`td`: allow wrapping, including inside an unbroken URL/hash. Overrides the default unbroken header and compact-cell text behavior. |
+| `wb-table-nowrap` | On `th`/`td`: keep text on one line without clipping it. The wrapper can scroll. The existing `wb-nowrap` utility is also supported. |
+| `wb-table-truncate` | On a text-only child such as `span`: single-line ellipsis within an allocated width. Use fixed layout for predictable sizing. Never apply it to a cell, sort button or action container. |
+
+Automatic layout treats explicit widths as sizing hints; content can require
+more space. Fixed layout does not measure body content to determine widths.
+In that mode, `wb-table-fit`, `wb-table-key` and `wb-table-actions` stop applying
+their intrinsic width hints, but retain existing text and control behavior. Assign enough width
+through `colgroup` for their complete labels and controls. A first-row cell
+using `wb-table-col` and the width variable also works with these classes.
+Leave at least one content column unspecified to absorb the remaining space.
+Native tables do not provide a flex ratio API or grid-style min/max guarantees.
+
+```html
+<div class="wb-table-wrap">
+  <table class="wb-table wb-table-fixed" style="min-width: 32rem">
+    <caption>Documents</caption>
+    <colgroup>
+      <col>
+      <col class="wb-table-col" style="--wb-table-col-width: 25%">
+      <col class="wb-table-col" style="--wb-table-col-width: 8rem">
+    </colgroup>
+    <thead><tr>
+      <th scope="col">Document</th><th scope="col">Status</th><th scope="col">Actions</th>
+    </tr></thead>
+    <tbody><tr>
+      <td><span class="wb-table-truncate">Annual planning and delivery report</span></td>
+      <td class="wb-table-nowrap">Published</td>
+      <td class="wb-table-actions"><a class="wb-action-link" href="/documents/annual-report">Open report</a></td>
+    </tr></tbody>
+  </table>
+</div>
+```
+
+Choose one text policy per cell. Layout and width classes never automatically
+clip content. Truncation needs a constrained width; in automatic layout it may
+still widen the column. Keep the complete text in the DOM and provide a visible,
+keyboard-accessible route to the full value, such as the example's Open report
+link. Do not rely on `title` alone. Do not truncate keys or row actions.
+For narrow fixed tables, allocate readable column widths and, when needed,
+a host-owned table `min-width`; keep `wb-table-wrap` as the scrolling surface.
+Do not use cell clipping to hide a control that does not fit.
+
+See the [live examples](../../docs/primitives.html#table-layout) and the
+dependency-free [browser checks](tests/table-layout.html).
+
 ### Intrinsic table key columns
 
 For semantic tables whose row headers act as compact keys, add `wb-table-key` to

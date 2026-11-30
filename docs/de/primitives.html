@@ -68,6 +68,7 @@
               <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#actions-and-signals">Aktionen und Signale</a></li>
               <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#forms">Formulare</a></li>
               <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#surfaces-and-display">Surfaces und Darstellung</a></li>
+              <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#table-layout">Tabellenlayout und Textüberlauf</a></li>
               <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#editorial-body-copy">Redaktioneller Fließtext</a></li>
               <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#marker-lists">Listen mit Aufzählungszeichen</a></li>
               <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#pagination-and-context">Pagination und Kontext</a></li>
@@ -473,6 +474,56 @@
                   </table>
                 </div>
                 <p class="wb-text-sm wb-text-muted wb-m-0"><a href="../../playground/">Im Playground öffnen</a>, wenn du diese Primitives zu einem echten Snippet kombinieren willst, bevor du sie in eine vollständige Seite einbaust. Nutze <code>td.wb-table-actions</code> sowohl für einen einzelnen Aktionslink bzw. -button als auch für gruppierte Zeilenaktionen, halte beide Muster standardmäßig linksbündig und geh davon aus, dass gruppierte Aktionen in der Tabellenzelle auf einer Zeile bleiben, sofern du dich nicht ausdrücklich für ein anderes Layout entscheidest. Reserviere <code>wb-text-end</code> für bewusst rechtsbündige Daten wie Summen, Preise oder Kennzahlen - nicht für Aktionszellen.</p>
+              </section>
+
+              <section class="wb-docs-section wb-docs-wide" id="table-layout">
+                <h2>Tabellenlayout und Textüberlauf</h2>
+                <p>Die automatische Breitenverteilung bleibt der Standard. Diese CSS-Optionen werden ausdrücklich aktiviert; ein festes Layout schneidet Inhalte nicht automatisch ab.</p>
+                <p>Setzen Sie <code>wb-table-fixed</code> auf die Tabelle. Verwenden Sie <code>wb-table-col</code> und <code>--wb-table-col-width</code> auf <code>col</code>-Elementen in einer <code>colgroup</code> oder auf Zellen der ersten Zeile. Längen und Prozentwerte sind möglich; Spalten ohne Breite teilen den verbleibenden Platz. Im automatischen Layout sind Breiten Hinweise, die der Inhalt überschreiten kann.</p>
+                <div class="wb-table-wrap">
+  <table class="wb-table wb-table-fixed" style="min-width: 32rem">
+    <caption>Dokumente mit zugewiesenen Spaltenbreiten</caption>
+    <colgroup>
+      <col>
+      <col class="wb-table-col" style="--wb-table-col-width: 25%">
+      <col class="wb-table-col" style="--wb-table-col-width: 8rem">
+    </colgroup>
+    <thead><tr><th scope="col">Dokument</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+    <tbody><tr>
+      <td><span class="wb-table-truncate">Jährlicher Planungs- und Lieferbericht mit Meilensteinen und Prüfnotizen</span></td>
+      <td class="wb-table-nowrap">Publiziert</td>
+      <td class="wb-table-actions"><a class="wb-action-link" href="#table-full-value">Voller Titel</a></td>
+    </tr></tbody>
+  </table>
+</div>
+                <details id="table-full-value"><summary>Vollständiger Dokumenttitel</summary><p>Jährlicher Planungs- und Lieferbericht mit Meilensteinen und Prüfnotizen</p></details>
+                <pre><code>&lt;div class=&quot;wb-table-wrap&quot;&gt;
+  &lt;table class=&quot;wb-table wb-table-fixed&quot; style=&quot;min-width: 32rem&quot;&gt;
+    &lt;caption&gt;Dokumente mit zugewiesenen Spaltenbreiten&lt;/caption&gt;
+    &lt;colgroup&gt;
+      &lt;col&gt;
+      &lt;col class=&quot;wb-table-col&quot; style=&quot;--wb-table-col-width: 25%&quot;&gt;
+      &lt;col class=&quot;wb-table-col&quot; style=&quot;--wb-table-col-width: 8rem&quot;&gt;
+    &lt;/colgroup&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Dokument&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Actions&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;&lt;tr&gt;
+      &lt;td&gt;&lt;span class=&quot;wb-table-truncate&quot;&gt;Jährlicher Planungs- und Lieferbericht mit Meilensteinen und Prüfnotizen&lt;/span&gt;&lt;/td&gt;
+      &lt;td class=&quot;wb-table-nowrap&quot;&gt;Publiziert&lt;/td&gt;
+      &lt;td class=&quot;wb-table-actions&quot;&gt;&lt;a class=&quot;wb-action-link&quot; href=&quot;#table-full-value&quot;&gt;Voller Titel&lt;/a&gt;&lt;/td&gt;
+    &lt;/tr&gt;&lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+&lt;details id=&quot;table-full-value&quot;&gt;&lt;summary&gt;Vollständiger Dokumenttitel&lt;/summary&gt;&lt;p&gt;Jährlicher Planungs- und Lieferbericht mit Meilensteinen und Prüfnotizen&lt;/p&gt;&lt;/details&gt;</code></pre>
+                <p>Verwenden Sie <code>wb-table-fit</code> auf Kopf- und Datenzellen für kompakte IDs, Datumswerte und Statusangaben im automatischen Layout. Das feste Layout entfernt den inhaltsbezogenen Breitenhinweis für fit-, key- und action-Zellen. Planen Sie ausreichend Breite für vollständige Beschriftungen und Bedienelemente ein.</p>
+                <div class="wb-table-wrap">
+                  <table class="wb-table">
+                    <caption>Automatisches Layout mit kompakter Statusspalte</caption>
+                    <thead><tr><th scope="col">Dokument</th><th scope="col" class="wb-table-fit">Status</th></tr></thead>
+                    <tbody><tr><td>Eine Inhaltsspalte kann den verbleibenden Platz nutzen, während eine kurze Statusspalte kompakt bleibt.</td><td class="wb-table-fit">Bereit</td></tr></tbody>
+                  </table>
+                </div>
+                <p>Mit <code>wb-table-wrap-text</code> auf einer Zelle werden auch lange technische Zeichenfolgen umgebrochen. <code>wb-table-nowrap</code> hält Text in einer Zeile. Für Auslassungspunkte setzen Sie <code>wb-table-truncate</code> auf ein reines Textelement innerhalb einer Zelle mit zugewiesener Breite. Behalten Sie den vollständigen Text im DOM und bieten Sie einen sichtbaren, per Tastatur erreichbaren Zugang; title allein reicht nicht aus. Schlüssel, Aktionen und Sortiersteuerungen dürfen nicht abgeschnitten werden.</p>
+                <p>Behalten Sie <code>wb-table-wrap</code> als Scrollfläche bei. Für lesbare Spalten auf schmalen Bildschirmen kann die Anwendung eine min-width für die feste Tabelle vorgeben. Umbruchklassen gehören auf Zellen, nicht auf col-Elemente. Siehe den <a href="../../packages/webblocks/INTEGRATION.md#table-layout-column-widths-and-text-overflow">vollständigen Vertrag</a>.</p>
               </section>
 
               <section class="wb-docs-section wb-docs-wide" id="table-sorting">

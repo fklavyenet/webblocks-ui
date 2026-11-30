@@ -72,6 +72,28 @@ search uses the search input's built-in clear control.
 - A detail page does not automatically need a description list. Choose by information relationships, not two-column appearance, borders or page name. Do not turn a real table into a description list for sizing or styling.
 - Legacy div/span-only detail lists retain their original v2 styling as deprecated compatibility support. Do not introduce or reproduce that anatomy in new or rewritten markup; migrate to semantic description lists or native tables when touching the host template. The three new presentations target native markup. CSS, ARIA roles and JavaScript do not repair semantics. Removing legacy support would require a future breaking release.
 
+## Table Sizing And Overflow
+
+- `wb-table` keeps automatic layout by default. Opt in to `wb-table-fixed` on
+  the table for native fixed layout; no JavaScript or new surface is needed.
+- Use `wb-table-col` with `--wb-table-col-width` (length or percentage) on
+  `col` inside `colgroup`, or a cell. Fixed layout uses col widths or first-row
+  cell widths; unspecified columns share the remaining space. Automatic widths
+  are hints that content may exceed, not strict min/max or flex constraints.
+- Use `wb-table-fit` on header/body cells for compact, unbroken automatic
+  columns. Fixed layout drops intrinsic width hints on fit/key/action cells;
+  explicitly allocate enough column width for their labels and controls.
+- Select one cell text policy: `wb-table-wrap-text` permits even machine-string
+  breaks; `wb-table-nowrap` keeps unbroken text without clipping. The existing
+  `wb-table-break` and `wb-nowrap` remain supported. Wrapping classes go on
+  cells, not on `col` elements.
+- `wb-table-truncate` belongs on a text-only child inside a constrained cell,
+  preferably in fixed layout. Keep full text in the DOM and provide a visible,
+  keyboard-accessible route to the complete value; `title` alone is insufficient.
+  Never clip cells, sort controls, keys or row actions. Sizing does not imply
+  truncation. Keep horizontal overflow inside `wb-table-wrap`; fixed tables may
+  need a host-owned `min-width` for readable narrow-screen columns.
+
 ## Table Sorting
 
 - Opt in with `table.wb-table[data-wb-table-sort="client|server"]`; sortable headers use `th[data-wb-sort="key"] > .wb-table-sort` with a native button, or a server-rendered link in server mode.

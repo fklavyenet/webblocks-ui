@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Table layout browser tests - WebBlocks UI</title>
+  <link id="table-styles" rel="stylesheet" href="../dist/webblocks-ui.css">
+  <script>
+    if (new URLSearchParams(location.search).get('css') === 'source') {
+      document.getElementById('table-styles').remove();
+      ['foundation/tokens', 'foundation/dark', 'foundation/reset', 'primitives/table', 'primitives/action-menu', 'utilities/helpers'].forEach(function (name) {
+        var link = document.createElement('link');
+        link.rel = 'stylesheet'; link.href = '../src/css/' + name + '.css'; document.head.appendChild(link);
+      });
+    }
+  </script>
+  <script src="../dist/webblocks-ui.js" defer></script>
+</head>
+<body>
+<main class="wb-container wb-stack-4">
+  <h1>Table layout browser tests</h1>
+  <p>Open this file in the existing browser. Default: built CSS. <a href="?css=source">Source CSS</a> · <a href="?css=dist">Built CSS</a>. No browser launcher or package installation is needed.</p>
+  <p id="summary" role="status">Waiting for layout tests.</p>
+  <ol id="results" class="wb-marker-list"></ol>
+  <h2>Visual overflow and keyboard check</h2>
+  <p>The long title is shortened visually. Full title opens the complete value with a native disclosure. The technical value wraps, Status stays on one line, and Actions remains visible. Inspect at narrow/wide widths and in light/dark mode.</p>
+  <div class="wb-table-wrap">
+    <table class="wb-table wb-table-fixed" style="min-width: 38rem">
+      <caption>Fixed columns with three text policies</caption>
+      <colgroup><col><col class="wb-table-col" style="--wb-table-col-width: 10rem"><col class="wb-table-col" style="--wb-table-col-width: 7rem"><col class="wb-table-col" style="--wb-table-col-width: 8rem"></colgroup>
+      <thead><tr><th scope="col">Document</th><th scope="col" class="wb-table-wrap-text">Technical value</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+      <tbody><tr><td><span class="wb-table-truncate">Annual planning and delivery report with milestones and review notes</span></td><td class="wb-table-wrap-text">northstar-studio-annual-planning-and-delivery-report-2026</td><td class="wb-table-nowrap">Published</td><td class="wb-table-actions"><a href="#full-value" class="wb-action-link">Full title</a></td></tr></tbody>
+    </table>
+  </div>
+  <details id="full-value"><summary>Complete document title</summary><p>Annual planning and delivery report with milestones and review notes</p></details>
+  <div id="fixtures" style="position: absolute; left: -10000px; top: 0; width: 640px; visibility: hidden"></div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var passed = 0, failed = 0;
+  var fixtures = document.getElementById('fixtures');
+  var longValue = 'northstarstudioannualplanninganddeliveryreport'.repeat(8);
+  function assert(value, message) { if (!value) throw new Error(message || 'Assertion failed'); }
+  function near(actual, expected, message) { assert(Math.abs(actual - expected) < 2, (message || 'Width') + ': ' + actual + ' vs ' + expected); }
+  function width(element) { return element.getBoundingClientRect().width; }
+  function style(element) { return getComputedStyle(element); }
+  function make(classes, head, body, cols, size) {
+    var wrap = document.createElement('div');
+    wrap.className = 'wb-table-wrap'; wrap.style.width = (size || 640) + 'px';
+    wrap.innerHTML = '<table class="wb-table ' + (classes || '') + '"><caption>Layout fixture</caption>' + (cols ? '<colgroup>' + cols + '</colgroup>' : '') + (head ? '<thead><tr>' + head + '</tr></thead>' : '') + '<tbody>' + body + '</tbody></table>';
+    fixtures.appendChild(wrap);
+    return wrap.querySelector('table');
+  }
+  function test(name, run) {
+    var item = document.createElement('li');
+    try { run(); passed++; item.textContent = 'PASS: ' + name; }
+    catch (cause) { failed++; item.textContent = 'FAIL: ' + name + ': ' + cause.message; }
+    document.getElementById('results').appendChild(item);
+    fixtures.querySelectorAll('[data-wb-table-sort]').forEach(function (table) { WBTableSort.destroy(table); });
+    fixtures.replaceChildren();
+    fixtures.removeAttribute('dir');
+    document.documentElement.setAttribute('data-mode', 'light');
+  }
+  window.addEventListener('load', function () {
+    test('Default layout, header and body text policies remain automatic and unclipped', function () {
+      var table = make('', '<th>Name</th><th>Status</th>', '<tr><td>Annual report</td><td>Ready</td></tr>');
+      assert(style(table).tableLayout === 'auto');
+      near(width(table), table.parentElement.clientWidth);
+      assert(style(table.rows[0].cells[0]).whiteSpace === 'nowrap');
+      var cell = table.tBodies[0].rows[0].cells[0];
+      assert(style(cell).whiteSpace === 'normal' && style(cell).overflowWrap === 'break-word');
+      assert(style(cell).overflow === 'visible' && style(cell).textOverflow === 'clip');
+    });
+    test('Default row headers, key widths and key nowrap remain compatible', function () {
+      var table = make('', '', '<tr><th scope="row" class="wb-table-key">Release channel</th><td>Stable</td></tr><tr><th scope="row">Version</th><td>2.42.1</td></tr>');
+      assert(style(table.rows[0].cells[0]).whiteSpace === 'nowrap');
+      assert(style(table.rows[1].cells[0]).whiteSpace === 'normal');
+      assert(width(table.rows[0].cells[0]) < width(table.rows[0].cells[1]));
+    });
+    test('Default actions and grouped controls remain compact and unbroken', function () {
+      var table = make('', '<th>Name</th><th>Actions</th>', '<tr><td>Annual report</td><td class="wb-table-actions"><div class="wb-action-group"><button type="button">Open</button><button type="button">Edit</button></div></td></tr>');
+      var actions = table.tBodies[0].rows[0].cells[1];
+      assert(style(actions).whiteSpace === 'normal' && style(actions).overflow === 'visible', 'Legacy cell text flow');
+      assert(style(actions.firstChild).flexWrap === 'nowrap');
+      assert(width(actions) < width(table.tBodies[0].rows[0].cells[0]));
+    });
+    test('Fixed layout shares unspecified columns equally and does not imply clipping', function () {
+      var table = make('wb-table-fixed', '<th>Name</th><th>Status</th><th>Actions</th>', '<tr><td>Report</td><td>Ready</td><td class="wb-table-actions">Open</td></tr>');
+      assert(style(table).tableLayout === 'fixed');
+      near(width(table.rows[0].cells[0]), width(table) / 3);
+      near(width(table.rows[0].cells[2]), width(table) / 3);
+      assert(style(table.rows[1].cells[0]).overflow === 'visible');
+    });
+    test('Fixed widths stay stable when later rows contain long content', function () {
+      var table = make('wb-table-fixed', '<th>Name</th><th>Status</th>', '<tr><td>Report</td><td>Ready</td></tr>');
+      var before = width(table.rows[0].cells[0]);
+      table.tBodies[0].insertRow().innerHTML = '<td>' + longValue + '</td><td>Pending</td>';
+      near(width(table.rows[0].cells[0]), before);
+    });
+    test('Colgroup accepts lengths and percentages, leaving remaining space to content', function () {
+      var table = make('wb-table-fixed', '<th>Name</th><th>Status</th><th>Actions</th>', '<tr><td>Report</td><td>Ready</td><td class="wb-table-actions">Open</td></tr>', '<col><col class="wb-table-col" style="--wb-table-col-width: 25%"><col class="wb-table-col" style="--wb-table-col-width: 8rem">');
+      var rem = parseFloat(style(document.documentElement).fontSize);
+      near(width(table.rows[0].cells[1]), width(table) / 4);
+      near(width(table.rows[0].cells[2]), rem * 8);
+      near(width(table.rows[0].cells[0]), width(table) * 0.75 - rem * 8);
+    });
+    test('First-row header width works without colgroup', function () {
+      var table = make('wb-table-fixed', '<th>Name</th><th class="wb-table-col" style="--wb-table-col-width: 160px">Status</th>', '<tr><td>Report</td><td>Ready</td></tr>');
+      near(width(table.rows[0].cells[1]), 160);
+    });
+    test('First-row data cell width works without a header', function () {
+      var table = make('wb-table-fixed', '', '<tr><td>Report</td><td class="wb-table-col" style="--wb-table-col-width: 160px">Ready</td></tr>');
+      near(width(table.rows[0].cells[1]), 160);
+    });
+    ['wb-table-fit', 'wb-table-key', 'wb-table-actions'].forEach(function (name) {
+      test('Fixed ' + name + ' drops its compact hint and honors an explicit first-row width', function () {
+        var table = make('wb-table-fixed', '<th class="' + name + '">Name</th><th>Status</th>', '<tr><td>Report</td><td>Ready</td></tr>');
+        near(width(table.rows[0].cells[0]), width(table) / 2);
+        var cell = table.rows[0].cells[0]; cell.classList.add('wb-table-col'); cell.style.setProperty('--wb-table-col-width', '180px');
+        near(width(cell), 180);
+      });
+    });
+    test('Generic fit cells stay content-sized in automatic layout', function () {
+      var table = make('', '<th>Name</th><th class="wb-table-fit">Status</th>', '<tr><td>Annual planning report</td><td class="wb-table-fit">Ready</td></tr>');
+      var cell = table.rows[1].cells[1];
+      assert(style(cell).whiteSpace === 'nowrap');
+      assert(width(cell) < width(table) / 3);
+    });
+    test('A fixed outer table does not reset a nested automatic key column', function () {
+      var table = make('wb-table-fixed', '', '<tr><td><table class="wb-table"><tbody><tr><th class="wb-table-key">Key</th><td>A value with context and explanation</td></tr></tbody></table></td></tr>');
+      var nested = table.querySelector('table');
+      assert(style(nested).tableLayout === 'auto');
+      assert(width(nested.rows[0].cells[0]) < width(nested) / 3);
+    });
+    test('Automatic colgroup width works with generic compact cells', function () {
+      var table = make('', '<th>Name</th><th class="wb-table-fit">Status</th>', '<tr><td>Report</td><td class="wb-table-fit">Ready</td></tr>', '<col><col class="wb-table-col" style="--wb-table-col-width: 200px">');
+      near(width(table.rows[0].cells[1]), 200);
+    });
+    test('Automatic layout treats a width as a hint when unbroken content needs more space', function () {
+      var table = make('', '<th>Name</th><th class="wb-table-col" style="--wb-table-col-width: 40px">Status</th>', '<tr><td>Report</td><td class="wb-table-nowrap">A long unbroken status label</td></tr>');
+      assert(width(table.rows[0].cells[1]) > 40);
+    });
+    test('Explicit cell width can override automatic fit hint', function () {
+      var table = make('', '<th>Name</th><th class="wb-table-fit wb-table-col" style="--wb-table-col-width: 200px">Status</th>', '<tr><td>Report</td><td class="wb-table-fit">Ready</td></tr>');
+      near(width(table.rows[0].cells[1]), 200);
+    });
+    test('Wrap breaks machine strings without widening a fixed column', function () {
+      var table = make('wb-table-fixed', '<th>Name</th><th>Status</th>', '<tr><td class="wb-table-wrap-text">' + longValue + '</td><td>Ready</td></tr>');
+      var cell = table.rows[1].cells[0];
+      assert(style(cell).whiteSpace === 'normal' && style(cell).overflowWrap === 'anywhere');
+      assert(cell.scrollWidth <= cell.clientWidth + 1);
+      assert(cell.clientHeight > 60);
+    });
+    test('Header wrap overrides both default and intrinsic key text policies', function () {
+      var table = make('wb-table-fixed', '<th class="wb-table-key wb-table-wrap-text">' + longValue + '</th><th>Status</th>', '<tr><td>Report</td><td>Ready</td></tr>');
+      var cell = table.rows[0].cells[0];
+      assert(style(cell).whiteSpace === 'normal' && style(cell).overflowWrap === 'anywhere');
+      assert(cell.scrollWidth <= cell.clientWidth + 1);
+    });
+    test('No-wrap preserves full text and never clips the cell', function () {
+      var table = make('wb-table-fixed', '<th>Name</th><th>Status</th>', '<tr><td class="wb-table-nowrap">' + longValue + '</td><td>Ready</td></tr>');
+      var cell = table.rows[1].cells[0];
+      assert(style(cell).whiteSpace === 'nowrap' && style(cell).overflowWrap === 'normal');
+      assert(style(cell).overflow === 'visible' && cell.scrollWidth > cell.clientWidth);
+    });
+    test('Ellipsis affects only the text child and preserves full text and action access', function () {
+      var table = make('wb-table-fixed', '<th>Name</th><th>Actions</th>', '<tr><td><span class="wb-table-truncate">' + longValue + '</span></td><td class="wb-table-actions"><a href="#full-value">Full title</a></td></tr>');
+      var cell = table.rows[1].cells[0], text = cell.firstChild, action = table.rows[1].cells[1];
+      assert(style(text).textOverflow === 'ellipsis' && style(text).overflow === 'hidden');
+      assert(text.scrollWidth > text.clientWidth && text.textContent === longValue);
+      assert(style(cell).overflow === 'visible' && style(action).overflow === 'visible');
+      assert(action.firstChild.tabIndex === 0);
+    });
+    test('Legacy break and nowrap utilities retain their behavior', function () {
+      var table = make('wb-table-break', '<th>Name</th><th>Status</th>', '<tr><td>' + longValue + '</td><td class="wb-nowrap">Ready now</td></tr>');
+      assert(style(table.rows[1].cells[0]).overflowWrap === 'anywhere');
+      assert(style(table.rows[1].cells[1]).whiteSpace === 'nowrap');
+    });
+    test('Small tables retain reduced padding with fixed layout', function () {
+      var normal = make('wb-table-fixed', '<th>Name</th>', '<tr><td>Report</td></tr>');
+      var small = make('wb-table-fixed wb-table-sm', '<th>Name</th>', '<tr><td>Report</td></tr>');
+      assert(parseFloat(style(small.rows[1].cells[0]).paddingTop) < parseFloat(style(normal.rows[1].cells[0]).paddingTop));
+    });
+    test('Fixed layout preserves native sortable controls and their complete labels', function () {
+      var table = make('wb-table-fixed wb-table-sm', '<th data-wb-sort="name"><button class="wb-table-sort">Document name</button></th><th>Actions</th>', '<tr><td>Birch</td><td class="wb-table-actions">Open</td></tr><tr><td>Atlas</td><td class="wb-table-actions">Open</td></tr>');
+      table.setAttribute('data-wb-table-sort', 'client'); WBTableSort.init(table);
+      var button = table.querySelector('button'); button.click();
+      assert(table.tBodies[0].rows[0].cells[0].textContent === 'Atlas');
+      assert(table.rows[0].cells[0].getAttribute('aria-sort') === 'ascending');
+      assert(style(button).overflow === 'visible' && button.textContent.indexOf('Document name') !== -1);
+    });
+    [320, 640, 960].forEach(function (size) {
+      test('Allocated columns and local horizontal scrolling at ' + size + 'px', function () {
+        var table = make('wb-table-fixed', '<th>Name</th><th>Status</th><th>Actions</th>', '<tr><td class="wb-table-wrap-text">' + longValue + '</td><td>Ready</td><td class="wb-table-actions">Open</td></tr>', '<col><col class="wb-table-col" style="--wb-table-col-width: 160px"><col class="wb-table-col" style="--wb-table-col-width: 160px">', size);
+        table.style.minWidth = '600px';
+        near(width(table.rows[0].cells[1]), 160);
+        assert(table.parentElement.scrollWidth >= Math.max(600, size - 2));
+        assert(style(table.parentElement).overflowX === 'auto');
+        if (size < 600) assert(table.parentElement.scrollWidth > table.parentElement.clientWidth);
+      });
+    });
+    test('RTL keeps allocated widths and reverses column placement natively', function () {
+      fixtures.dir = 'rtl';
+      var table = make('wb-table-fixed', '<th>Name</th><th>Status</th>', '<tr><td>Report</td><td>Ready</td></tr>', '<col><col class="wb-table-col" style="--wb-table-col-width: 160px">');
+      near(width(table.rows[0].cells[1]), 160);
+      assert(table.rows[0].cells[0].getBoundingClientRect().left > table.rows[0].cells[1].getBoundingClientRect().left);
+    });
+    test('Dark mode preserves layout and text policies', function () {
+      var table = make('wb-table-fixed', '<th>Name</th><th>Status</th>', '<tr><td class="wb-table-wrap-text">' + longValue + '</td><td class="wb-table-nowrap">Ready</td></tr>');
+      var before = width(table.rows[0].cells[0]); document.documentElement.setAttribute('data-mode', 'dark');
+      near(width(table.rows[0].cells[0]), before);
+      assert(style(table.rows[1].cells[0]).overflowWrap === 'anywhere');
+      assert(style(table.rows[1].cells[1]).whiteSpace === 'nowrap');
+    });
+    document.getElementById('summary').textContent = passed + ' passed, ' + failed + ' failed (' + (new URLSearchParams(location.search).get('css') === 'source' ? 'source' : 'built') + ' CSS).';
+    document.documentElement.dataset.testResult = failed ? 'failed' : 'passed';
+  });
+})();
+</script>
+</body>
+</html>

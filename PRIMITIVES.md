@@ -496,6 +496,18 @@ It is:
 - utility-supported for small adjustments
 - enforced by shipped source, not by invented examples
 
+## Table layout
+
+`wb-table` retains automatic native column sizing. Optional `wb-table-fixed`
+uses fixed layout; `wb-table-col` applies `--wb-table-col-width` on `col` or
+cells (first-row cells in fixed layout). `wb-table-fit` keeps automatic columns
+compact. Fixed tables need explicit widths for compact/key/action columns.
+Use `wb-table-wrap-text` or `wb-table-nowrap` on cells, or
+`wb-table-truncate` on a text-only child with a route to its full value.
+Sizing never opts into clipping. See the
+[integration contract](packages/webblocks/INTEGRATION.md#table-layout-column-widths-and-text-overflow)
+and [live examples](docs/primitives.html#table-layout).
+
 ## Table sorting
 
 `wb-table-sort` is the native button (or server link) inside a sortable

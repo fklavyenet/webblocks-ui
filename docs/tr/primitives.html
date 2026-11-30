@@ -68,6 +68,7 @@
               <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#actions-and-signals">Aksiyonlar ve sinyaller</a></li>
               <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#forms">Formlar</a></li>
               <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#surfaces-and-display">Surface'ler ve görünüm</a></li>
+              <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#table-layout">Tablo düzeni ve taşma</a></li>
               <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#editorial-body-copy">Editoryal gövde metni</a></li>
               <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#marker-lists">İşaretçili listeler</a></li>
               <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#pagination-and-context">Sayfalama ve bağlam</a></li>
@@ -473,6 +474,56 @@
                   </table>
                 </div>
                 <p class="wb-text-sm wb-text-muted wb-m-0"><a href="../../playground/">Playground'da aç</a> — bu primitive'leri tam bir sayfaya bağlamadan önce gerçek bir parçada birleştirmek istediğinde. Hem tek bir aksiyon bağlantısı/butonu hem de gruplanmış satır aksiyonları için <code>td.wb-table-actions</code> kullan, her iki deseni de varsayılan olarak sola hizalı tut ve farklı bir yerleşimi açıkça seçmedikçe tablo hücresi içindeki gruplanmış aksiyonların tek satırda kalmasını bekle. <code>wb-text-end</code>'i aksiyon hücreleri için değil, toplamlar, fiyatlar veya metrikler gibi bilinçli olarak sağa hizalanmış veriler için sakla.</p>
+              </section>
+
+              <section class="wb-docs-section wb-docs-wide" id="table-layout">
+                <h2>Tablo düzeni ve taşma</h2>
+                <p>Otomatik genişlik varsayılan olarak korunur. Bu CSS seçenekleri isteğe bağlıdır; sabit düzen içeriği kendiliğinden kesmez.</p>
+                <p>Tabloya <code>wb-table-fixed</code> ekleyin. <code>colgroup</code> içindeki <code>col</code> öğelerinde veya ilk satır hücrelerinde <code>wb-table-col</code> ve <code>--wb-table-col-width</code> kullanın. Uzunluk ve yüzde değerleri desteklenir; genişliği belirtilmeyen sütunlar kalan alanı paylaşır. Otomatik düzende genişlikler, içeriğin aşabileceği ipuçlarıdır.</p>
+                <div class="wb-table-wrap">
+  <table class="wb-table wb-table-fixed" style="min-width: 32rem">
+    <caption>Genişlikleri belirlenmiş belge sütunları</caption>
+    <colgroup>
+      <col>
+      <col class="wb-table-col" style="--wb-table-col-width: 25%">
+      <col class="wb-table-col" style="--wb-table-col-width: 8rem">
+    </colgroup>
+    <thead><tr><th scope="col">Belge</th><th scope="col">Durum</th><th scope="col">Actions</th></tr></thead>
+    <tbody><tr>
+      <td><span class="wb-table-truncate">Kilometre taşları ve inceleme notları içeren yıllık planlama ve teslimat raporu</span></td>
+      <td class="wb-table-nowrap">Yayımlandı</td>
+      <td class="wb-table-actions"><a class="wb-action-link" href="#table-full-value">Tam başlık</a></td>
+    </tr></tbody>
+  </table>
+</div>
+                <details id="table-full-value"><summary>Belgenin tam başlığı</summary><p>Kilometre taşları ve inceleme notları içeren yıllık planlama ve teslimat raporu</p></details>
+                <pre><code>&lt;div class=&quot;wb-table-wrap&quot;&gt;
+  &lt;table class=&quot;wb-table wb-table-fixed&quot; style=&quot;min-width: 32rem&quot;&gt;
+    &lt;caption&gt;Genişlikleri belirlenmiş belge sütunları&lt;/caption&gt;
+    &lt;colgroup&gt;
+      &lt;col&gt;
+      &lt;col class=&quot;wb-table-col&quot; style=&quot;--wb-table-col-width: 25%&quot;&gt;
+      &lt;col class=&quot;wb-table-col&quot; style=&quot;--wb-table-col-width: 8rem&quot;&gt;
+    &lt;/colgroup&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Belge&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Durum&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Actions&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;&lt;tr&gt;
+      &lt;td&gt;&lt;span class=&quot;wb-table-truncate&quot;&gt;Kilometre taşları ve inceleme notları içeren yıllık planlama ve teslimat raporu&lt;/span&gt;&lt;/td&gt;
+      &lt;td class=&quot;wb-table-nowrap&quot;&gt;Yayımlandı&lt;/td&gt;
+      &lt;td class=&quot;wb-table-actions&quot;&gt;&lt;a class=&quot;wb-action-link&quot; href=&quot;#table-full-value&quot;&gt;Tam başlık&lt;/a&gt;&lt;/td&gt;
+    &lt;/tr&gt;&lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+&lt;details id=&quot;table-full-value&quot;&gt;&lt;summary&gt;Belgenin tam başlığı&lt;/summary&gt;&lt;p&gt;Kilometre taşları ve inceleme notları içeren yıllık planlama ve teslimat raporu&lt;/p&gt;&lt;/details&gt;</code></pre>
+                <p>Otomatik düzende kısa kimlik, tarih ve durum sütunlarının başlık ve gövde hücrelerinde <code>wb-table-fit</code> kullanın. Sabit düzen, fit, key ve action hücrelerinin içeriğe bağlı genişlik ipuçlarını kaldırır; etiketler ve kontroller için yeterli genişliği açıkça ayırın.</p>
+                <div class="wb-table-wrap">
+                  <table class="wb-table">
+                    <caption>Dar durum sütunuyla otomatik düzen</caption>
+                    <thead><tr><th scope="col">Belge</th><th scope="col" class="wb-table-fit">Durum</th></tr></thead>
+                    <tbody><tr><td>Kısa durum sütunu dar kalırken içerik sütunu kalan alanı kullanabilir.</td><td class="wb-table-fit">Hazır</td></tr></tbody>
+                  </table>
+                </div>
+                <p>Uzun teknik dizeler dahil satır kırılması için hücreye <code>wb-table-wrap-text</code>, metni tek satırda tutmak için <code>wb-table-nowrap</code> ekleyin. Üç noktayla kısaltmak için ayrılmış genişliği olan hücrenin yalnızca metin içeren alt öğesinde <code>wb-table-truncate</code> kullanın. Tam metni DOM içinde tutun ve görünür, klavyeyle erişilebilir bir yoldan sunun; yalnızca title kullanmayın. Anahtarları, işlemleri veya sıralama kontrollerini kısaltmayın.</p>
+                <p>Kaydırma yüzeyi olarak <code>wb-table-wrap</code> kullanın. Dar ekranlarda okunabilir sütunlar için sabit tablonun min-width değerini uygulamanın belirlemesi gerekebilir. Satır kırma sınıfları col öğelerine değil, hücrelere uygulanır. <a href="../../packages/webblocks/INTEGRATION.md#table-layout-column-widths-and-text-overflow">Tam kullanım sözleşmesi</a>.</p>
               </section>
 
               <section class="wb-docs-section wb-docs-wide" id="table-sorting">

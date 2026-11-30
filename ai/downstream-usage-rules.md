@@ -268,6 +268,20 @@ CSS `text-transform: uppercase`, `text-transform: capitalize`, or equivalent
 utilities. Breadcrumb labels stay separate from the shared decorative
 separator and its CSS spacing.
 
+## Table sizing and overflow
+
+Keep default automatic sizing unless fixed allocation is required. Use
+`wb-table-fixed` on the table, `wb-table-col` and `--wb-table-col-width` on
+colgroup columns (or first-row cells in fixed layout), and `wb-table-fit` on
+cells for compact automatic columns. In fixed layout, explicitly size
+fit/key/action columns; their intrinsic width hints no longer apply.
+Use `wb-table-wrap-text` or `wb-table-nowrap` on cells. Use
+`wb-table-truncate` only on a text-only child with a constrained width and a
+visible, keyboard-accessible route to the complete value. Never clip controls
+or keys, never infer truncation from fixed sizing, and retain `wb-table-wrap`
+for horizontal scrolling. See the package table sizing contract for native
+width hints, remaining-space allocation and narrow-screen limits.
+
 ## Custom CSS and JS
 
 Custom CSS or JS is allowed only when shipped WebBlocks UI composition cannot cover the need. Before adding it, explain which shipped pattern, primitive, surface, utility, or hook was insufficient.

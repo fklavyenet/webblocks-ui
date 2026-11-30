@@ -25,6 +25,8 @@ Use this checklist after downstream UI changes that use WebBlocks UI.
 - [ ] Row actions use `td.wb-table-actions` and `.wb-action-group`.
 - [ ] Pagination lives in `.wb-card-footer`.
 - [ ] Compact key columns use `th.wb-table-key` without replacing semantic table markup.
+- [ ] Table sizing stays automatic unless `wb-table-fixed` is explicitly selected; widths use `wb-table-col`/`--wb-table-col-width` on colgroup columns or first-row cells in fixed layout. Fit/key/action columns receive adequate explicit space in fixed layout.
+- [ ] Cell wrapping/nowrap is explicit; ellipsis uses a text-only `wb-table-truncate` child with access to the complete value. Keys, actions and sort controls are not clipped. Narrow layouts scroll inside `wb-table-wrap`.
 - [ ] Sorting uses `WBTableSort` with explicit client/server mode; paginated data is sorted by the server before pagination, and AJAX sort state is committed only after successful data rendering.
 
 ## Detail Lists

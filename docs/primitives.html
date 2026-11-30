@@ -68,6 +68,7 @@
               <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#actions-and-signals">Actions and signals</a></li>
               <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#forms">Forms</a></li>
               <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#surfaces-and-display">Surfaces and display</a></li>
+              <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#table-layout">Table layout and overflow</a></li>
               <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#editorial-body-copy">Editorial body copy</a></li>
               <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#marker-lists">Marker lists</a></li>
               <li class="wb-section-nav-item"><a class="wb-section-nav-link" href="#pagination-and-context">Pagination and context</a></li>
@@ -479,6 +480,56 @@
                   </table>
                 </div>
                 <p class="wb-text-sm wb-text-muted wb-m-0"><a href="../playground/">Open in Playground</a> when you want to combine these primitives into a real snippet before wiring them into a full page. Use <code>td.wb-table-actions</code> for both a single action link/button and grouped row actions, keep both patterns left-aligned by default, and expect grouped actions inside the table cell to stay on one line unless you explicitly opt into a different layout. Reserve <code>wb-text-end</code> for intentionally right-aligned data such as totals, prices, or metrics, not action cells.</p>
+              </section>
+
+              <section class="wb-docs-section wb-docs-wide" id="table-layout">
+                <h2>Table layout and overflow</h2>
+                <p>Automatic sizing remains the default. These CSS-only options are opt-in; fixed layout never enables clipping automatically.</p>
+                <p>Use <code>wb-table-fixed</code> on the table. Set <code>wb-table-col</code> and <code>--wb-table-col-width</code> on <code>col</code> elements in a <code>colgroup</code>, or on first-row cells. Lengths and percentages work; unspecified columns share the remaining space. In automatic layout, widths are hints that content can exceed.</p>
+                <div class="wb-table-wrap">
+  <table class="wb-table wb-table-fixed" style="min-width: 32rem">
+    <caption>Documents with allocated columns</caption>
+    <colgroup>
+      <col>
+      <col class="wb-table-col" style="--wb-table-col-width: 25%">
+      <col class="wb-table-col" style="--wb-table-col-width: 8rem">
+    </colgroup>
+    <thead><tr><th scope="col">Document</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+    <tbody><tr>
+      <td><span class="wb-table-truncate">Annual planning and delivery report with milestones and review notes</span></td>
+      <td class="wb-table-nowrap">Published</td>
+      <td class="wb-table-actions"><a class="wb-action-link" href="#table-full-value">Full title</a></td>
+    </tr></tbody>
+  </table>
+</div>
+                <details id="table-full-value"><summary>Complete document title</summary><p>Annual planning and delivery report with milestones and review notes</p></details>
+                <pre><code>&lt;div class=&quot;wb-table-wrap&quot;&gt;
+  &lt;table class=&quot;wb-table wb-table-fixed&quot; style=&quot;min-width: 32rem&quot;&gt;
+    &lt;caption&gt;Documents with allocated columns&lt;/caption&gt;
+    &lt;colgroup&gt;
+      &lt;col&gt;
+      &lt;col class=&quot;wb-table-col&quot; style=&quot;--wb-table-col-width: 25%&quot;&gt;
+      &lt;col class=&quot;wb-table-col&quot; style=&quot;--wb-table-col-width: 8rem&quot;&gt;
+    &lt;/colgroup&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Document&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Actions&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;&lt;tr&gt;
+      &lt;td&gt;&lt;span class=&quot;wb-table-truncate&quot;&gt;Annual planning and delivery report with milestones and review notes&lt;/span&gt;&lt;/td&gt;
+      &lt;td class=&quot;wb-table-nowrap&quot;&gt;Published&lt;/td&gt;
+      &lt;td class=&quot;wb-table-actions&quot;&gt;&lt;a class=&quot;wb-action-link&quot; href=&quot;#table-full-value&quot;&gt;Full title&lt;/a&gt;&lt;/td&gt;
+    &lt;/tr&gt;&lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+&lt;details id=&quot;table-full-value&quot;&gt;&lt;summary&gt;Complete document title&lt;/summary&gt;&lt;p&gt;Annual planning and delivery report with milestones and review notes&lt;/p&gt;&lt;/details&gt;</code></pre>
+                <p>Use <code>wb-table-fit</code> on header and body cells for compact IDs, dates and statuses in automatic layout. Fixed layout removes the intrinsic width hints from fit, key and action cells: allocate enough width for their complete labels and controls.</p>
+                <div class="wb-table-wrap">
+                  <table class="wb-table">
+                    <caption>Automatic layout with a compact status column</caption>
+                    <thead><tr><th scope="col">Document</th><th scope="col" class="wb-table-fit">Status</th></tr></thead>
+                    <tbody><tr><td>A content column can take the remaining space while a short status stays compact.</td><td class="wb-table-fit">Ready</td></tr></tbody>
+                  </table>
+                </div>
+                <p>Choose <code>wb-table-wrap-text</code> on a cell to wrap even long machine strings, or <code>wb-table-nowrap</code> to keep text intact. For ellipsis, put <code>wb-table-truncate</code> on a text-only child inside an allocated cell. Keep the complete text in the DOM and provide a visible, keyboard-accessible route to it; do not rely on title alone. Never truncate keys, actions or sort controls.</p>
+                <p>Keep <code>wb-table-wrap</code> as the scrolling surface. Fixed tables may need a host-owned table min-width to preserve readable columns on narrow screens. Wrapping classes go on cells, not col elements. See the <a href="../packages/webblocks/INTEGRATION.md#table-layout-column-widths-and-text-overflow">complete contract</a>.</p>
               </section>
 
               <section class="wb-docs-section wb-docs-wide" id="table-sorting">

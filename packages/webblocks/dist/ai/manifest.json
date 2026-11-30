@@ -14,8 +14,8 @@
     "ai/"
   ],
   "files": [
-    {"path": "contract.md", "sha256": "55368dd3ffc95f048171b859277004e771900a53955c0d9175dd17374b883d0e"},
-    {"path": "review-checklist.md", "sha256": "8eb7e0916201a28f850b6d26d743d3d20e3211af30d694ca8f8bade49c2a468a"},
+    {"path": "contract.md", "sha256": "fc7a198554b18cfb6bdc2800d5da7354470df73de01f6c88cf6093760129116f"},
+    {"path": "review-checklist.md", "sha256": "512cc190a051fabd933e31d59fdc6ae94142f45091e81aac678e507da92ec96d"},
     {"path": "forbidden-patterns.md", "sha256": "507c3651bb5827f2fe87a675dc63280f72efb177236e42ea0cb2d3a31ab4d6ea"},
     {"path": "examples.md", "sha256": "8b9c2563dbfabae7baab33b19bcfd2f6105d48c55b6a43d85992d64171f5f507"},
     {"path": "downstream-agent-block.md", "sha256": "44762143419e74d7bdec6a777269ba74c83ee4fb6579a2c8648a351294899ed9"}

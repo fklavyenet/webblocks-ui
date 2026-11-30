@@ -18,6 +18,15 @@ for fragment in '.wb-table th.wb-table-key {' 'width: 1%;' 'white-space: nowrap;
   fi
 done
 
+for fragment in '.wb-table.wb-table-fixed {' 'table-layout: fixed;' '.wb-table :is(th, td).wb-table-fit {' '.wb-table :is(col, th, td).wb-table-col {' 'width: var(--wb-table-col-width, auto);' '.wb-table :is(th, td).wb-table-wrap-text {' '.wb-table :is(th, td).wb-table-nowrap {' '.wb-table .wb-table-truncate {' 'text-overflow: ellipsis;'; do
+  for file in "${SOURCE}" "${DIST}"; do
+    if ! grep -Fq "${fragment}" "${file}"; then
+      printf 'Table validation failed: %s is missing %s\n' "${file}" "${fragment}" >&2
+      exit 1
+    fi
+  done
+done
+
 for fragment in '.wb-table-sort {' '.wb-table-sort:focus-visible {' '.wb-table-sort-icon {' '.wb-table th[aria-sort] > .wb-table-sort {'; do
   for file in "${SOURCE}" "${DIST}"; do
     if ! grep -Fq "${fragment}" "${file}"; then
@@ -56,4 +65,13 @@ if [ ! -s "${ROOT}/tests/table-sort.html" ]; then
   exit 1
 fi
 
-printf 'Table validation passed: key columns, sort CSS/runtime, built assets, examples and browser fixture match.\n'
+for file in "${ROOT}/INTEGRATION.md" "${ROOT}/../../docs/primitives.html" "${ROOT}/../../docs/tr/primitives.html" "${ROOT}/../../docs/de/primitives.html" "${ROOT}/tests/table-layout.html"; do
+  for fragment in 'wb-table-fixed' 'wb-table-col' '--wb-table-col-width' 'wb-table-fit' 'wb-table-wrap-text' 'wb-table-nowrap' 'wb-table-truncate'; do
+    if ! grep -Fq -- "${fragment}" "${file}"; then
+      printf 'Table validation failed: %s is missing %s\n' "${file}" "${fragment}" >&2
+      exit 1
+    fi
+  done
+done
+
+printf 'Table validation passed: layout, widths, overflow, key columns, sorting, built assets, localized examples and browser fixtures match.\n'

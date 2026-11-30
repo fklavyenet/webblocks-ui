@@ -75,6 +75,10 @@
         "description": "Admin page, list, semantic dl/dt/dd detail-list variants versus native table summaries, action column, and danger-zone standards."
       },
       {
+        "path": "docs/primitives.html",
+        "description": "Primitive examples including opt-in fixed table layout, column widths, compact cells and explicit text overflow policies."
+      },
+      {
         "path": "docs/table-sort.html",
         "description": "Accessible client/server table sorting examples, progressive server links, localization, and AJAX lifecycle."
       },

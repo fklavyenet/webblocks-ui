@@ -226,6 +226,15 @@ Canonical build and validation tooling must remain dependency-free: shell and
 standard system tools only. Do not add Node, npm, Playwright, or another package
 runtime without explicit project-owner approval.
 
+Table sizing is automatic by default. Opt in to `wb-table-fixed` for native
+fixed layout, `wb-table-col` with `--wb-table-col-width` on `col`/first-row cells
+for widths, and `wb-table-fit` on cells for compact automatic columns. Choose
+`wb-table-wrap-text`, `wb-table-nowrap`, or a text-only `wb-table-truncate`
+child for overflow. Fixed layout removes the intrinsic width hints from
+fit/key/action cells; explicitly allocate those columns enough space. No option
+clips text by default. See the complete
+[table sizing contract](packages/webblocks/INTEGRATION.md#table-layout-column-widths-and-text-overflow).
+
 For semantic key/value or key/value/context tables, keep `table`, `th`, and `td`
 markup and apply `wb-table-key` to each key `th`. The class keeps the key column
 at its intrinsic content width instead of imposing a fixed percentage. Keys are
