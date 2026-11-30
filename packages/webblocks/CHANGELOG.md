@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.42.2] — 2026-11-30
+
+### Added
+- Opt-in fixed table layout, length/percentage column widths, compact automatic columns and independent wrapping, nowrap and ellipsis text policies.
+- English and Turkish side-by-side table comparisons with full text available on hover and keyboard focus through the shared tooltip runtime.
+- Localized primitive examples, integration and AI guidance, and dependency-free source/dist browser regressions.
+
+### Fixed
+- Keep intrinsic key/action width hints from squeezing columns in explicitly selected fixed layout; existing automatic table behavior remains unchanged.
+
 ## [2.42.1] — 2026-11-29
 
 ### Fixed
