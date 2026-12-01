@@ -24,3 +24,17 @@ The host chooses the initial active tab. From the first tab change onward, WebBl
 Do not add a project-local click listener to show or hide panels. When a form must submit the active panel id, use `data-wb-tabs-field` instead of listening for the event only to update a hidden input.
 
 Rendering inactive panels without `hidden` remains supported because the shipped CSS hides panels that do not carry `is-active`. Rendering `hidden aria-hidden="true"` is recommended when the server already knows the initial state, because it avoids exposing inactive content before CSS loads.
+
+Horizontal arrow navigation follows the computed direction of the navigation
+row (`wb-tabs-nav` or `wb-tab-list`), falling back to the tabs container.
+In RTL, Left advances and Right goes back; in LTR, Right advances and Left goes
+back. Up/Down, Home/End, wrapping, panel state, the form field and change event
+retain the same behavior. Direction is read for every key, so nested direction
+overrides and a direction change after initialization work without reinitializing.
+A label's own `dir` does not reverse the row's keyboard order.
+
+Open `packages/webblocks/tests/tabs-direction.html` in the existing browser to
+run the browser regression fixture against the built runtime. It checks both
+supported class vocabularies, nested directions, individual LTR labels, dynamic
+direction, focus, panels, field synchronization and lifecycle events. It does not
+start a browser process.

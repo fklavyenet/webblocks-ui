@@ -1,6 +1,6 @@
 # WebBlocks UI AI Contract
 
-Version: v2.42.2
+Version: v2.42.3
 
 This is the canonical downstream AI usage contract for WebBlocks UI. Downstream projects should reference the copy shipped with the pinned WebBlocks UI release.
 
@@ -305,6 +305,7 @@ for this rollout.
 - Pair each `.wb-tabs-btn[data-wb-tab="panel-id"]` with a `.wb-tabs-panel#panel-id` inside the same `.wb-tabs` container.
 - The host owns only the initial active tab. It may render inactive panels with `hidden` and `aria-hidden="true"` for first paint; WebBlocks UI removes and reapplies those states as tabs change.
 - WebBlocks UI owns `is-active`, `hidden`, `aria-hidden`, `aria-selected`, `tabindex`, keyboard navigation, and `wb:tabs:change` after initialization.
+- Horizontal tab arrows follow the navigation row's computed writing direction (or the tabs container when no row exists): Left advances in RTL, Right advances in LTR. Up/Down, Home/End, wrapping and state synchronization stay shared-runtime-owned. Individual label direction does not reverse row order.
 - Do not add project-local panel visibility synchronization. Listen to `wb:tabs:change` only for domain state such as mirroring the active tab into a server field; prefer `data-wb-tabs-field` for that common case.
 
 ## Forbidden Patterns

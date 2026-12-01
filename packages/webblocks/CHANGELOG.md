@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.42.3] — 2026-12-01
+
+### Fixed
+- Follow the tab navigation row's writing direction for horizontal arrow keys: Left advances in RTL and Right advances in LTR.
+- Preserve Up/Down, Home/End, wraparound, focus, panel state, form-field synchronization and change events across both supported tab vocabularies, nested directions and direction changes.
+- Add 80 dependency-free browser regression checks for LTR/RTL tab navigation and state.
+
 ## [2.42.2] — 2026-11-30
 
 ### Added
