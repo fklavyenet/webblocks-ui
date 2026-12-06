@@ -1,6 +1,6 @@
 # WebBlocks UI AI Contract
 
-Version: v2.42.3
+Version: v2.43.0
 
 This is the canonical downstream AI usage contract for WebBlocks UI. Downstream projects should reference the copy shipped with the pinned WebBlocks UI release.
 
@@ -325,6 +325,17 @@ Do not introduce these in new downstream work:
 
 - Use the opt-in `wb-background-media` primitive when an existing semantic root needs host-owned background media. Supply the safe image URL and position through `--wb-background-media-image` and `--wb-background-media-position`, then choose no modifier for the soft default overlay or add `wb-background-media--overlay-none`, `wb-background-media--overlay-medium`, or `wb-background-media--overlay-strong`. The host owns media selection, URL safety, and accessible content; the background image remains decorative.
 - Use `wb-gallery` for equal-tile inline image collections and shared modal viewing.
+- Use `wb-gallery--physical-auto` for automatic, upright packing at one shared
+  physical scale. Figures are direct grid children with positive
+  `data-wb-gallery-physical-width` / `data-wb-gallery-physical-height` in the same
+  unit. Hosts supply actual measurements; pixel dimensions are not physical
+  measurements. UI preserves relative sizes, uses contain, measures captions
+  and observes DOM/size changes. It may change visual positions but never DOM
+  or keyboard order. Tiny works stay tiny; retain an accessible selection/viewer
+  route. Invalid visible measurements fall back to the standard grid. Do not
+  author internal positions/ready state or combine layout modes. Use
+  `WBGallery.update` for immediate refresh/restart and `WBGallery.destroy` for
+  explicit teardown; grouped `wb-gallery--physical-scale` stays supported.
 - Use `wb-slider` for track-based media/content carousel sections.
 - `WBSlider` owns inactive-slide `inert`/focus suppression and moves focus to the root only when a transition would hide it. Preserve authored focus attributes; do not add a competing host focus manager. Call `WBSlider.update` after slide/control structure changes and `WBSlider.destroy` before unmounting.
 - Autoplay pauses on focus entry until explicitly re-enabled through the existing autoplay option/update lifecycle. Hover and live reduced-motion pauses also apply to manual navigation and update; keep their timer/listener management in `WBSlider`.

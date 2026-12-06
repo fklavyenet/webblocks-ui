@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.43.0] — 2026-12-06
+
+### Added
+- Opt-in `wb-gallery--physical-auto` packing for direct figures, without manual rows, rotation or independent artwork resizing. Positive physical measurements preserve one common scale, including 70 × 80 versus 7 × 8 artwork frames.
+- Automatic addition/removal, metadata/caption and container/figure resize handling, invalid-data fallback, observer cleanup and `WBGallery.destroy`/`update` lifecycle support.
+- English, German and Turkish live examples, integration and AI guidance, and source/dist Chrome browser regressions. Existing gallery modes and shared modal viewing remain compatible.
+
 ## [2.42.3] — 2026-12-01
 
 ### Fixed
