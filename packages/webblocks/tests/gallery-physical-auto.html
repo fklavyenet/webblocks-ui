@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automatic physical gallery tests - WebBlocks UI</title>
+  <link id="gallery-css" rel="stylesheet" href="../dist/webblocks-ui.css">
+  <script>
+    var source = new URLSearchParams(location.search).has('source');
+    if (source) {
+      document.getElementById('gallery-css').remove();
+      ['foundation/tokens', 'foundation/dark', 'foundation/reset', 'foundation/elements', 'layout/container', 'primitives/button', 'primitives/form', 'primitives/modal', 'primitives/overlay', 'primitives/marker-list', 'utilities/helpers', 'patterns/gallery'].forEach(function (name) {
+        var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = '../src/css/' + name + '.css'; document.head.append(link);
+      });
+    }
+    (source ? ['utils/dom', 'utils/overlay', 'modal', 'gallery'].map(function (name) { return '../src/js/' + name + '.js'; }) : ['../dist/webblocks-ui.js']).forEach(function (path) {
+      var script = document.createElement('script'); script.src = path; script.async = false; document.head.append(script);
+    });
+  </script>
+</head>
+<body>
+<main class="wb-container wb-container-lg wb-stack wb-gap-4 wb-py-6">
+  <h1>Automatic physical gallery</h1>
+  <p>All artwork and dimensions are synthetic. <a href="?source=1">Source CSS/JS</a> · <a href="?built=1">Built CSS/JS</a>.</p>
+  <p id="summary" role="status">Running browser checks.</p>
+  <ol id="results" class="wb-marker-list"></ol>
+  <h2>Live addition and removal</h2>
+  <div class="wb-cluster">
+    <div class="wb-field"><label class="wb-label" for="selected-artwork">Artwork</label><select class="wb-select" id="selected-artwork"></select></div>
+    <button class="wb-btn wb-btn-primary" type="button" id="add-artwork">Add artwork</button>
+    <button class="wb-btn wb-btn-secondary" type="button" id="remove-artwork">Remove selected artwork</button>
+  </div>
+  <p id="live-count" role="status"></p>
+  <section id="live-gallery" class="wb-gallery wb-gallery--physical-auto" aria-label="Synthetic artwork at one physical scale"><div class="wb-gallery-grid"></div></section>
+  <div id="fixtures" style="position:absolute;left:-10000px;top:0;visibility:hidden"></div>
+</main>
+<div id="wb-overlay-root" class="wb-overlay-root">
+  <dialog class="wb-modal" id="artwork-viewer" aria-label="Artwork detail">
+    <div class="wb-modal-dialog"><div class="wb-modal-body"><div class="wb-gallery-viewer">
+      <div class="wb-gallery-viewer-toolbar"><button class="wb-btn wb-gallery-viewer-prev" type="button">Previous</button><span class="wb-gallery-viewer-counter"></span><button class="wb-btn wb-gallery-viewer-next" type="button">Next</button><button class="wb-btn" type="button" data-wb-dismiss="modal">Close</button></div>
+      <img class="wb-gallery-viewer-image" alt=""><p class="wb-gallery-viewer-caption"></p>
+    </div></div></div>
+  </dialog>
+</div>
+<script src="gallery-physical-auto.js"></script>
+</body>
+</html>
