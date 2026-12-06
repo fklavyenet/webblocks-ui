@@ -68,6 +68,7 @@
               <li class="wb-section-nav-item"><a href="#when-to-use" class="wb-section-nav-link">Wann verwenden</a></li>
               <li class="wb-section-nav-item"><a href="#core-contract" class="wb-section-nav-link">Kern-Vertrag</a></li>
               <li class="wb-section-nav-item"><a href="#layout-modifiers" class="wb-section-nav-link">Layout-Modifier</a></li>
+              <li class="wb-section-nav-item"><a href="#physical-auto" class="wb-section-nav-link">Automatische physische Skalierung</a></li>
               <li class="wb-section-nav-item"><a href="#official-examples" class="wb-section-nav-link">Offizielle Beispiele</a></li>
               <li class="wb-section-nav-item"><a href="#inline-captioned" class="wb-section-nav-link">Inline mit Beschriftung</a></li>
               <li class="wb-section-nav-item"><a href="#gallery-with-metadata" class="wb-section-nav-link">Mit Metadaten</a></li>
@@ -377,6 +378,22 @@
                     </div>
                   </section>
 
+                  <section class="wb-docs-section wb-docs-wide" id="physical-auto">
+                    <h2>Automatische physische Skalierung</h2>
+                    <p>Mit <code>wb-gallery--physical-auto</code> werden Bilder ohne manuell festgelegte Zeilen automatisch angeordnet. Setzen Sie positive Werte für <code>data-wb-gallery-physical-width</code> und <code>data-wb-gallery-physical-height</code> an den direkt enthaltenen figure-Elementen und verwenden Sie dieselbe Maßeinheit. Alle Medienrahmen haben einen gemeinsamen physischen Maßstab; Bilder werden weder beschnitten noch gedreht.</p>
+                    <p>Diese Werke und Zentimeterangaben sind fiktive Beispiele. Die Werke mit 70 × 80 und 7 × 8 bleiben in Breite und Höhe im Verhältnis 10:1 und in der Fläche im Verhältnis 100:1. Kleine Werke bleiben klein; über die Auswahl oder den gemeinsamen Viewer sind sie weiterhin erreichbar.</p>
+                    <div class="wb-stack wb-gap-4" data-gallery-physical-demo data-artwork-label="Werk" data-artwork-count-label="Werke">
+                      <div class="wb-cluster">
+                        <div class="wb-field"><label class="wb-label" for="physical-demo-select">Werk</label><select class="wb-select" id="physical-demo-select"></select></div>
+                        <button class="wb-btn wb-btn-primary" type="button" data-gallery-demo-add>Werk hinzufügen</button>
+                        <button class="wb-btn wb-btn-secondary" type="button" data-gallery-demo-remove>Ausgewähltes Werk entfernen</button>
+                      </div>
+                      <p class="wb-m-0" role="status" data-gallery-demo-count></p>
+                      <div class="wb-gallery wb-gallery--physical-auto" aria-label="Werke mit einem gemeinsamen physischen Maßstab"><div class="wb-gallery-grid"></div></div>
+                    </div>
+                    <p>Fügen Sie Werke hinzu oder entfernen Sie sie, um die automatische Neuanordnung zu sehen. UI berücksichtigt Bildunterschriften unter den Bildern, erhält die DOM-Reihenfolge und reagiert auf Größenänderungen. Die Anordnung verringert freie Flächen, garantiert aber kein vollständig gefülltes Rechteck. Wählen Sie genau einen Layout-Modus. <code>WBGallery.update(gallery)</code> aktualisiert sofort; <code>WBGallery.destroy(gallery)</code> beendet die automatische Layout-Verwaltung. Bestehende gruppierte Layouts mit <code>wb-gallery--physical-scale</code> bleiben unterstützt.</p>
+                  </section>
+
                   <section class="wb-docs-section wb-docs-wide" id="gallery-with-metadata">
                     <h2>2. Galerie mit Metadaten</h2>
                     <p>Zweite Textebene: Die Galerie behält dieselbe Struktur aus gleich großen Kacheln, ergänzt aber unter jeder Beschriftung einen gedämpften Zusatztext. Sie nutzt denselben gemeinsamen Viewer, ohne Metadaten zu einem neuen Galerietyp zu machen.</p>
@@ -637,5 +654,6 @@
       </div>
     </div>
   </div>
+  <script src="../gallery-physical-auto.js"></script>
 </body>
 </html>

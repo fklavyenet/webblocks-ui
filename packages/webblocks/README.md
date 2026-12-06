@@ -217,6 +217,14 @@ If you do not use icons, omit `dist/webblocks-icons.css`.
 
 WebBlocks ships `wb-gallery` as the canonical equal-tile inline media pattern.
 
+For artworks measured in a common physical unit, opt in to
+`wb-gallery--physical-auto` with direct figures and physical width/height
+metadata. The standard runtime packs them automatically while preserving one
+scale, uncropped media and authored DOM order. Added/removed items and container
+resizing reflow automatically. Small works remain small. See the
+[automatic physical scale contract](INTEGRATION.md#automatic-physical-scale)
+and the [live example](../../docs/pattern-gallery.html#physical-auto).
+
 Use it when the page needs:
 
 - screenshot sets
@@ -324,6 +332,11 @@ packages/webblocks/
 
 ## Development Notes
 
+- `scripts/validate-gallery.sh` verifies the automatic physical gallery source,
+  dist and documentation contract. Open `tests/gallery-physical-auto.html` in
+  the existing Chrome session for dynamic add/remove, common scale, caption,
+  observer and teardown checks; repeat with `?source=1`. Keep existing
+  `tests/gallery-layout.html` regressions for the other gallery modes.
 - icon source lives in `src/css/icons/webblocks-icons.svg`
 - `scripts/build-icons.js` regenerates icon CSS from the source icon set
 - `scripts/update-icons.js` refreshes the curated icon source from Lucide and is maintainer-only

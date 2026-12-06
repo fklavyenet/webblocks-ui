@@ -63,6 +63,10 @@
     ],
     "html_docs": [
       {
+        "path": "docs/pattern-gallery.html",
+        "description": "Gallery modes and live automatic physical-scale packing with direct figures, common measured scale, dynamic addition/removal and one shared viewer."
+      },
+      {
         "path": "docs/index.html",
         "description": "Documentation home and navigation entry."
       },

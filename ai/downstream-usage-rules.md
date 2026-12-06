@@ -284,6 +284,16 @@ width hints, remaining-space allocation and narrow-screen limits.
 
 ## Custom CSS and JS
 
+For automatic artwork packing with real size relationships, use
+`wb-gallery--physical-auto`, direct figures and positive physical width/height
+metadata in a common unit. Keep one shared viewer and one layout mode. The
+shared `WBGallery` runtime owns position, common scaling, caption measurement
+and DOM/size observation; do not copy a packing algorithm into consumers.
+Use `update` for immediate refresh/restart and `destroy` for explicit teardown.
+Preserve native DOM order and provide access to tiny works through labelled
+controls. See the package's automatic physical scale contract for fallback,
+observer limits and the distinction between physical measurements and pixels.
+
 Custom CSS or JS is allowed only when shipped WebBlocks UI composition cannot cover the need. Before adding it, explain which shipped pattern, primitive, surface, utility, or hook was insufficient.
 
 Preset/accent dropdowns use `.wb-theme-switcher` and the complete `.wb-theme-switcher-trigger` palette-icon + chevron anatomy. Do not create a project-local icon-only variant or add product CSS for its affordance.

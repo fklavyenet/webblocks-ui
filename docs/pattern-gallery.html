@@ -68,6 +68,7 @@
               <li class="wb-section-nav-item"><a href="#when-to-use" class="wb-section-nav-link">When to use</a></li>
               <li class="wb-section-nav-item"><a href="#core-contract" class="wb-section-nav-link">Core contract</a></li>
               <li class="wb-section-nav-item"><a href="#layout-modifiers" class="wb-section-nav-link">Layout modifiers</a></li>
+              <li class="wb-section-nav-item"><a href="#physical-auto" class="wb-section-nav-link">Automatic physical scale</a></li>
               <li class="wb-section-nav-item"><a href="#official-examples" class="wb-section-nav-link">Official examples</a></li>
               <li class="wb-section-nav-item"><a href="#inline-captioned" class="wb-section-nav-link">Inline captioned</a></li>
               <li class="wb-section-nav-item"><a href="#gallery-with-metadata" class="wb-section-nav-link">With metadata</a></li>
@@ -377,6 +378,22 @@
                     </div>
                   </section>
 
+                  <section class="wb-docs-section wb-docs-wide" id="physical-auto">
+                    <h2>Automatic physical scale</h2>
+                    <p>Use <code>wb-gallery--physical-auto</code> for automatic packing without manual rows. Supply positive <code>data-wb-gallery-physical-width</code> and <code>data-wb-gallery-physical-height</code> on direct figures, using one common unit. Every media frame shares one physical scale; images are contained without cropping or rotation.</p>
+                    <p>These artworks and centimeter measurements are synthetic. The 70 × 80 and 7 × 8 works remain 10:1 in both dimensions and 100:1 in area. Small works stay small; use the selection control or shared viewer to reach them.</p>
+                    <div class="wb-stack wb-gap-4" data-gallery-physical-demo data-artwork-label="Artwork" data-artwork-count-label="artworks">
+                      <div class="wb-cluster">
+                        <div class="wb-field"><label class="wb-label" for="physical-demo-select">Artwork</label><select class="wb-select" id="physical-demo-select"></select></div>
+                        <button class="wb-btn wb-btn-primary" type="button" data-gallery-demo-add>Add artwork</button>
+                        <button class="wb-btn wb-btn-secondary" type="button" data-gallery-demo-remove>Remove selected artwork</button>
+                      </div>
+                      <p class="wb-m-0" role="status" data-gallery-demo-count></p>
+                      <div class="wb-gallery wb-gallery--physical-auto" aria-label="Artworks at one shared physical scale"><div class="wb-gallery-grid"></div></div>
+                    </div>
+                    <p>Add and remove figures to see automatic reflow. UI measures below-image captions, preserves DOM order and responds to resizing. Packing reduces unused space; it does not promise a completely filled rectangle. Choose one layout mode. Use <code>WBGallery.update(gallery)</code> for an immediate refresh and <code>WBGallery.destroy(gallery)</code> for explicit teardown. Existing grouped <code>wb-gallery--physical-scale</code> layouts stay supported.</p>
+                  </section>
+
                   <section class="wb-docs-section wb-docs-wide" id="gallery-with-metadata">
                     <h2>2. Gallery with metadata</h2>
                     <p>Second text layer: the gallery keeps the same equal-tile structure but adds muted support text below each caption. It uses the same shared viewer without turning metadata into a new gallery type.</p>
@@ -637,5 +654,6 @@
       </div>
     </div>
   </div>
+  <script src="gallery-physical-auto.js"></script>
 </body>
 </html>

@@ -104,6 +104,12 @@ Use this checklist after downstream UI changes that use WebBlocks UI.
 
 ## Tests
 
+- [ ] Automatic physical galleries use direct figures with valid physical
+  measurements in one unit; all media frames share one scale without cropping
+  or rotation. Add/remove, metadata/caption changes, narrow widths, RTL, invalid
+  data, empty grids, teardown/restart and the shared viewer are covered. DOM
+  order stays intact; tiny works have an accessible selection/viewer route.
+
 - [ ] Stack gaps ignore non-rendered children, preserve size-only block-flow roots, respect explicit gap utilities/component gaps, reset nested defaults, and retain authored margins without doubling layout spacing.
 - [ ] New or rewritten `wb-list` and `wb-link-list` collections use `ul`/`ol` with direct `li` children; interactive rows retain native buttons/links, separators and full-height card layout. Existing div/direct-link consumers remain compatible.
 - [ ] Canonical build and validation commands do not require Node, npm, Playwright, or another downloaded runtime.

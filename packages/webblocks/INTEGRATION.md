@@ -1666,6 +1666,91 @@ The widest item fills the available width and the rest keep their proportions.
 Images fit inside the measured boxes without cropping. Missing measurements
 leave the standard grid in place. The viewer fits each image independently.
 
+### Automatic physical scale
+
+Add the independent, opt-in `wb-gallery--physical-auto` modifier to the gallery
+root. Put `.wb-gallery-item` figures directly inside `.wb-gallery-grid`; no
+`.wb-gallery-row` wrappers or manual groups are required. Select one gallery
+layout mode. Existing `wb-gallery--physical-scale` grouped rows are unchanged.
+
+```html
+<section class="wb-gallery wb-gallery--physical-auto" aria-label="Artworks">
+  <div class="wb-gallery-grid">
+    <figure class="wb-gallery-item"
+            data-wb-gallery-physical-width="70"
+            data-wb-gallery-physical-height="80">
+      <button class="wb-gallery-trigger" type="button"
+              data-wb-gallery-target="#artworkViewer">
+        <img class="wb-gallery-media" src="/artworks/large.jpg"
+             width="700" height="800" alt="Large artwork">
+      </button>
+    </figure>
+    <figure class="wb-gallery-item"
+            data-wb-gallery-physical-width="7"
+            data-wb-gallery-physical-height="8">
+      <button class="wb-gallery-trigger" type="button"
+              data-wb-gallery-target="#artworkViewer">
+        <img class="wb-gallery-media" src="/artworks/miniature.jpg"
+             width="700" height="800" alt="Miniature artwork">
+      </button>
+    </figure>
+  </div>
+</section>
+```
+
+Supply positive, finite physical dimensions in the same unit for every item.
+The host owns these measurements; image pixel dimensions cannot establish an
+artwork's physical size. Frames share one scale: 70 × 80 and 7 × 8 remain 10:1
+in both dimensions and 100:1 in area, including narrow containers. Images use
+`object-fit: contain` without cropping or rotation. Source artwork photographs
+should match the measured artwork's ratio; mismatched sources leave space
+inside their measured frames rather than being distorted or cropped.
+
+The standard runtime searches upright rectangle packings and scales the whole
+collection to its container. It may change positions and the common scale,
+never an individual item's physical proportions. Below-image captions count
+toward packed figure heights. Existing gap modifiers supply pixel spacing.
+Packing reduces holes but does not guarantee a completely filled rectangle or
+a globally optimal arrangement. Tiny artworks remain tiny; provide a labelled
+selection list or another accessible route to the existing shared modal viewer.
+That detail viewer fits images independently and is not a physical-scale view.
+
+DOM order and native keyboard order remain authored. Visual placement can
+differ from that order; use another mode when a strict visual sequence is
+essential. Do not combine this mode with masonry, collage, weighted, equal-height
+or grouped physical-scale modifiers. Keep layout positions, sizes and the
+`data-wb-gallery-layout-ready` marker runtime-owned.
+
+With `MutationObserver` and `ResizeObserver`, added/removed figures, physical
+measurement changes, hidden items, caption edits and container/figure resizing
+automatically reflow. Hidden figures are excluded. Missing, invalid or
+non-representable measurements on a visible figure restore the standard grid;
+repairing them automatically resumes packing. Empty grids collapse. Do not use
+fallback grid geometry as evidence of physical scale.
+
+- `WBGallery.update(gallery)` synchronously refreshes layout, initializes a
+  newly rendered gallery, or restarts one stopped by `destroy`. Call it after
+  unsupported observer changes such as an inline gap-style edit, or after host
+  mutations in a browser without `MutationObserver`. Without `ResizeObserver`,
+  viewport resize is handled; call `update` after other container/font changes.
+- `WBGallery.destroy(gallery)` stops this mode's observers and pending work and
+  restores its original inline custom-property values. It does not destroy the
+  shared viewer. A destroyed gallery remains stopped until an explicit `update`.
+  Detached galleries clean up automatically and may initialize on reinsertion.
+- A root or an ancestor containing galleries, or a selector for it, is accepted
+  by both methods. Observer support affects automatic refresh, not the physical
+  scaling rule. No framework, external packing library or package runtime is
+  required.
+
+Upgrade: pin `v2.43.0` or later and replace only the chosen gallery's layout
+modifier. Keep the existing shared modal and metadata hooks. Grouped physical
+layouts need their items moved out of `.wb-gallery-row` wrappers when opting in;
+no changes are required for consumers keeping their previous modes.
+
+See the [live gallery example](../../docs/pattern-gallery.html#physical-auto)
+and [source/dist browser checks](tests/gallery-physical-auto.html).
+
+
 Behavior contract:
 
 - the shipped `WBGallery` module upgrades `.wb-gallery-trigger` elements that point to a shared modal through `data-wb-gallery-target`

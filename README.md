@@ -72,6 +72,7 @@ Start from patterns, not primitives.
 - the playground is a thin sandbox layer built on top of shipped WebBlocks primitives, surfaces, and layout utilities
 - `wb-card-media` is the canonical card-body media frame when mixed image dimensions need consistent card-grid rhythm without default cropping
 - `wb-gallery` is the canonical inline media pattern; immersive viewing stays inside one shared `wb-modal` instead of a separate lightbox primitive
+- `wb-gallery--physical-auto` adds optional automatic packing at one physical scale, with direct figures, host-owned measurements and automatic addition/removal/resize handling; existing gallery modes remain compatible
 - `wb-slider` is the canonical track-based media/content carousel pattern for hero sliders, split sections, and contained sliders
 - `wb-cookie-consent` is the reusable public-site consent pattern; it supports bottom-banner and floating-card entry variants plus one shared `wb-modal` preference center and a required reopen hook
 - `wb-language-switcher`, `wb-auth-entry`, and `wb-user-menu` are additive topbar compositions over existing dropdown, action, avatar, and user primitives; hosts keep ownership of routes, auth state, identity, authorization, CSRF, and logout behavior

@@ -68,6 +68,7 @@
               <li class="wb-section-nav-item"><a href="#when-to-use" class="wb-section-nav-link">Ne zaman kullanmalı</a></li>
               <li class="wb-section-nav-item"><a href="#core-contract" class="wb-section-nav-link">Temel sözleşme</a></li>
               <li class="wb-section-nav-item"><a href="#layout-modifiers" class="wb-section-nav-link">Layout modifier'ları</a></li>
+              <li class="wb-section-nav-item"><a href="#physical-auto" class="wb-section-nav-link">Otomatik fiziksel ölçek</a></li>
               <li class="wb-section-nav-item"><a href="#official-examples" class="wb-section-nav-link">Resmî örnekler</a></li>
               <li class="wb-section-nav-item"><a href="#inline-captioned" class="wb-section-nav-link">Satır içi başlıklı</a></li>
               <li class="wb-section-nav-item"><a href="#gallery-with-metadata" class="wb-section-nav-link">Meta verili</a></li>
@@ -377,6 +378,22 @@
                     </div>
                   </section>
 
+                  <section class="wb-docs-section wb-docs-wide" id="physical-auto">
+                    <h2>Otomatik fiziksel ölçek</h2>
+                    <p>Satırları elle gruplamadan otomatik yerleşim için <code>wb-gallery--physical-auto</code> kullanın. Doğrudan eklenen figure öğelerine, aynı ölçü biriminde pozitif <code>data-wb-gallery-physical-width</code> ve <code>data-wb-gallery-physical-height</code> değerleri verin. Bütün medya çerçeveleri tek bir fiziksel ölçeği paylaşır; görseller kırpılmadan ve döndürülmeden sığdırılır.</p>
+                    <p>Bu eserler ve santimetre ölçüleri temsili örneklerdir. 70 × 80 ve 7 × 8 ölçülerindeki eserlerin en ve boy oranı 10:1, alan oranı 100:1 olarak korunur. Küçük eserler küçük kalır; seçim kontrolünden veya ortak görüntüleyiciden bu eserlere ulaşabilirsiniz.</p>
+                    <div class="wb-stack wb-gap-4" data-gallery-physical-demo data-artwork-label="Eser" data-artwork-count-label="eser">
+                      <div class="wb-cluster">
+                        <div class="wb-field"><label class="wb-label" for="physical-demo-select">Eser</label><select class="wb-select" id="physical-demo-select"></select></div>
+                        <button class="wb-btn wb-btn-primary" type="button" data-gallery-demo-add>Eser ekle</button>
+                        <button class="wb-btn wb-btn-secondary" type="button" data-gallery-demo-remove>Seçili eseri çıkar</button>
+                      </div>
+                      <p class="wb-m-0" role="status" data-gallery-demo-count></p>
+                      <div class="wb-gallery wb-gallery--physical-auto" aria-label="Tek ortak fiziksel ölçekte eserler"><div class="wb-gallery-grid"></div></div>
+                    </div>
+                    <p>Otomatik yeniden yerleşimi görmek için eser ekleyip çıkarın. UI, görsel altındaki açıklamaların yüksekliğini hesaba katar, DOM sırasını korur ve boyut değişikliklerine tepki verir. Yerleşim boşlukları azaltır; dikdörtgen alanın tamamen dolmasını garanti etmez. Tek bir yerleşim modu seçin. Anında yenilemek için <code>WBGallery.update(gallery)</code>, otomatik yerleşim takibini sonlandırmak için <code>WBGallery.destroy(gallery)</code> kullanın. Mevcut gruplu <code>wb-gallery--physical-scale</code> yerleşimleri desteklenmeye devam eder.</p>
+                  </section>
+
                   <section class="wb-docs-section wb-docs-wide" id="gallery-with-metadata">
                     <h2>2. Meta verili galeri</h2>
                     <p>İkinci metin katmanı: galeri aynı eşit karo yapısını korur, ancak her başlığın altına soluk bir destek metni ekler. Meta veriyi yeni bir galeri türüne dönüştürmeden aynı ortak görüntüleyiciyi kullanır.</p>
@@ -637,5 +654,6 @@
       </div>
     </div>
   </div>
+  <script src="../gallery-physical-auto.js"></script>
 </body>
 </html>

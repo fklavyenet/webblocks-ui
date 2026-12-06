@@ -548,6 +548,13 @@ Layout modifiers (all optional; the bare `wb-gallery` is a fluid auto-fit grid w
 - physical scale: `wb-gallery--physical-scale` fits grouped items at a shared
   scale using their actual dimensions and preserves that scale relationship
   when stacked. See the [physical scale contract](packages/webblocks/INTEGRATION.md#physical-scale).
+- automatic physical scale: `wb-gallery--physical-auto` packs direct figures
+  without manual rows, using one common physical scale at every width. Supply
+  positive physical width/height metadata, keep the existing viewer, and let
+  UI observe additions, removals and resizing. Small works remain small;
+  captions reserve their own space. Use `WBGallery.update` for an immediate
+  refresh and `WBGallery.destroy` before explicit teardown. See the
+  [automatic physical scale contract](packages/webblocks/INTEGRATION.md#automatic-physical-scale).
 
 Caption placement modifiers — captions sit **below** the media by default (a `figcaption.wb-gallery-caption` as a sibling of the trigger, with any `wb-gallery-meta` beside it). To overlay them on the media instead, move a `wb-gallery-caption` *inside* the `wb-gallery-trigger` — it becomes a bottom scrim — and nest any `wb-gallery-meta` **inside that caption** so it rides in the same scrim. Add one of:
 
