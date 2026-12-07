@@ -1,5 +1,5 @@
 /*!
- * WebBlocks UI v2.43.0 (https://webblocksui.com/)
+ * WebBlocks UI v2.43.1 (https://webblocksui.com/)
  * Copyright 2026 WebBlocks UI
  * Licensed under MIT
  */
@@ -7519,7 +7519,8 @@
     if (overlap) return null;
 
     var form = surface instanceof HTMLFormElement ? surface : (button && button.form);
-    var label = options.label || setting(surface, button, 'data-wb-action-label')
+    var buttonLabel = button && (button.getAttribute('data-wb-action-label') || button.getAttribute('data-wb-busy-label'));
+    var label = options.label || buttonLabel || setting(surface, button, 'data-wb-action-label')
       || (button && button.getAttribute('data-wb-busy-label')) || defaults.label
       || (button && (button.getAttribute('aria-label') || button.textContent.trim() || button.value)) || '';
     var controls = new Set(form ? Array.from(form.elements).filter(function (control) {
@@ -7588,16 +7589,27 @@
       status.setAttribute('aria-atomic', 'true');
       feedback.appendChild(status);
       var progress = options.progress;
-      if (progress === undefined) progress = Boolean(overlay) || setting(surface, button, 'data-wb-action-progress') === 'true';
+      if (progress === undefined) {
+        var declaredProgress = setting(surface, button, 'data-wb-action-progress');
+        progress = declaredProgress === 'false' ? false : declaredProgress === 'true' || Boolean(overlay);
+      }
       if (progress) {
         var bar = document.createElement('progress');
         bar.className = 'wb-progress-bar';
         bar.setAttribute('aria-label', label);
         feedback.appendChild(bar);
       }
+      var compactInline = options.inline === 'compact';
+      if (compactInline) {
+        feedback.className = 'wb-cluster wb-cluster-1';
+        var inlineSpinner = document.createElement('span');
+        inlineSpinner.className = 'wb-spinner wb-spinner-sm';
+        inlineSpinner.setAttribute('aria-hidden', 'true');
+        feedback.prepend(inlineSpinner);
+      }
       var compact = button && button.closest('.wb-table-actions, .wb-dropdown-menu');
-      if (!progress && options.inline !== true && !inputButton) feedback.className = 'wb-sr-only';
-      if (compact && !overlay && options.inline !== true) feedback.className = 'wb-sr-only';
+      if (!progress && options.inline !== true && !compactInline && !inputButton) feedback.className = 'wb-sr-only';
+      if (compact && !overlay && options.inline !== true && !compactInline) feedback.className = 'wb-sr-only';
       var mount = options.feedbackTarget || (overlay && overlay.querySelector('.wb-modal-body, .wb-drawer-body')) || surface.parentElement;
       // Announcements must be connected, in the active dialog and outside our
       // aria-busy subtree. Do not relocate existing host progress or results.

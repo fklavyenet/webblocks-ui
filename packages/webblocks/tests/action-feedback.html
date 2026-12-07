@@ -65,6 +65,34 @@
     check(!api.isPending(form) && button.firstChild === child && button.getAttribute('aria-label') === null, 'Idempotent cleanup restores nodes and label');
     check(!form.hasAttribute('aria-busy') && alternate.getAttribute('aria-disabled') === 'false' && !status.isConnected, 'Cleanup restores ARIA and removes only generated status');
 
+    var compactHost = document.createElement('section');
+    compactHost.setAttribute('data-wb-action-progress', 'false');
+    compactHost.innerHTML = '<div class="wb-modal"><div class="wb-modal-dialog"><div class="wb-modal-header"><span id="compact-status"></span></div><div class="wb-modal-body"><form><button type="submit" class="wb-btn">Save</button></form></div></div></div>';
+    fixture.append(compactHost);
+    var compactForm = compactHost.querySelector('form'), compactButton = compactForm.querySelector('button');
+    var compactFinish = api.begin(compactForm, compactButton, {label: 'Saving…'});
+    check(compactFinish && compactButton.textContent === 'Saving…' && !compactHost.querySelector('progress'), 'Inherited false suppresses overlay bar while retaining button feedback');
+    check(submit(compactForm, compactButton).defaultPrevented, 'Bar suppression retains duplicate protection');
+    compactFinish();
+    compactForm.setAttribute('data-wb-action-progress', 'true');
+    var optedIn = api.begin(compactForm, compactButton);
+    check(Boolean(compactHost.querySelector('progress')), 'Nearer progress true overrides shell false');
+    optedIn();
+    compactForm.removeAttribute('data-wb-action-progress');
+    var compactStatus = compactHost.querySelector('#compact-status');
+    var buttonless = api.begin(compactForm, null, {label: 'Saving order…', progress: false, inline: 'compact', feedbackTarget: compactStatus});
+    await wait();
+    check(compactStatus.querySelector('.wb-spinner') && compactStatus.textContent === 'Saving order…' && !compactHost.querySelector('progress'), 'Buttonless compact spinner and status stay in the declared header slot');
+    check(!compactForm.contains(compactStatus) && api.isPending(compactForm), 'Compact live status stays outside busy work');
+    buttonless();
+    check(!compactStatus.children.length && !api.isPending(compactForm), 'Compact cleanup clears only generated feedback');
+    compactHost.remove();
+
+    button.setAttribute('data-wb-busy-label', 'Uploading…');
+    var legacyLabel = api.begin(form, button);
+    check(button.textContent === 'Uploading…', 'Invoked legacy action label precedes form and shell fallback');
+    legacyLabel(); button.removeAttribute('data-wb-busy-label');
+
     // Independent work remains possible, overlapping scopes are rejected.
     var other = make();
     var done1 = api.begin(form, button), done2 = api.begin(other, other.querySelector('button'));

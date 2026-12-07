@@ -171,3 +171,5 @@ Use this checklist after downstream UI changes that use WebBlocks UI.
 - [ ] Native/legacy overlay close guards, connected live status outside busy subtrees, appropriate async cleanup, independent surfaces and BFCache behavior are verified.
 - [ ] Update checks stay in scope with persistent inline results; detailed update modals retain stages, elapsed time, logs/results and recovery without a second generic progress UI.
 - [ ] GET filters, alternate targets and downloads retain native behavior; acceptance or disconnection never means queued-job completion. No timer unlock, automatic mutation retry or bypass of server guards.
+
+- [ ] Action feedback verifies inherited progress suppression, explicit opt-in precedence, invoked busy labels, compact buttonless placement and cleanup without changing detailed job progress.

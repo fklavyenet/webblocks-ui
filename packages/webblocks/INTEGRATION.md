@@ -3820,3 +3820,5 @@ changes and dynamic descendants are read again on each key press.
 Open [overlay focus checks](tests/overlay-focus.html) for modal/drawer regressions
 with native accordion and collapse, and repeat with `?source=1`. Complete the live
 Tab/Shift+Tab, Enter/Space and Escape checks in both overlays as well.
+
+Action Feedback accepts inherited `data-wb-action-progress="false"` to suppress generated bars while retaining button feedback and locking. Explicit API options and nearer declarations override inheritance. `inline: "compact"` with a connected `feedbackTarget` places a small spinner and live status beside buttonless work, outside its busy surface. Invoked control labels, including `data-wb-busy-label`, precede form/shell fallbacks.

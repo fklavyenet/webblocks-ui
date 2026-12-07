@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.43.1] — 2026-12-07
+
+### Fixed
+- Honor inherited progress-bar opt-out for single-request action feedback while preserving button spinners, meaningful invoked-action labels and repeat protection.
+- Add compact adjacent spinner/status feedback for buttonless work without a generic progress bar. Preserve existing defaults, detailed host progress, native payloads, overlay guards and cleanup.
+- Verify source and dist with 62 browser acceptance checks each.
+
 ## [2.43.0] — 2026-12-06
 
 ### Added

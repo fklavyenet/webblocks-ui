@@ -1,8 +1,8 @@
 {
   "schema": "webblocks-ui-dist-ai-v1",
-  "version": "v2.43.0",
+  "version": "v2.43.1",
   "contract": "contract.md",
-  "cdn_base": "https://cdn.jsdelivr.net/gh/fklavyenet/webblocks-ui@v2.43.0/packages/webblocks/dist/ai",
+  "cdn_base": "https://cdn.jsdelivr.net/gh/fklavyenet/webblocks-ui@v2.43.1/packages/webblocks/dist/ai",
   "source_priority": [
     "packages/webblocks/src/",
     "packages/webblocks/dist/",
@@ -14,8 +14,8 @@
     "ai/"
   ],
   "files": [
-    {"path": "contract.md", "sha256": "f3bc17ec7fc7fbdf57027e804fbcc3a5c91e785313fff2dee32dcf24470debea"},
-    {"path": "review-checklist.md", "sha256": "072e50ede80f6a13b20d20a061c340c9dd066350f4d854c1622071b91b613074"},
+    {"path": "contract.md", "sha256": "4a6e6ec1696a6e751eedf8a4720c51688dc7bf9c7329e33cb51d3794b1b4a9e5"},
+    {"path": "review-checklist.md", "sha256": "94aa005c515a3d78384d2d02f9af304be906fdbc99fe91f37e787183934a27fe"},
     {"path": "forbidden-patterns.md", "sha256": "507c3651bb5827f2fe87a675dc63280f72efb177236e42ea0cb2d3a31ab4d6ea"},
     {"path": "examples.md", "sha256": "8b9c2563dbfabae7baab33b19bcfd2f6105d48c55b6a43d85992d64171f5f507"},
     {"path": "downstream-agent-block.md", "sha256": "44762143419e74d7bdec6a777269ba74c83ee4fb6579a2c8648a351294899ed9"}

@@ -12,7 +12,8 @@ template into each product. No framework, plugin or additional runtime is needed
 
 Opt in an owning form or product shell. Attribute presence enables same-window
 POST forms, including method-spoofed mutations. Localize the label at the shell,
-form or invoked control. The nearest label wins. A product package opts in its
+form or invoked control. The invoked action label (including a legacy busy label)
+wins over form and shell fallbacks. A product package opts in its
 own layouts; it must not change unrelated host pages.
 
 ```html
@@ -56,7 +57,11 @@ without changing their submitted value. Row/menu work stays compact.
 Within a modal/drawer the default is localized status plus an indeterminate
 native `progress.wb-progress-bar`. For other long requests set
 `data-wb-action-progress="true"`. Unknown work has no `value` and no invented
-percentage. Host-owned detailed progress is never replaced or relocated.
+percentage. Set `data-wb-action-progress="false"` on an owning shell, form or
+control to suppress generic bars, including the overlay default. A nearer
+`true` opt-in or an explicit `begin` progress option takes precedence. Existing
+consumers without this attribute retain their behavior. Host-owned detailed
+progress is never replaced or relocated.
 
 Pending work guards user overlay dismissal through `wb:overlay:close-request`,
 covering Escape, backdrop, close and dismiss controls. Mark a nonstandard cancel
@@ -95,7 +100,7 @@ Public API:
   newly injected forms and controls.
 
 `begin` options: `label`, `native` (default false), `progress` (default true in
-overlays), `inline` (true shows ordinary status), `feedback` (false adds no status
+overlays), `inline` (true shows ordinary status; `compact` uses an adjacent spinner and status), `feedback` (false adds no status
 or progress markup), `feedbackTarget` (connected Element in the same overlay),
 and `lockClose` (default true). A cleanup callback reports no success by itself.
 
@@ -163,3 +168,5 @@ keyboard behavior, light/dark modes and reduced motion. The dependency-free
 browser fixture is `packages/webblocks/tests/action-feedback.html`; its synthetic
 payload endpoint is `action-feedback-post.php`. Open it in the operator's
 existing browser session; it does not launch a browser or call product services.
+
+For work without a button, use `begin(surface, null, {progress: false, inline: 'compact', feedbackTarget: statusSlot})`. Place the connected status slot beside the affected control or in the owning list header, outside the busy surface and inside the same overlay. Keep repeat protection and cleanup tied to the real request; no additional progress bar or overlay is needed.

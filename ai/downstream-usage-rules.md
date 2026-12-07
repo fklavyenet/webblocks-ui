@@ -348,3 +348,5 @@ Use explicit exclusions/narrow adapters rather than duplicate generic bars.
 See `docs/action-feedback.md` and package INTEGRATION for API/options, host
 ownership, compatibility and acceptance. Never treat this API as shipped in an
 older pin or pin a nonexistent release.
+
+Action feedback supports inherited `data-wb-action-progress="false"` to suppress generic bars without disabling button feedback or repeat protection. For buttonless work, `inline: "compact"` with an explicit `feedbackTarget` composes a small spinner and live status beside the control or list header. Existing defaults and detailed host-owned progress remain compatible.
