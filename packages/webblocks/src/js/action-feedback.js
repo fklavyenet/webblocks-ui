@@ -150,7 +150,7 @@
       }
       var compactInline = options.inline === 'compact';
       if (compactInline) {
-        feedback.className = 'wb-cluster wb-cluster-1';
+        feedback.className = 'wb-cluster wb-gap-1';
         var inlineSpinner = document.createElement('span');
         inlineSpinner.className = 'wb-spinner wb-spinner-sm';
         inlineSpinner.setAttribute('aria-hidden', 'true');
