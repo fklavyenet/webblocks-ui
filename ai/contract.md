@@ -408,6 +408,32 @@ New framed card images use `wb-card-media--frame` and a direct `wb-card-media-vi
 
 ## WebBlocks Action Feedback
 
+For small adjacent outcomes, opt in with `data-wb-action-feedback="adjacent"`
+or `begin(..., {inline: 'adjacent'})`. Use `wb-action-feedback` for aligned
+wrapping layout and `wb-action-result` for a dedicated optional live slot.
+The runtime owns pending/result icons, localized text announcements and
+cleanup; the invoked control keeps its content/name/size and the existing
+registry guards form/modal work. This mode adds no generic progress bar.
+
+Only verified outcomes go to `finish({status: 'success'|'error', message})`.
+Plain `finish()` is cleanup without success. Instant/external completed work
+can call `WBActionFeedback.result(control, {status, message, feedbackTarget})`;
+it never releases a pending request. Messages persist until the next operation
+or `clearResult(control)`, which retains authored slots. Hosts own localized
+messages (`data-wb-action-success`/`data-wb-action-error` fallbacks), transport,
+domain validation, favorite/pin state and recovery. No invented outcomes,
+timed unlocks, duplicate result mechanisms or inserted HTML labels.
+
+Copy and password generation use the shared renderer when opted in, retaining
+their existing localized attributes and status targets. Migrate dedicated
+targets from `wb-alert`/`wb-sr-only` to `wb-action-result` for this mode.
+Slots selected by `data-wb-action-result`/`feedbackTarget` stay connected,
+outside busy controls and in the same overlay. Invalid explicit slots reject
+`begin` before acquiring a lock. Keep `webblocks-icons.css` for the shipped
+`check`/`triangle-alert` glyphs. Existing default hooks, contextual validation
+alerts and detailed job progress remain compatible. See the public contract
+and `docs/action-feedback.html` for the seven action examples.
+
 Use the shared `WBActionFeedback` runtime for processing feedback and repeat
 activation protection on product-owned action flows. Opt in owning forms/shells
 with `data-wb-action-feedback` and localized `data-wb-action-label`; exclude

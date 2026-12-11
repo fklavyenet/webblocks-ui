@@ -468,3 +468,12 @@ See [the public contract](docs/action-feedback.md) and the package integration
 reference. Do not fork generic request locks/feedback templates downstream.
 Existing detailed update modals, stages, elapsed time and recovery remain owned
 by the update host/Publisher Client.
+
+Small outcomes can opt into `data-wb-action-feedback="adjacent"` and the
+`wb-action-feedback`/`wb-action-result` composition. The shared runtime renders
+pending/success/error beside the unchanged control. Explicit verified outcomes
+go to `finish({status, message})` or `WBActionFeedback.result`; plain `finish()`
+never implies success. Copy/generation reuse the same renderer when opted in.
+Existing default feedback, validation alerts and detailed job flows remain
+compatible. See [live examples](docs/action-feedback.html) and the public contract
+for localization, slots, persistence and stateful controls.

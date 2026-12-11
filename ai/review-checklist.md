@@ -166,6 +166,10 @@ Use this checklist after downstream UI changes that use WebBlocks UI.
 
 ## WebBlocks Action Feedback
 
+- [ ] Adjacent results explicitly opt in, retain control nodes/names/dimensions, use shipped visible icon anatomy and wrap with readable light/dark/auto and RTL styles. No alert box is added for a short acknowledgement.
+- [ ] Outcomes are verified and localized; plain/repeated cleanup invents no success. Pending locks cannot be bypassed by `result`/`clearResult`; generated/explicit slots, missing text/targets, repeated messages and native/legacy overlays are checked.
+- [ ] Copy/generation reuse the renderer when opted in and retain old hooks otherwise. Favorite/pin state, contextual validation alerts and detailed jobs remain host-owned. Authored slots stay connected, outside busy controls and inside the active overlay.
+
 - [ ] Product-owned actions use the released `WBActionFeedback` registry with localized labels, explicit scopes/exclusions and no copied generic JS/Blade feedback mechanism.
 - [ ] Validation/cancellation, double click/Enter, successful-control and file/submitter payloads, external controls, original disabled/ARIA states, icon dimensions and source/dist are verified.
 - [ ] Native/legacy overlay close guards, connected live status outside busy subtrees, appropriate async cleanup, independent surfaces and BFCache behavior are verified.

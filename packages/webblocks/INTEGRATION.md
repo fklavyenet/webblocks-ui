@@ -409,6 +409,33 @@ protection; `WBBusySubmit` remains a compatibility entry point. See the
 [Action Feedback contract](../../docs/action-feedback.md) for native forms,
 asynchronous/queued lifetimes, modal guards and preserving detailed updates.
 
+For compact outcomes beside a control, opt in with
+`data-wb-action-feedback="adjacent"` or `begin(..., {inline: 'adjacent'})`.
+Use `wb-action-feedback` around the control and optional `wb-action-result`
+live slot. An authored slot is selected with `data-wb-action-result` or
+`feedbackTarget`; it stays mounted and outside the busy control in the same
+overlay. The invoked button keeps its original nodes/name/size; the shared
+registry still guards form/modal work. This mode adds no generic progress bar.
+The shipped icon stylesheet provides the `check`/`triangle-alert` glyphs.
+
+After verifying the actual result, call
+`finish({status: 'success'|'error', message: translatedMessage})`.
+`finish()` alone never implies success. Fallback messages use
+`data-wb-action-success`/`data-wb-action-error`. For completed instant operations,
+`WBActionFeedback.result(control, {status, message, feedbackTarget})` renders
+the same result; it refuses pending operations and never unlocks a request.
+`clearResult(control)` clears only the result, retaining authored slots.
+Messages persist until the next operation or explicit cleanup, wrap in RTL and
+narrow layouts, and never rely on color alone. Missing/invalid explicit slots
+reject `begin` before it acquires a lock. Missing outcome text invents no label.
+
+Clipboard and password generation adopt this renderer through the same opt-in
+and their existing localized feedback attributes/status targets. Replace
+`wb-alert`/`wb-sr-only` with `wb-action-result` on dedicated status targets when
+migrating. Existing unopted hooks remain unchanged. Hosts retain actual outcomes,
+stateful-control updates, validation alerts and detailed durable-job progress.
+See [runnable examples](../../docs/action-feedback.html).
+
 ### Badges
 
 ```html

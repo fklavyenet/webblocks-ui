@@ -1,12 +1,116 @@
 # WebBlocks Action Feedback
 
-WebBlocks Action Feedback is the shared standard for work-in-progress feedback
-and repeat activation protection on product-owned admin, auth, account and
+WebBlocks Action Feedback is the shared standard for work-in-progress feedback,
+compact adjacent outcomes and repeat activation protection on product-owned admin, auth, account and
 interactive screens. The shipped `WBActionFeedback` runtime owns the request
 registry, transient indicator markup, restoration and interaction guards.
 Hosts own translated labels, confirmation, authorization, transport, durable
-job state and persistent results. Do not copy this runtime or a feedback Blade
+job state and the actual outcome. Do not copy this runtime or a feedback Blade
 template into each product. No framework, plugin or additional runtime is needed.
+
+## Adjacent outcomes
+
+Opt in with `data-wb-action-feedback="adjacent"` on a control, form or owning
+shell, or pass `inline: 'adjacent'` to `begin`. Existing modes and plain cleanup
+callbacks keep their behavior. The adjacent mode retains the invoked control's
+content, dimensions and accessible action name while showing a small spinner
+and localized label beside it. Only the invoked control is marked busy; the
+request registry still protects the whole owning form/modal. The connected
+live result stays outside that busy control, inside the active overlay.
+It adds no generic progress bar. Use the existing progress/detailed-job mode
+for long operations instead.
+An explicit `inline` API option takes precedence over an inherited mode.
+
+Wrap the control and its result in `wb-action-feedback` for aligned, wrapping
+layout. The runtime generates a `span.wb-action-result` immediately after the
+control, or uses an authored slot selected by `data-wb-action-result` or the
+`feedbackTarget` option. Slots must be connected, outside busy subtrees, in the
+same overlay, and must not contain the invoking control. An invalid explicit
+slot rejects `begin` without dispatching or acquiring a lock. Authored slots
+are dedicated result regions: their contents are replaced, but the region
+remains mounted when cleared. Do not put unrelated content inside them.
+Buttonless work on a modal/drawer root requires an explicit slot inside that
+overlay. A generated sibling must never escape a native dialog or enter an
+already busy ancestor. `isAdjacent(control)` reports the inherited opt-in for
+adapters that need to choose between existing and adjacent feedback.
+
+```html
+<span class="wb-action-feedback">
+  <button type="button" class="wb-btn wb-btn-secondary"
+          data-wb-action-feedback="adjacent"
+          data-wb-action-label="Testing…"
+          data-wb-action-result="#connection-result">Test connection</button>
+  <span id="connection-result" class="wb-action-result"
+        role="status" aria-live="polite" aria-atomic="true"></span>
+</span>
+```
+
+After verifying the actual outcome, pass an explicit result to the original
+cleanup callback. Calling `finish()` alone means cleanup, never success.
+Repeated completion is a no-op, so a late callback cannot overwrite its result.
+
+```js
+var finish = WBActionFeedback.begin(form, button, {
+  inline: 'adjacent', label: translatedSavingLabel
+});
+if (!finish) return;
+try {
+  // Host dispatches once and verifies its response, including domain failures.
+  await saveAndVerify();
+  finish({ status: 'success', message: translatedSavedLabel });
+} catch (error) {
+  finish({ status: 'error', message: translatedSaveError });
+}
+// For cancellation or an unknown outcome, call finish() without a result.
+```
+
+The host can supply localized fallback messages with `data-wb-action-success`
+and `data-wb-action-error`. Missing messages never produce invented English
+outcomes. Completed instant or externally managed operations can call
+`WBActionFeedback.result(control, {status: 'success'|'error', message,
+feedbackTarget})`; this does not dispatch, change a control's state or release
+an active request. It returns the result region, or null for invalid/pending
+operations. `clearResult(control)` removes generated results or empties an
+authored slot without releasing any request lock.
+
+Success uses the shipped `check` icon; error uses `triangle-alert`. Load
+`webblocks-icons.css` alongside the UI CSS. Text carries the result independently
+of color and icons. Both success and error stay until the next operation or
+explicit cleanup, with no expiry timer. Repeated messages are announced through
+one polite live region. Text is assigned as text, never interpreted as HTML.
+Long messages wrap, spacing follows RTL, and colors support light, dark and
+system modes. Adjacent spinners stop animating under reduced motion. For a
+reserved authored slot, set `--wb-action-result-width` to an appropriate width
+in the host stylesheet; it is capped at the available inline size.
+
+### Copy and generation
+
+The existing `data-wb-copy` and `data-wb-password-generate` hooks use this result
+renderer when their action opts into adjacent feedback. Keep their existing
+localized success/error attributes. Existing `data-wb-copy-status` and
+`data-wb-password-status` targets remain supported; when opting in, use
+`wb-action-result` on their dedicated spans instead of `wb-alert` or
+`wb-sr-only`. Without opt-in, existing visible/authored and screen-reader-only
+announcements remain unchanged. No page-local Clipboard/generation handler is
+needed. Copy uses the shared lock while writing and preserves browser user
+activation. Neither instant operation needs a visible pending spinner.
+
+### Choosing an outcome
+
+| Action | Adjacent outcome | Host responsibility |
+|---|---|---|
+| Copy text or a link | Copied / actionable failure | Source value and localized message |
+| Generate a password | Generated / secure-generation failure | Password policy and validation |
+| Test a connection | Testing… → Connected / error | Actual response and connection checks |
+| Refresh content | Refreshing… → Updated / error | Successfully rendered fresh data |
+| Save settings | Saving… → Saved / error | Persistence and response validation |
+| Favorite or pin | Saving… → confirmed control state | Update label and `aria-pressed` only after confirmation; `finish()` can omit a redundant success message |
+| Validate | Checking… → Valid / concise error | Validation rules and field-level errors |
+
+Keep field errors, blocking failures and destructive-action results in their
+existing contextual alerts. Preserve detailed stages, recovery and progress
+for updates, imports and durable jobs. Request acceptance is not completion.
+Try the [live examples](action-feedback.html).
 
 ## Native forms
 
@@ -100,7 +204,7 @@ Public API:
   newly injected forms and controls.
 
 `begin` options: `label`, `native` (default false), `progress` (default true in
-overlays), `inline` (true shows ordinary status; `compact` uses an adjacent spinner and status), `feedback` (false adds no status
+overlays), `inline` (true shows ordinary status; `compact` uses an adjacent spinner and status; `adjacent` preserves the control and supports explicit outcomes), `feedback` (false adds no status
 or progress markup), `feedbackTarget` (connected Element in the same overlay),
 and `lockClose` (default true). A cleanup callback reports no success by itself.
 

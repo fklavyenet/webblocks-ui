@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Action feedback — WebBlocks UI</title>
+  <link rel="stylesheet" href="../packages/webblocks/dist/webblocks-ui.css">
+  <link rel="stylesheet" href="../packages/webblocks/dist/webblocks-icons.css">
+</head>
+<body>
+<main class="wb-content-shell">
+  <header class="wb-content-header">
+    <a href="primitives.html">Primitives</a>
+    <h1 class="wb-content-title">Action feedback</h1>
+    <p>Small acknowledgements beside the action. Controls keep their labels, icons and dimensions.</p>
+  </header>
+  <div class="wb-content-body wb-stack wb-stack-6">
+    <div class="wb-cluster wb-gap-4">
+      <div class="wb-field"><label class="wb-label" for="demo-result">Simulated outcome</label><select id="demo-result" class="wb-select"><option value="success">Success</option><option value="error">Error</option></select></div>
+      <div class="wb-field"><label class="wb-label" for="demo-mode">Appearance</label><select id="demo-mode" class="wb-select"><option value="light">Light</option><option value="dark">Dark</option><option value="auto">System</option></select></div>
+      <div class="wb-field"><label class="wb-label" for="demo-direction">Direction</label><select id="demo-direction" class="wb-select"><option value="ltr">Left to right</option><option value="rtl">Right to left</option></select></div>
+    </div>
+    <p>Connection, refresh, save, favorite and validation examples simulate a response without sending a request. Copy and generation use the shipped hooks. Errors remain visible until the next attempt.</p>
+    <section class="wb-card">
+      <div class="wb-card-header"><h2 class="wb-card-title">Adjacent feedback</h2></div>
+      <div class="wb-card-body wb-stack wb-stack-6" data-wb-action-feedback="adjacent">
+        <div class="wb-field">
+          <label class="wb-label" for="example-link">Copy a link</label>
+          <input id="example-link" class="wb-input" value="https://example.test/preview" readonly>
+          <span class="wb-action-feedback"><button type="button" class="wb-btn wb-btn-ghost wb-btn-icon" data-wb-copy data-wb-target="#example-link" data-wb-copy-success="Copied" data-wb-copy-error="Could not copy. Try selecting the link manually." aria-label="Copy link" data-wb-tooltip="Copy link"><i class="wb-icon wb-icon-copy" aria-hidden="true"></i></button></span>
+        </div>
+        <div class="wb-field">
+          <label class="wb-label" for="example-password">Generate a password</label>
+          <input id="example-password" class="wb-input" type="password" autocomplete="off">
+          <span class="wb-action-feedback"><button type="button" class="wb-btn wb-btn-secondary" data-wb-password-generate data-wb-target="#example-password" data-wb-password-generated="Generated" data-wb-password-generate-error="Could not generate a secure password."><i class="wb-icon wb-icon-sparkles" aria-hidden="true"></i>Generate</button></span>
+        </div>
+        <div class="wb-stack wb-stack-2"><h3>Test a connection</h3><span class="wb-action-feedback"><button type="button" class="wb-btn wb-btn-secondary" data-feedback-demo="connection" data-wb-action-label="Testing…"><i class="wb-icon wb-icon-plug" aria-hidden="true"></i>Test connection</button></span></div>
+        <div class="wb-stack wb-stack-2"><h3>Refresh content</h3><span class="wb-action-feedback"><button type="button" class="wb-btn wb-btn-secondary" data-feedback-demo="refresh" data-wb-action-label="Refreshing…"><i class="wb-icon wb-icon-refresh-cw" aria-hidden="true"></i>Refresh</button></span></div>
+        <div class="wb-stack wb-stack-2"><h3>Save settings</h3><span class="wb-action-feedback"><button type="button" class="wb-btn wb-btn-primary" data-feedback-demo="save" data-wb-action-label="Saving…"><i class="wb-icon wb-icon-save" aria-hidden="true"></i>Save changes</button></span></div>
+        <div class="wb-stack wb-stack-2"><h3>Add to favorites</h3><span class="wb-action-feedback"><button type="button" class="wb-btn wb-btn-secondary" data-feedback-demo="favorite" data-wb-action-label="Saving preference…" aria-pressed="false"><i class="wb-icon wb-icon-star" aria-hidden="true"></i><span>Favorite</span></button></span></div>
+        <div class="wb-stack wb-stack-2"><h3>Validate a form</h3><span class="wb-action-feedback"><button type="button" class="wb-btn wb-btn-secondary" data-feedback-demo="validate" data-wb-action-label="Checking…"><i class="wb-icon wb-icon-check" aria-hidden="true"></i>Validate</button></span></div>
+      </div>
+    </section>
+    <section class="wb-card"><div class="wb-card-body wb-stack wb-stack-3">
+      <h2>Integration</h2>
+      <p>Enable <code>data-wb-action-feedback="adjacent"</code> on the action or its owning scope. Wrap a control and its result in <code>wb-action-feedback</code> to keep them aligned and allow wrapping on small screens. Keep localized outcome messages in the host.</p>
+      <pre><code>var finish = WBActionFeedback.begin(form, button, {
+  inline: 'adjacent', label: translatedSavingLabel
+});
+if (!finish) return;
+// After the host verifies the actual response:
+finish({ status: 'success', message: translatedSavedLabel });
+// On failure: finish({ status: 'error', message: translatedError });
+// On cancellation or unknown outcome: finish();</code></pre>
+      <p>Success and error remain until the next operation or <code>clearResult(control)</code>. Stateful controls update their own label and <code>aria-pressed</code> after confirmation. Field validation, destructive actions and detailed jobs retain their existing inline alerts and progress.</p>
+      <a href="action-feedback.md">Complete contract</a><a href="../packages/webblocks/tests/action-feedback.html">Browser acceptance checks</a>
+    </div></section>
+  </div>
+</main>
+<script src="../packages/webblocks/dist/webblocks-ui.js"></script>
+<script src="action-feedback.js"></script>
+</body>
+</html>

@@ -634,4 +634,8 @@ use a separate `label[for]` and matching control id, not a div inside a label.
 
 `WBActionFeedback` composes busy buttons, compact spinners, native progress and
 overlay guards. It owns one transient request registry, not transport or durable
-job results. See [Action Feedback](docs/action-feedback.md).
+job results. Opt-in `wb-action-feedback` and `wb-action-result` compose compact
+adjacent outcomes without replacing the invoked control. Verified success/error
+is explicit; plain cleanup never implies success. Copy and generation reuse
+the same renderer when opted in. See [Action Feedback](docs/action-feedback.md)
+and [live examples](docs/action-feedback.html).

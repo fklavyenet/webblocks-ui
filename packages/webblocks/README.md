@@ -345,6 +345,7 @@ packages/webblocks/
 - `scripts/validate-native-inputs.sh` verifies the native file, color, and range contracts match source, dist, and integration documentation
 - `scripts/validate-password-generator.sh` verifies secure password generation, localized feedback hooks, built runtime inclusion, and documentation coverage
 - `scripts/validate-clipboard.sh` verifies the general Clipboard contract, empty-target state, localized feedback, and source/dist documentation coverage
+- Open `tests/action-feedback.html?bundle=source` and `?bundle=dist` through a PHP server for shared request guards, native payloads, adjacent outcomes, overlay/slot ownership and Clipboard/generation adapters. See the [contract](../../docs/action-feedback.md) and [live examples](../../docs/action-feedback.html).
 - `scripts/validate-table.sh` verifies table CSS, sorting runtime inclusion and documentation; open `tests/table-sort.html` through a local HTTP server for dependency-free browser behavior tests
 - Open `tests/detail-list.html` in the existing Chrome session for semantic detail-list layouts, border variants, 640 px stacking, long text, nested lists, source/dist, themes, RTL indentation and preserved legacy div/span geometry and typography; repeat with `?source=1`. No WebBlocks JavaScript is loaded. See the [native detail-list contract](INTEGRATION.md#semantic-detail-lists-and-tables) before migrating consumers.
 - Open `tests/stat.html` for native name/value semantics, preserved legacy spacing/typography, narrow layouts, themes and RTL; repeat with `?source=1`.

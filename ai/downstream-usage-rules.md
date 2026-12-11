@@ -328,6 +328,20 @@ Tabs pair `[data-wb-tab]` controls with panels by id. Hosts may render the initi
 
 ## WebBlocks Action Feedback
 
+Use opt-in `data-wb-action-feedback="adjacent"` or `inline: 'adjacent'` for
+small pending/results beside the original control. Compose with
+`wb-action-feedback` and optional `wb-action-result` live slots, the shipped
+icon stylesheet and host-localized labels. Report verified outcomes through
+`finish({status, message})`; plain cleanup never implies success. Completed
+instant work uses `WBActionFeedback.result`; it never releases a pending lock.
+Copy/generation share this renderer only when opted in. Migrate dedicated
+status slots from `wb-alert`/`wb-sr-only` to `wb-action-result` for that mode.
+Results persist until the next operation or `clearResult`, retaining authored
+slots. Keep live regions outside busy controls and in the active overlay;
+invalid explicit slots reject work before dispatch. Hosts retain favorite/pin
+state, validation errors and detailed job progress. Do not fork this design
+or infer job success from request acceptance. See `docs/action-feedback.md`.
+
 Use the shared `WBActionFeedback` runtime for processing feedback and repeat
 activation protection on product-owned action flows. Opt in owning forms/shells
 with `data-wb-action-feedback` and localized `data-wb-action-label`; exclude
