@@ -310,6 +310,7 @@ cat \
   "$ROOT/src/css/primitives/filter-bar.css" \
   "$ROOT/src/css/primitives/action-menu.css" \
   "$ROOT/src/css/primitives/loading.css" \
+  "$ROOT/src/css/primitives/action-feedback.css" \
   "$ROOT/src/css/primitives/popover.css" \
   "$ROOT/src/css/primitives/drawer.css" \
   "$ROOT/src/css/primitives/command-palette.css" \

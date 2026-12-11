@@ -88,6 +88,14 @@
   }
 
   function announce(button, attribute, fallback) {
+    if (window.WBActionFeedback && WBActionFeedback.isAdjacent(button)) {
+      WBActionFeedback.result(button, {
+        status: attribute === 'data-wb-password-generated' ? 'success' : 'error',
+        message: button.getAttribute(attribute) || fallback,
+        feedbackTarget: resolveSelector(button, 'data-wb-password-status')
+      });
+      return;
+    }
     var region = statusRegion(button);
     if (!region) return;
 
@@ -145,7 +153,8 @@
 
   function generate(button) {
     var input = resolveTarget(button);
-    if (!input || button.disabled || input.disabled || input.readOnly) return null;
+    if (!input || button.disabled || button.getAttribute('aria-disabled') === 'true' || input.disabled || input.readOnly
+        || (window.WBActionFeedback && WBActionFeedback.isPending(button))) return null;
 
     try {
       var password = randomPassword(lengthFor(button), alphabetFor(button));

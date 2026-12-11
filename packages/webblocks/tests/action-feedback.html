@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-mode="light">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Action feedback tests — WebBlocks UI</title><link rel="stylesheet" href="../dist/webblocks-ui.css"></head>
+<title>Action feedback tests — WebBlocks UI</title><link rel="stylesheet" href="../dist/webblocks-ui.css"><link rel="stylesheet" href="../dist/webblocks-icons.css"></head>
 <body><main class="wb-container wb-container-md wb-stack wb-stack-4 wb-py-6">
 <h1>WebBlocks Action Feedback</h1><p id="summary" role="status">Running checks.</p>
 <ul id="failures" class="wb-marker-list"></ul><div id="fixture"></div>
@@ -41,7 +41,7 @@
   }
   try {
     if (bundle === 'source') {
-      for (var path of ['utils/storage', 'utils/dom', 'utils/overlay', 'modal', 'drawer', 'action-feedback', 'busy-submit']) await load('../src/js/' + path + '.js');
+      for (var path of ['utils/storage', 'utils/dom', 'utils/overlay', 'modal', 'drawer', 'clipboard', 'password-generator', 'action-feedback', 'busy-submit']) await load('../src/js/' + path + '.js');
     } else await load('../dist/webblocks-ui.js');
     check(Boolean(window.WBActionFeedback && window.WBBusySubmit), 'Public APIs available');
     var api = WBActionFeedback;
@@ -221,6 +221,142 @@
     check(api.isPending(link) && modifier.defaultPrevented && linkHostReached, 'Pending link can retain a distinct modifier navigation');
     window.removeEventListener('click', stopNavigation); pendingLink();
     check(!link.hasAttribute('aria-busy'), 'Direct control surface restores original busy state'); link.remove();
+
+    // Adjacent results extend the same registry without changing legacy defaults.
+    var adjacentForm = make();
+    adjacentForm.setAttribute('data-wb-action-feedback', 'adjacent');
+    var adjacentButton = adjacentForm.querySelector('button');
+    var originalNode = adjacentButton.firstChild;
+    var adjacentWidth = adjacentButton.getBoundingClientRect().width;
+    var adjacentFinish = api.begin(adjacentForm, adjacentButton);
+    await wait();
+    var resultSlot = adjacentButton.nextElementSibling;
+    check(resultSlot.classList.contains('wb-action-result') && resultSlot.textContent === 'Saving…', 'Opt-in creates adjacent pending status');
+    check(!resultSlot.closest('[aria-busy="true"]') && !adjacentForm.hasAttribute('aria-busy'), 'Adjacent live result stays outside busy control');
+    check(adjacentButton.firstChild === originalNode && Math.abs(adjacentWidth - adjacentButton.getBoundingClientRect().width) < 1, 'Adjacent work preserves button contents and size');
+    check(new FormData(adjacentForm, adjacentButton).get('intent') === 'save', 'Adjacent submitter remains successful');
+    adjacentFinish({status: 'success', message: 'Saved'}); await wait();
+    resultSlot = adjacentButton.nextElementSibling;
+    check(resultSlot.dataset.wbActionState === 'success' && resultSlot.textContent === 'Saved' && resultSlot.querySelector('.wb-icon-check'), 'Verified success renders check and localized text');
+    check(getComputedStyle(resultSlot.querySelector('.wb-icon')).backgroundColor !== 'rgba(0, 0, 0, 0)', 'Result icon uses the shipped visible mask anatomy');
+    check(!api.isPending(adjacentForm) && !adjacentButton.hasAttribute('aria-disabled') && adjacentButton.firstChild === originalNode, 'Result releases lock and retains original control');
+    var savedSlot = resultSlot;
+    adjacentFinish({status: 'error', message: 'Late failure'}); await wait();
+    check(savedSlot.isConnected && savedSlot.textContent === 'Saved', 'Repeated completion cannot overwrite a result');
+    check(getComputedStyle(savedSlot).backgroundColor === 'rgba(0, 0, 0, 0)' && getComputedStyle(savedSlot).borderTopWidth === '0px', 'Result has no alert box chrome');
+    adjacentFinish = api.begin(adjacentForm, adjacentButton);
+    adjacentFinish({status: 'error', message: 'Not saved. Try again.'}); await wait();
+    resultSlot = adjacentButton.nextElementSibling;
+    check(resultSlot.dataset.wbActionState === 'error' && resultSlot.textContent === 'Not saved. Try again.' && resultSlot.querySelector('.wb-icon-triangle-alert'), 'Actionable error stays visible with distinct icon');
+    adjacentFinish = api.begin(adjacentForm, adjacentButton); adjacentFinish(); await wait();
+    check(!adjacentForm.querySelector('.wb-action-result'), 'Plain cleanup implies no successful result');
+    adjacentForm.setAttribute('data-wb-action-success', 'Changes saved');
+    adjacentFinish = api.begin(adjacentForm, adjacentButton); adjacentFinish({status: 'success'}); await wait();
+    check(adjacentForm.querySelector('.wb-action-result').textContent === 'Changes saved', 'Localized form success fallback is supported');
+    api.clearResult(adjacentButton);
+    check(!adjacentForm.querySelector('.wb-action-result'), 'Explicit cleanup removes generated result only');
+
+    var authoredSlot = document.createElement('span'); authoredSlot.id = 'authored-result'; authoredSlot.className = 'wb-action-result';
+    adjacentForm.append(authoredSlot); adjacentForm.setAttribute('data-wb-action-result', '#authored-result');
+    adjacentFinish = api.begin(adjacentForm, adjacentButton); adjacentFinish({status: 'success', message: '<b>Plain text</b>'}); await wait();
+    check(authoredSlot.textContent === '<b>Plain text</b>' && !authoredSlot.querySelector('b'), 'Result labels are text, never injected HTML');
+    api.clearResult(adjacentButton);
+    check(authoredSlot.isConnected && !authoredSlot.textContent && authoredSlot.getAttribute('role') === 'status', 'Authored live region remains connected after cleanup');
+    check(api.result(adjacentButton, {status: 'unknown', message: 'Wrong'}) === null && api.result(adjacentButton, {status: 'error'}) === null, 'Unknown or unlocalized outcomes produce no invented result');
+    var outsideControl = document.createElement('button'); outsideControl.type = 'submit'; outsideControl.setAttribute('form', adjacentForm.id = 'adjacent-external'); outsideControl.textContent = 'Save externally'; fixture.append(outsideControl);
+    adjacentFinish = api.begin(adjacentForm, outsideControl); adjacentFinish({status: 'success'}); await wait();
+    check(authoredSlot.textContent === 'Changes saved' && api.isAdjacent(outsideControl), 'External controls inherit owning form mode, slot and messages');
+    api.clearResult(outsideControl); outsideControl.remove();
+    adjacentForm.setAttribute('data-wb-action-result', '#missing-slot');
+    check(api.begin(adjacentForm, adjacentButton) === null && !api.isPending(adjacentForm), 'Invalid explicit result slot cannot leave a lock behind');
+    adjacentForm.removeAttribute('data-wb-action-result');
+    var asyncControl = document.createElement('button'); asyncControl.type = 'button'; asyncControl.className = 'wb-btn wb-btn-icon'; asyncControl.setAttribute('aria-label','Refresh'); asyncControl.innerHTML = '<i class="wb-icon wb-icon-refresh-cw" aria-hidden="true"></i>'; fixture.append(asyncControl);
+    var adjacentAsync = api.begin(asyncControl, asyncControl, {inline:'adjacent', label:'Refreshing…'});
+    check(click(asyncControl).defaultPrevented, 'Pending type-button actions share repeat activation guard');
+    check(api.result(asyncControl, {status:'success', message:'Too early'}) === null, 'A result cannot bypass a pending operation');
+    adjacentAsync({status:'success', message:'Updated'}); await wait();
+    check(asyncControl.getAttribute('aria-label') === 'Refresh' && asyncControl.nextElementSibling.textContent === 'Updated', 'Icon action keeps its action name after completion');
+    api.clearResult(asyncControl); asyncControl.remove();
+
+    for (var nativeResult of [false, true]) {
+      var resultModal = document.createElement(nativeResult ? 'dialog' : 'div'); resultModal.className='wb-modal'; resultModal.setAttribute('aria-label','Adjacent result');
+      resultModal.innerHTML='<div class="wb-modal-dialog"><div class="wb-modal-body"><span class="wb-action-feedback"><button type="button" class="wb-btn">Test connection</button></span></div></div>';
+      fixture.append(resultModal); WBModal.open(resultModal); await wait();
+      var resultButton=resultModal.querySelector('button');
+      var doneResult=api.begin(resultButton,resultButton,{inline:'adjacent',label:'Testing…'});
+      await wait(); check(resultModal.contains(resultButton.nextElementSibling) && !resultModal.querySelector('progress'), 'Adjacent feedback stays in '+(nativeResult?'native':'legacy')+' overlay without generic bar');
+      doneResult({status:'error',message:'Check the URL.'}); await wait();
+      check(resultModal.querySelector('.wb-action-result').textContent==='Check the URL.', 'Overlay error survives cleanup in active dialog');
+      check(api.result(resultButton,{status:'success',message:'Misplaced',feedbackTarget:authoredSlot})===null, 'Results cannot escape active overlay');
+      api.clearResult(resultButton); WBModal.close(resultModal); await wait(); resultModal.remove();
+    }
+
+    // Shared instant-operation adapters do not access the real clipboard.
+    var copyHost=document.createElement('div'); copyHost.className='wb-action-feedback';
+    copyHost.innerHTML='<input id="synthetic-copy" value="Synthetic URL"><button type="button" data-wb-copy data-wb-target="#synthetic-copy" data-wb-action-feedback="adjacent" data-wb-copy-success="Copied" data-wb-copy-error="Copy denied">Copy</button>';
+    fixture.append(copyHost); var copyButton=copyHost.querySelector('button');
+    var clipboardDescriptor=Object.getOwnPropertyDescriptor(navigator,'clipboard');
+    try {
+      var copyCalls=0, releaseCopy;
+      Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:function(text){copyCalls++; check(text==='Synthetic URL','Copy adapter passes only source text'); return new Promise(function(resolve){releaseCopy=resolve;});}}});
+      var copying=WBClipboard.copy(copyButton);
+      check(api.isPending(copyButton) && await WBClipboard.copy(copyButton)===false && copyCalls===1, 'Clipboard uses existing registry to reject duplicate writes');
+      releaseCopy(); check(await copying===true,'Successful clipboard result preserved'); await wait();
+      check(copyHost.querySelector('.wb-action-result').textContent==='Copied' && !copyHost.querySelector('.wb-sr-only') && !api.isPending(copyButton), 'Copy adapter uses one shared visible live region');
+      navigator.clipboard.writeText=function(){return Promise.reject(new Error('Synthetic denial'));};
+      check(await WBClipboard.copy(copyButton)===false,'Clipboard rejection retains false result'); await wait();
+      check(copyHost.querySelector('[data-wb-action-state="error"]').textContent==='Copy denied','Clipboard error is localized and visible');
+      navigator.clipboard.writeText=function(){throw new Error('Synthetic synchronous denial');};
+      check(await WBClipboard.copy(copyButton)===false && !api.isPending(copyButton),'Synchronous clipboard failure releases the shared lock');
+    } finally {
+      if (clipboardDescriptor) Object.defineProperty(navigator,'clipboard',clipboardDescriptor); else delete navigator.clipboard;
+    }
+    api.clearResult(copyButton); copyHost.remove();
+    var passwordHost=document.createElement('div'); passwordHost.className='wb-action-feedback';
+    passwordHost.innerHTML='<input id="synthetic-password" type="password"><button type="button" data-wb-password-generate data-wb-target="#synthetic-password" data-wb-action-feedback="adjacent" data-wb-password-generated="Generated">Generate</button>';
+    fixture.append(passwordHost); var passwordButton=passwordHost.querySelector('button');
+    check(Boolean(WBPasswordGenerator.generate(passwordButton)),'Password generation still returns a generated value'); await wait();
+    check(passwordHost.querySelector('.wb-action-result').textContent==='Generated' && !passwordHost.querySelector('.wb-sr-only'),'Password generation uses shared adjacent result');
+    api.clearResult(passwordButton); passwordHost.remove();
+    check(api.result('invalid', {status:'success',message:'Wrong'})===null, 'Invalid result control is rejected without throwing');
+    var pendingSlot=api.begin(adjacentForm,adjacentButton,{inline:'adjacent'});
+    api.clearResult(adjacentButton);
+    check(api.isPending(adjacentForm) && api.begin(adjacentForm,adjacentButton)===null,'Clearing a pending result never releases repeat protection');
+    pendingSlot();
+    var sharedSlot=document.createElement('span'); fixture.append(sharedSlot);
+    var sharedA=document.createElement('button'),sharedB=document.createElement('button'); sharedA.type=sharedB.type='button'; fixture.append(sharedA,sharedB);
+    var sharedDone=api.begin(sharedA,sharedA,{inline:'adjacent',feedbackTarget:sharedSlot,label:'Testing…'});
+    check(api.begin(sharedB,sharedB,{inline:'adjacent',feedbackTarget:sharedSlot})===null && !api.isPending(sharedB),'An independent action cannot steal a pending result slot');
+    sharedDone({status:'success',message:'First result'});
+    api.result(sharedB,{status:'error',message:'Second result',feedbackTarget:sharedSlot}); await wait();
+    api.clearResult(sharedA);
+    check(sharedSlot.textContent==='Second result','Old result owner cannot clear the new owner’s message');
+    api.clearResult(sharedB); sharedSlot.remove(); sharedA.remove(); sharedB.remove();
+    var wrapping=document.createElement('div'); wrapping.className='wb-action-feedback'; wrapping.style.width='240px';
+    var wrapButton=document.createElement('button'); wrapButton.type='button'; wrapButton.className='wb-btn'; wrapButton.textContent='Validate'; wrapping.append(wrapButton); fixture.append(wrapping);
+    api.result(wrapButton,{status:'error',message:'FieldWithAnUnbrokenIdentifierThatMustWrapWithoutCreatingHorizontalPageOverflow'}); await wait();
+    var wrapResult=wrapButton.nextElementSibling;
+    check(wrapping.scrollWidth<=wrapping.clientWidth && wrapResult.scrollWidth<=wrapResult.clientWidth,'Long error labels wrap inside a narrow action group');
+    wrapping.dir='rtl';
+    check(wrapResult.querySelector('.wb-icon').getBoundingClientRect().left>wrapResult.querySelector('.wb-action-result-text').getBoundingClientRect().left,'Result icon follows RTL direction');
+    var originalMode=document.documentElement.getAttribute('data-mode');
+    document.documentElement.setAttribute('data-mode','dark');
+    check(getComputedStyle(wrapResult).color==='rgb(252, 165, 165)','Explicit dark mode uses readable error tone');
+    document.documentElement.setAttribute('data-mode','auto');
+    check(getComputedStyle(wrapResult).color===(matchMedia('(prefers-color-scheme: dark)').matches?'rgb(252, 165, 165)':'rgb(153, 27, 27)'),'System mode follows the actual preferred appearance');
+    if(originalMode===null)document.documentElement.removeAttribute('data-mode');else document.documentElement.setAttribute('data-mode',originalMode);
+    api.clearResult(wrapButton); wrapping.remove();
+    var busyParent=document.createElement('div'); busyParent.setAttribute('aria-busy','true');
+    var nestedAction=document.createElement('button'); nestedAction.type='button'; busyParent.append(nestedAction); fixture.append(busyParent);
+    check(api.begin(nestedAction,nestedAction,{inline:'adjacent'})===null && !api.isPending(nestedAction),'Generated live results cannot enter an already busy ancestor');
+    busyParent.remove();
+    var emptyModal=document.createElement('dialog'); emptyModal.className='wb-modal'; fixture.append(emptyModal);
+    check(api.begin(emptyModal,null,{inline:'adjacent'})===null && !api.isPending(emptyModal),'Buttonless overlay root requires an in-overlay result target');
+    emptyModal.remove();
+    var explicitCompact=api.begin(adjacentForm,adjacentButton,{inline:'compact',label:'Legacy compact…'}); await wait();
+    check(adjacentButton.textContent==='Legacy compact…' && adjacentForm.parentElement.querySelector('[data-wb-action-status]') && !adjacentForm.querySelector('.wb-action-result[data-wb-action-state="pending"]'),'Explicit compact option overrides inherited adjacent mode');
+    explicitCompact();
+    api.clearResult(adjacentButton); adjacentForm.parentElement.remove();
 
     // Exercise actual browser serialization to a local synthetic endpoint.
     var frame = document.createElement('iframe'); frame.hidden = true; fixture.append(frame);

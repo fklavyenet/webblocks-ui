@@ -83,6 +83,14 @@
   }
 
   function announce(button, attribute, fallback) {
+    if (window.WBActionFeedback && WBActionFeedback.isAdjacent(button)) {
+      WBActionFeedback.result(button, {
+        status: attribute === 'data-wb-copy-success' ? 'success' : 'error',
+        message: button.getAttribute(attribute) || fallback,
+        feedbackTarget: resolveSelector(button, 'data-wb-copy-status')
+      });
+      return;
+    }
     var region = statusRegion(button);
     if (!region) return;
 
@@ -128,20 +136,32 @@
   function copy(button) {
     var target = resolveTarget(button);
     var text = targetText(target);
-    if (!target || button.disabled || !text) return Promise.resolve(false);
+    if (!target || button.disabled || button.getAttribute('aria-disabled') === 'true' || !text
+        || (window.WBActionFeedback && WBActionFeedback.isPending(button))) return Promise.resolve(false);
 
-    if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
-      announce(button, 'data-wb-copy-error', ERROR_MESSAGE);
-      return Promise.resolve(false);
+    var finish = null;
+    if (window.WBActionFeedback && WBActionFeedback.isAdjacent(button)) {
+      finish = WBActionFeedback.begin(button, button, { feedback: false });
+      if (!finish) return Promise.resolve(false);
+      WBActionFeedback.clearResult(button);
     }
 
-    return navigator.clipboard.writeText(text).then(function () {
-      announce(button, 'data-wb-copy-success', SUCCESS_MESSAGE);
-      return true;
-    }).catch(function () {
-      announce(button, 'data-wb-copy-error', ERROR_MESSAGE);
-      return false;
-    });
+    function settle(success) {
+      if (finish) finish();
+      announce(button, success ? 'data-wb-copy-success' : 'data-wb-copy-error', success ? SUCCESS_MESSAGE : ERROR_MESSAGE);
+      return success;
+    }
+
+    if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+      return Promise.resolve(settle(false));
+    }
+
+    // Invoke immediately to retain the browser's user activation requirement.
+    try {
+      return Promise.resolve(navigator.clipboard.writeText(text)).then(function () {
+        return settle(true);
+      }, function () { return settle(false); });
+    } catch (_) { return Promise.resolve(settle(false)); }
   }
 
   document.addEventListener('click', function (event) {
