@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.44.0] — 2026-12-11
+
+### Added
+- Extend `WBActionFeedback` with opt-in adjacent pending and explicit success/error outcomes, retaining invoked control content, dimensions, accessible names and existing request guards.
+- Share persistent, localized, accessible result rendering with Clipboard and password generation. Keep existing unopted behavior and detailed progress flows compatible.
+- Add seven live action examples and source/dist browser coverage for results, slots, overlays, repeated actions, payloads and instant-operation adapters.
+- Verify 109 browser acceptance checks each against source and built JavaScript, including native multipart payloads, narrow layouts, explicit/system dark mode and RTL.
+
 ## [2.43.1] — 2026-12-07
 
 ### Fixed

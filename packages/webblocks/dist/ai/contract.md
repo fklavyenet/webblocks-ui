@@ -1,6 +1,6 @@
 # WebBlocks UI AI Contract
 
-Version: v2.43.1
+Version: v2.44.0
 
 This is the canonical downstream AI usage contract for WebBlocks UI. Downstream projects should reference the copy shipped with the pinned WebBlocks UI release.
 
@@ -407,6 +407,32 @@ Before finishing downstream UI work, verify:
 New framed card images use `wb-card-media--frame` and a direct `wb-card-media-viewport`; keep captions outside the viewport. Fit, aspect, surface and thumbnail size are independent. Use `wb-card--media-start`, `wb-card--media-end` or `wb-card--media-overlay` with `wb-card-content` only on explicitly enabled new layouts. Preserve all legacy card/media anatomy and aspect-auto behavior. Never nest an interactive media link or viewer trigger in a linked whole card. See package INTEGRATION.md for the complete API.
 
 ## WebBlocks Action Feedback
+
+For small adjacent outcomes, opt in with `data-wb-action-feedback="adjacent"`
+or `begin(..., {inline: 'adjacent'})`. Use `wb-action-feedback` for aligned
+wrapping layout and `wb-action-result` for a dedicated optional live slot.
+The runtime owns pending/result icons, localized text announcements and
+cleanup; the invoked control keeps its content/name/size and the existing
+registry guards form/modal work. This mode adds no generic progress bar.
+
+Only verified outcomes go to `finish({status: 'success'|'error', message})`.
+Plain `finish()` is cleanup without success. Instant/external completed work
+can call `WBActionFeedback.result(control, {status, message, feedbackTarget})`;
+it never releases a pending request. Messages persist until the next operation
+or `clearResult(control)`, which retains authored slots. Hosts own localized
+messages (`data-wb-action-success`/`data-wb-action-error` fallbacks), transport,
+domain validation, favorite/pin state and recovery. No invented outcomes,
+timed unlocks, duplicate result mechanisms or inserted HTML labels.
+
+Copy and password generation use the shared renderer when opted in, retaining
+their existing localized attributes and status targets. Migrate dedicated
+targets from `wb-alert`/`wb-sr-only` to `wb-action-result` for this mode.
+Slots selected by `data-wb-action-result`/`feedbackTarget` stay connected,
+outside busy controls and in the same overlay. Invalid explicit slots reject
+`begin` before acquiring a lock. Keep `webblocks-icons.css` for the shipped
+`check`/`triangle-alert` glyphs. Existing default hooks, contextual validation
+alerts and detailed job progress remain compatible. See the public contract
+and `docs/action-feedback.html` for the seven action examples.
 
 Use the shared `WBActionFeedback` runtime for processing feedback and repeat
 activation protection on product-owned action flows. Opt in owning forms/shells
