@@ -50,8 +50,7 @@
   border-color: transparent;
   color: var(--wb-info-dark);
 }
-html[data-mode="dark"] .wb-alert-info,
-html[data-theme="auto"]:not([data-mode="light"]) .wb-alert-info {
+html[data-mode="dark"] .wb-alert-info {
   color: var(--wb-info-light);
 }
 
@@ -60,8 +59,7 @@ html[data-theme="auto"]:not([data-mode="light"]) .wb-alert-info {
   border-color: transparent;
   color: var(--wb-success-dark);
 }
-html[data-mode="dark"] .wb-alert-success,
-html[data-theme="auto"]:not([data-mode="light"]) .wb-alert-success {
+html[data-mode="dark"] .wb-alert-success {
   color: var(--wb-success-light);
 }
 
@@ -70,8 +68,7 @@ html[data-theme="auto"]:not([data-mode="light"]) .wb-alert-success {
   border-color: transparent;
   color: var(--wb-warning-dark);
 }
-html[data-mode="dark"] .wb-alert-warning,
-html[data-theme="auto"]:not([data-mode="light"]) .wb-alert-warning {
+html[data-mode="dark"] .wb-alert-warning {
   color: var(--wb-warning-light);
 }
 
@@ -80,9 +77,24 @@ html[data-theme="auto"]:not([data-mode="light"]) .wb-alert-warning {
   border-color: transparent;
   color: var(--wb-danger-dark);
 }
-html[data-mode="dark"] .wb-alert-danger,
-html[data-theme="auto"]:not([data-mode="light"]) .wb-alert-danger {
+html[data-mode="dark"] .wb-alert-danger {
   color: var(--wb-danger-light);
+}
+
+/* Auto mode uses the light palette unless the system prefers dark. */
+@media (prefers-color-scheme: dark) {
+  html[data-mode="auto"] .wb-alert-info {
+    color: var(--wb-info-light);
+  }
+  html[data-mode="auto"] .wb-alert-success {
+    color: var(--wb-success-light);
+  }
+  html[data-mode="auto"] .wb-alert-warning {
+    color: var(--wb-warning-light);
+  }
+  html[data-mode="auto"] .wb-alert-danger {
+    color: var(--wb-danger-light);
+  }
 }
 
 /* ── Dismissible ──────────────────────────────────────────── */

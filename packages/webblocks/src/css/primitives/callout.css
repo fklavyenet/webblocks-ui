@@ -80,3 +80,32 @@
 .wb-callout-info .wb-callout-title {
   color: var(--wb-info-dark);
 }
+
+/* Keep semantic titles readable on dark and system-dark surfaces. */
+html[data-mode="dark"] .wb-callout-info .wb-callout-title {
+  color: var(--wb-info-light);
+}
+html[data-mode="dark"] .wb-callout-success .wb-callout-title {
+  color: var(--wb-success-light);
+}
+html[data-mode="dark"] .wb-callout-warning .wb-callout-title {
+  color: var(--wb-warning-light);
+}
+html[data-mode="dark"] .wb-callout-danger .wb-callout-title {
+  color: var(--wb-danger-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-mode="auto"] .wb-callout-info .wb-callout-title {
+    color: var(--wb-info-light);
+  }
+  html[data-mode="auto"] .wb-callout-success .wb-callout-title {
+    color: var(--wb-success-light);
+  }
+  html[data-mode="auto"] .wb-callout-warning .wb-callout-title {
+    color: var(--wb-warning-light);
+  }
+  html[data-mode="auto"] .wb-callout-danger .wb-callout-title {
+    color: var(--wb-danger-light);
+  }
+}

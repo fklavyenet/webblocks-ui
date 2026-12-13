@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notification color browser tests — WebBlocks UI</title>
+  <link rel="stylesheet" href="../dist/webblocks-ui.css">
+</head>
+<body>
+<main class="wb-container wb-stack wb-gap-4 wb-py-6">
+  <h1>Notification colors</h1>
+  <p>Source and dist contrast checks for alerts, callouts, toasts and adjacent results. System light/dark queries are switched through each frame's CSSOM; browser and OS preferences stay unchanged. No UI JavaScript is required.</p>
+  <p id="summary" role="status">Running checks.</p>
+  <ol id="failures" class="wb-marker-list"></ol>
+  <div class="wb-grid wb-grid-2 wb-gap-4">
+    <section><h2>Source</h2><iframe id="source" title="Source notification colors" width="360" height="1600"></iframe></section>
+    <section><h2>Dist</h2><iframe id="dist" title="Dist notification colors" width="360" height="1600"></iframe></section>
+  </div>
+</main>
+<script src="notification-colors.js"></script>
+</body>
+</html>
