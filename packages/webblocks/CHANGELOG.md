@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.44.1] — 2026-12-13
+
+### Fixed
+- Apply system-dark text colors to all four semantic alert variants in automatic mode, using the canonical `data-mode` attribute and the system color-scheme query.
+- Keep info, success, warning and danger callout titles readable in explicit and automatic dark modes without changing the light palette.
+- Add dependency-free source/dist browser contrast regressions for alerts, callouts, toasts and adjacent action results across light, dark and automatic modes, both system preferences, narrow/wide layouts and LTR/RTL.
+
 ## [2.44.0] — 2026-12-11
 
 ### Added
