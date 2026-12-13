@@ -604,6 +604,11 @@ whole card must not contain another link, button, or viewer trigger.
 </div>
 ```
 
+The `info`, `success`, `warning` and `danger` alert text and callout titles
+use light semantic colors in explicit dark mode and in `data-mode="auto"`
+when the system prefers dark. Auto mode keeps the light palette when the
+system prefers light. Hosts do not need a local color override.
+
 For dismissible alerts, use `data-wb-dismiss="alert"` on the close button.
 
 ### Feedback Standard
