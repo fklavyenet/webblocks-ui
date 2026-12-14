@@ -639,3 +639,11 @@ adjacent outcomes without replacing the invoked control. Verified success/error
 is explicit; plain cleanup never implies success. Copy and generation reuse
 the same renderer when opted in. See [Action Feedback](docs/action-feedback.md)
 and [live examples](docs/action-feedback.html).
+
+## Outlined administration choices
+
+Use `wb-radio-card--outline`, `wb-radio-card-title`, `wb-radio-card-indicator`
+and `wb-radio-card-value` for neutral administration selections. Add
+`wb-radio-group--grid` for responsive equal-sized choices. See the
+[selection-card contract](packages/webblocks/INTEGRATION.md#administration-selection-cards)
+and [live examples](docs/selection-cards.html). Legacy filled cards remain supported.

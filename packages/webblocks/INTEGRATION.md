@@ -3854,3 +3854,61 @@ with native accordion and collapse, and repeat with `?source=1`. Complete the li
 Tab/Shift+Tab, Enter/Space and Escape checks in both overlays as well.
 
 Action Feedback accepts inherited `data-wb-action-progress="false"` to suppress generated bars while retaining button feedback and locking. Explicit API options and nearer declarations override inheritance. `inline: "compact"` with a connected `feedbackTarget` places a small spinner and live status beside buttonless work, outside its busy surface. Invoked control labels, including `data-wb-busy-label`, precede form/shell fallbacks.
+
+## Administration selection cards
+
+Use `label.wb-radio-card.wb-radio-card--outline` for administration choices.
+Keep the native radio or checkbox immediately before `.wb-radio-card-body`.
+The checked option has an accent border and a visible shipped `check` icon;
+hover and selection retain the normal surface and text colors. Include
+`i.wb-icon.wb-icon-check.wb-radio-card-indicator[aria-hidden="true"]` in the body
+and `.wb-radio-card-title` around the visible title. The indicator sits at the
+logical upper end; title padding reserves its space in LTR and RTL.
+
+Use `.wb-radio-group--grid` on the inner `.wb-radio-group` for equal-width,
+equal-height responsive choices. It stacks when one 12rem choice fits. Preserve
+native labelled grouping and any explicitly approved product grouping exception;
+the visual group does not replace accessible group naming. Labels remain fully
+clickable and the browser owns keyboard selection, checked and disabled state.
+
+Put an optional preview between title and short explanation only when it helps
+compare choices. Use a normal text element with `.wb-radio-card-value` for
+addresses or technical values; `wb-mono` may add monospace. Do not use an error
+color or a code-block surface merely because a value is technical.
+
+The check means selected, not saved or active. Hosts show active-state labels
+separately and keep review/save actions in the owning form or card footer.
+Existing unmodified filled cards and button-check controls stay compatible.
+Do not copy the outline, selected-check or responsive-grid styles into products.
+
+```html
+<fieldset class="wb-fieldset">
+  <legend>Mail connection</legend>
+  <div class="wb-fieldset-body">
+    <div class="wb-radio-group wb-radio-group--grid">
+      <label class="wb-radio-card wb-radio-card--outline">
+        <input type="radio" name="mail_mode" value="shared" checked>
+        <span class="wb-radio-card-body">
+          <span class="wb-radio-card-title">Shared mail address</span>
+          <i class="wb-icon wb-icon-check wb-radio-card-indicator" aria-hidden="true"></i>
+          <span class="wb-radio-card-value wb-mono">mail.example.com</span>
+          <span class="wb-text-sm wb-text-muted">Use the shared server address.</span>
+          <span>Currently in use</span>
+        </span>
+      </label>
+      <label class="wb-radio-card wb-radio-card--outline">
+        <input type="radio" name="mail_mode" value="custom">
+        <span class="wb-radio-card-body">
+          <span class="wb-radio-card-title">Site-specific mail address</span>
+          <i class="wb-icon wb-icon-check wb-radio-card-indicator" aria-hidden="true"></i>
+          <span class="wb-radio-card-value wb-mono">mail.site.example</span>
+          <span class="wb-text-sm wb-text-muted">DNS and TLS preparation is required.</span>
+        </span>
+      </label>
+    </div>
+  </div>
+</fieldset>
+```
+
+Load the same pinned `webblocks-icons.css` as the UI stylesheet for the shipped
+check glyph. This composition needs no JavaScript and changes no form payload.

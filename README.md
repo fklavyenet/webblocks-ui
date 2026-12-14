@@ -120,3 +120,12 @@ DO NOT:
 <div class="wb-panel">...</div>
 <div class="wb-box">...</div>
 ```
+
+## Administration selection cards
+
+The opt-in outlined selection-card standard retains a neutral surface and marks
+selection with an accent border and shipped check icon. It includes a responsive
+grid, shared title/indicator anatomy and neutral technical values. Selection is
+separate from saved or active state; products retain their own review/save flow.
+See [live examples](docs/selection-cards.html) and the
+[integration contract](packages/webblocks/INTEGRATION.md#administration-selection-cards).

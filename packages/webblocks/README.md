@@ -364,3 +364,11 @@ packages/webblocks/
 - if you change source CSS, JS, or icons, rebuild `dist/` before committing
 
 The curated Lucide 0.577.0 glyphs retain ISC and Feather MIT notices in `THIRD_PARTY_LICENSES.txt` and in the generated icon CSS.
+
+### Outlined administration choices
+
+Use `wb-radio-card--outline` with a `wb-radio-card-title`, a shipped
+`wb-radio-card-indicator` check icon and optional `wb-radio-card-value`.
+`wb-radio-group--grid` provides equal-sized responsive choices. Legacy filled
+cards remain compatible. See the [integration contract](INTEGRATION.md#administration-selection-cards)
+and open `tests/radio-card.html` for source/dist regressions without a browser launcher.
