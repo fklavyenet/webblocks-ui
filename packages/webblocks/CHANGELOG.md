@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.45.1] — 2026-12-14
+
+### Fixed
+- Keep neutral dropdown invokers visibly tinted while their menu is open, including shared language/user menus and legacy topbar/More actions. Separate hover, expanded and keyboard-focus states without changing the dropdown runtime or filled button variants.
+- Strengthen full-row menu hover and selected fills, preserve selection under keyboard focus, and add one decorative selection check without replacing submenu arrows or duplicating authored check icons. Keep disabled and danger states distinct.
+- Make the default blue accent text and border readable in explicit and automatic dark modes. Add shared integration guidance, native/legacy live examples and dependency-free source/dist state and contrast regressions.
+
 ## [2.45.0] — 2026-12-14
 
 ### Added

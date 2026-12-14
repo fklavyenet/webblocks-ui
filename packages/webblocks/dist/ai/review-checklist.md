@@ -95,6 +95,7 @@ Use this checklist after downstream UI changes that use WebBlocks UI.
 
 ## Custom CSS/JS
 
+- [ ] Dropdown invokers retain a visible ARIA-owned open fill after hover ends; menu row hover, selected/check and keyboard focus states remain distinct in light/dark modes. Disabled/semantic variants, submenu arrows, native/legacy overlays and host selection semantics are preserved without duplicate checks or local state/style patches.
 - [ ] Preset/accent dropdowns use the shipped `wb-theme-switcher` palette-icon + chevron trigger.
 - [ ] Custom CSS/JS was added only after shipped composition proved insufficient.
 - [ ] Any custom CSS/JS has a narrow role and does not create a parallel UI layer.
