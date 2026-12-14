@@ -19,6 +19,8 @@ html[data-mode="dark"] {
 
   /* Default (no data-accent) dark soft for primary/accent */
   --wb-accent-soft:  rgba(37,99,235,0.18);
+  --wb-accent-text:  #93c5fd;
+  --wb-accent-border: #1e40af;
   --wb-success-soft: rgba(21,128,61,0.18);
   --wb-warning-soft: rgba(180,83,9,0.20);
   --wb-danger-soft:  rgba(185,28,28,0.22);
@@ -50,6 +52,8 @@ html[data-mode="dark"] {
 
     /* Default (no data-accent) dark soft for primary/accent */
     --wb-accent-soft:  rgba(37,99,235,0.18);
+    --wb-accent-text:  #93c5fd;
+    --wb-accent-border: #1e40af;
     --wb-success-soft: rgba(21,128,61,0.18);
     --wb-warning-soft: rgba(180,83,9,0.20);
     --wb-danger-soft:  rgba(185,28,28,0.22);

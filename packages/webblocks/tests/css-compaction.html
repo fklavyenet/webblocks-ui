@@ -56,7 +56,7 @@
     var concatenation = build.match(/cat \\\n([\s\S]*?)> "\$CSS_STAGE"/);
     if (!concatenation) throw new Error('Missing main CSS concatenation block');
     var inputs = Array.from(concatenation[1].matchAll(/"\$ROOT\/(src\/css\/[^"\n]+\.css)"/g)).map(function (match) { return match[1]; });
-    check('canonical build exposes all 70 ordered main CSS sources', inputs.length === 70);
+    check('canonical build exposes all 71 ordered main CSS sources', inputs.length === 71);
     var source = (await Promise.all(inputs.map(function (path) { return read('../' + path); }))).join('');
     var other = await Promise.all(['../src/css/icons/webblocks-icons.css', '../dist/webblocks-ui.css', '../dist/webblocks-icons.css', 'css-compaction/input.css', 'css-compaction/expected.css'].map(read));
     var sourceIcons = other[0], dist = other[1], distIcons = other[2], input = other[3], expected = other[4];
