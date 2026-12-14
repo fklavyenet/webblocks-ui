@@ -178,3 +178,50 @@
   cursor: not-allowed;
   pointer-events: none;
 }
+
+/* Outlined administration choices opt in without changing legacy filled cards. */
+.wb-radio-group--grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.wb-radio-card--outline .wb-radio-card-body {
+  position: relative;
+  flex: 1;
+  min-inline-size: 0;
+  gap: var(--wb-s2);
+}
+
+.wb-radio-card--outline:hover .wb-radio-card-body,
+.wb-radio-card--outline input:checked + .wb-radio-card-body {
+  background: var(--wb-surface);
+  color: var(--wb-text);
+  box-shadow: none;
+}
+
+.wb-radio-card-title {
+  display: flex;
+  align-items: center;
+  gap: var(--wb-s2);
+  padding-inline-end: var(--wb-s5);
+  min-inline-size: 0;
+  font-weight: 600;
+}
+
+.wb-radio-card--outline .wb-radio-card-indicator {
+  position: absolute;
+  inset-block-start: var(--wb-s3);
+  inset-inline-end: var(--wb-s4);
+  color: var(--wb-accent);
+  visibility: hidden;
+}
+
+.wb-radio-card--outline input:checked + .wb-radio-card-body .wb-radio-card-indicator {
+  visibility: visible;
+}
+
+.wb-radio-card-value {
+  color: var(--wb-text);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
