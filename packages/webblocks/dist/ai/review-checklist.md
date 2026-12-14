@@ -177,3 +177,10 @@ Use this checklist after downstream UI changes that use WebBlocks UI.
 - [ ] GET filters, alternate targets and downloads retain native behavior; acceptance or disconnection never means queued-job completion. No timer unlock, automatic mutation retry or bypass of server guards.
 
 - [ ] Action feedback verifies inherited progress suppression, explicit opt-in precedence, invoked busy labels, compact buttonless placement and cleanup without changing detailed job progress.
+
+## Administration selection cards
+
+- [ ] Administration choices use the outlined radio-card variant, shared title, shipped check indicator and optional neutral value.
+- [ ] Native labels/group naming, keyboard selection, focus-visible and disabled behavior remain intact; no second choice controller is added.
+- [ ] Selected, unsaved, pending and active states remain distinct; save/review controls stay in the owning footer.
+- [ ] Responsive equal-size choices, long values, light/dark and LTR/RTL are checked; existing filled cards remain compatible.

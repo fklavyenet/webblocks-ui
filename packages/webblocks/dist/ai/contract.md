@@ -1,6 +1,6 @@
 # WebBlocks UI AI Contract
 
-Version: v2.44.1
+Version: v2.45.0
 
 This is the canonical downstream AI usage contract for WebBlocks UI. Downstream projects should reference the copy shipped with the pinned WebBlocks UI release.
 
@@ -456,3 +456,29 @@ ownership, compatibility and acceptance. Never treat this API as shipped in an
 older pin or pin a nonexistent release.
 
 Action feedback supports inherited `data-wb-action-progress="false"` to suppress generic bars without disabling button feedback or repeat protection. For buttonless work, `inline: "compact"` with an explicit `feedbackTarget` composes a small spinner and live status beside the control or list header. Existing defaults and detailed host-owned progress remain compatible.
+
+## Administration selection cards
+
+Use `label.wb-radio-card.wb-radio-card--outline` for administration choices.
+Keep the native radio or checkbox immediately before `.wb-radio-card-body`.
+The checked option has an accent border and a visible shipped `check` icon;
+hover and selection retain the normal surface and text colors. Include
+`i.wb-icon.wb-icon-check.wb-radio-card-indicator[aria-hidden="true"]` in the body
+and `.wb-radio-card-title` around the visible title. The indicator sits at the
+logical upper end; title padding reserves its space in LTR and RTL.
+
+Use `.wb-radio-group--grid` on the inner `.wb-radio-group` for equal-width,
+equal-height responsive choices. It stacks when one 12rem choice fits. Preserve
+native labelled grouping and any explicitly approved product grouping exception;
+the visual group does not replace accessible group naming. Labels remain fully
+clickable and the browser owns keyboard selection, checked and disabled state.
+
+Put an optional preview between title and short explanation only when it helps
+compare choices. Use a normal text element with `.wb-radio-card-value` for
+addresses or technical values; `wb-mono` may add monospace. Do not use an error
+color or a code-block surface merely because a value is technical.
+
+The check means selected, not saved or active. Hosts show active-state labels
+separately and keep review/save actions in the owning form or card footer.
+Existing unmodified filled cards and button-check controls stay compatible.
+Do not copy the outline, selected-check or responsive-grid styles into products.

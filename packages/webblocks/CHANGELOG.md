@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.45.0] — 2026-12-14
+
+### Added
+- Add opt-in outlined administration selection cards with a neutral surface, accent border and a shipped check indicator at the logical upper end.
+- Share responsive equal-sized choice grids, title spacing and neutral wrapping technical values. Preserve native keyboard/focus/disabled behavior and distinguish selection from saved or active state.
+- Document the common administration contract and add source/dist browser regressions. Existing filled cards and button-check controls remain unchanged.
+
 ## [2.44.1] — 2026-12-13
 
 ### Fixed
