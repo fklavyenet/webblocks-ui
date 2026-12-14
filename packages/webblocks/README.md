@@ -332,6 +332,7 @@ packages/webblocks/
 
 ## Development Notes
 
+- Open `tests/dropdown-states.html` in the existing Chrome session for source/dist trigger and row state checks, default/all accents, explicit/system themes, contrast, RTL and narrow layouts. Pseudo states are modeled deterministically; use `docs/dropdown-states.html` for real pointer/keyboard checks and retain the native-popover/submenu regressions.
 - `scripts/validate-gallery.sh` verifies the automatic physical gallery source,
   dist and documentation contract. Open `tests/gallery-physical-auto.html` in
   the existing Chrome session for dynamic add/remove, common scale, caption,

@@ -1238,6 +1238,31 @@ Notes:
 - right alignment can use `wb-dropdown-end` on the wrapper or `wb-dropdown-menu-end` on the menu
 - with JS enabled, the active visible dropdown menu node is rendered under the shared runtime’s anchored layer so it does not clip inside cards, shells, or other local containers; native dropdown panels stay in source DOM; legacy panels within a managed native surface use its child layer
 
+#### Dropdown states
+
+Neutral dropdown invokers (`wb-btn-ghost`, `wb-btn-secondary`, the legacy
+`wb-topbar-action`/`wb-topbar-user`, and More/action buttons) use a stronger
+neutral hover surface. With `data-wb-toggle="dropdown"` and runtime-owned
+`aria-expanded="true"`, they retain an accent tint and border after the pointer
+leaves. Existing keyboard focus outlines remain separate. Filled/semantic button
+variants and ordinary ghost actions keep their earlier treatment.
+
+Menu rows use a full-row neutral hover fill and an inset keyboard outline.
+`is-active` means the host-selected item; it keeps its accent fill under focus
+and gets a decorative check at the logical end. An existing `wb-icon-check`
+suppresses the automatic mark. Submenu invokers keep their arrow and derive
+their persistent open fill from `aria-expanded`, without becoming selected.
+Selected/open rows strengthen their tint on hover. Disabled rows retain muted
+text and have no hover/focus fill; danger rows keep their semantic hover color.
+
+Hosts own selection semantics (`aria-current` or the appropriate selection
+state), labels, locales and routes. The check does not imply saved state or
+successful work. Do not copy these styles or add a second open-state handler.
+The same contract applies to native manual popovers and legacy overlays.
+
+See [live examples](../../docs/dropdown-states.html) and
+[source/dist CSS state and contrast checks](tests/dropdown-states.html).
+
 #### Dropdown submenus
 
 Place a `button.wb-dropdown-item[data-wb-toggle="submenu"]` immediately before
