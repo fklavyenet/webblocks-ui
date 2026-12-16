@@ -13,6 +13,13 @@
 <div dir="rtl"><span class="wb-rating-stars" style="--wb-rating-value:86%" role="img" aria-label="RTL örneği: ortalama puan 5 üzerinden 4,3"></span></div>
 <div class="wb-cluster"><span class="wb-rating-stars" style="--wb-rating-value:70%;--wb-rating-size:2rem;--wb-rating-color:var(--wb-accent);--wb-rating-empty:var(--wb-border)" role="img" aria-label="Ortalama puan: 5 üzerinden 3,5"></span><span>3,5 / 5</span></div>
 </div></section>
-<section class="wb-card"><div class="wb-card-body wb-stack wb-gap-3"><h2>Entegrasyon</h2><p>Mevcut boş span öğesini ve yüzde API’sini koruyun. (Ortalama / 5) × 100 değerini hesaplayın ve sayısal puanı içeren yerelleştirilmiş bir erişilebilir etiket sağlayın. UI, görsel doluluğu %0–100 aralığında sınırlar. Yerel wb-rating-input gönderme düğmeleri yıldız karakterlerini kullanmaya devam eder.</p><pre><code>&lt;span class="wb-rating-stars" style="--wb-rating-value:86%"
+<section class="wb-card"><div class="wb-card-body wb-stack wb-gap-3"><h2>Entegrasyon</h2><p>Mevcut boş span öğesini ve yüzde API’sini koruyun. (Ortalama / 5) × 100 değerini hesaplayın ve sayısal puanı içeren yerelleştirilmiş bir erişilebilir etiket sağlayın. UI, görsel doluluğu %0–100 aralığında sınırlar.</p><pre><code>&lt;span class="wb-rating-stars" style="--wb-rating-value:86%"
       role="img" aria-label="Ortalama puan: 5 üzerinden 4,3"&gt;&lt;/span&gt;</code></pre><a href="../../packages/webblocks/INTEGRATION.md#rating">API</a></div></section>
+<section class="wb-card"><div class="wb-card-body wb-stack wb-gap-3"><h2>Oy verme yıldızları</h2><p>Her yerel gönderme düğmesi artık SVG yıldız çizer. CSS olmadığında gösterilmek üzere özgün ★ metnini; name/value, yerelleştirilmiş erişilebilir etiketi ve aria-pressed durumunu koruyun. Etkin bir yıldızın üzerine gelindiğinde o değer gösterilir; fare ayrıldığında kayıtlı seçim geri gelir. Tab ve Enter/Boşluk yerel olarak çalışmaya devam eder. İsteğe bağlı ortak işlem bildirimi, dönen yükleme simgesini ve etiketi gösterir; işlem bitince yıldızı geri getirir.</p><pre><code>&lt;form class="wb-rating-input" method="post" action="/ratings" aria-label="Bu örneği puanla"&gt;
+  &lt;button type="submit" name="rating_value" value="1" aria-label="1 yıldız"&gt;★&lt;/button&gt;
+  &lt;button type="submit" name="rating_value" value="2" aria-label="2 yıldız"&gt;★&lt;/button&gt;
+  &lt;button type="submit" name="rating_value" value="3" aria-label="3 yıldız" aria-pressed="true"&gt;★&lt;/button&gt;
+  &lt;button type="submit" name="rating_value" value="4" aria-label="4 yıldız"&gt;★&lt;/button&gt;
+  &lt;button type="submit" name="rating_value" value="5" aria-label="5 yıldız"&gt;★&lt;/button&gt;
+&lt;/form&gt;</code></pre><a href="../../packages/webblocks/tests/rating-input.html">Örnek form gönderimlerini, fare ve klavye durumlarını deneyin</a></div></section>
 </div></main></body></html>

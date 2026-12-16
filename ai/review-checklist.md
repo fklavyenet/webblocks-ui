@@ -120,7 +120,7 @@ Use this checklist after downstream UI changes that use WebBlocks UI.
 
 ## Bounded measurements
 
-- [ ] Read-only ratings retain empty-span markup, percentage fill and accessible numeric labels. Source/dist checks cover fixed SVG geometry, fractional and zero/full values, fonts, sizes, colors and LTR/RTL without icon CSS or JavaScript. Native rating inputs retain their submit values and pressed/focus behavior.
+- [ ] Read-only ratings retain empty-span markup, percentage fill and accessible numeric labels. Source/dist checks cover fixed SVG geometry, fractional and zero/full values, fonts, sizes, colors and LTR/RTL without icon CSS or JavaScript. Native SVG rating inputs retain fallback text, submitter/hidden-field values, pressed state, enabled hover preview/restore, disabled behavior, native keyboard focus/activation and shared busy/adjacent feedback. Run `tests/rating-input.html` for source/dist checks.
 
 - [ ] Bounded measurements use native `meter.wb-meter` with valid values, accessible names and visible localized value text.
 - [ ] Zero/full values, long labels, light/dark modes and narrow layouts remain legible without JavaScript.

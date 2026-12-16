@@ -3329,6 +3329,26 @@ Star variants:
 - The read-only rating uses the same filled geometry internally. An icon alone
   does not supply fractional fill or replace the rating's accessible label.
 
+Canonical vs alias rule:
+
+- prefer `wb-icon-rotate-cw` and `wb-icon-repeat` when documenting the base glyphs
+- use `wb-icon-refresh`, `wb-icon-refresh-cw`, and `wb-icon-sync` only when semantic readability is more helpful than the canonical glyph name
+
+Semantic guidance:
+
+- use `refresh-cw` for refreshing current data or checking for updates under the shared semantic dictionary (`refresh` remains a compatibility alias)
+- use `sync` for reconciling with a remote source
+- use `rotate-cw` or `rotate-ccw` for literal rotation/cycle actions
+- use `wb-spinner` or `wb-spinner-pulse` for loading state instead of inventing a loader icon class
+
+Important icon behavior:
+
+- CSS mask classes are `wb-icon-*`
+- if an `<i class="wb-icon wb-icon-missing">` class does not resolve to a generated rule, the fallback glyph is `help-circle`, not a blank box
+- current icon source of truth is `src/css/icons/webblocks-icons.svg`, built into `webblocks-icons.css` by `scripts/build-icons.js`
+
+---
+
 ## Rating
 
 `wb-rating-stars` draws five SVG masks matching `wb-icon-star-filled`, with an
@@ -3352,31 +3372,28 @@ is five tiles wide and one tile high, independent of the surrounding font.
 All three existing custom properties remain supported. The default unfilled
 color is `--wb-border`; unfilled stars remain solid silhouettes in that color.
 
-`wb-rating-input` remains the native form of five submit buttons containing `★`.
-Its hover, focus and `aria-pressed` behavior is unchanged. Hosts own aggregation,
-storage, form routes, CSRF, localized labels and per-visitor rules. This change
-does not update any consumer's pinned UI version automatically.
+`wb-rating-input` draws each native submit button with the same SVG mask. Keep
+its existing `★` text as the no-CSS fallback, `type="submit"`, name/value,
+localized `aria-label` and server-rendered `aria-pressed` state. No child icon,
+icon stylesheet or JavaScript is required. Each idle button is one square tile
+plus the existing 2 px horizontal padding on each side. Size and color properties
+apply to both forms.
+
+An enabled hover previews the pointed value, including values below the saved
+selection; leaving restores the pressed state. Disabled controls do not preview.
+Native Tab, Enter/Space activation and the focus outline remain available. When
+optional shared action feedback sets `.is-busy`, its spinner and localized label
+remain visible with intrinsic layout; cleanup restores the original SVG button.
+Adjacent feedback retains the star. Do not remove the fallback text or add a
+second submission handler.
+
+Hosts own aggregation, storage, form routes, hidden fields/CSRF, localized labels
+and per-visitor rules. The native submitter still sends its original integer
+value. This release does not update consumer pins automatically.
 
 See [live examples](../../docs/rating.html) and
-[source/dist browser checks](tests/rating.html).
-
-Canonical vs alias rule:
-
-- prefer `wb-icon-rotate-cw` and `wb-icon-repeat` when documenting the base glyphs
-- use `wb-icon-refresh`, `wb-icon-refresh-cw`, and `wb-icon-sync` only when semantic readability is more helpful than the canonical glyph name
-
-Semantic guidance:
-
-- use `refresh-cw` for refreshing current data or checking for updates under the shared semantic dictionary (`refresh` remains a compatibility alias)
-- use `sync` for reconciling with a remote source
-- use `rotate-cw` or `rotate-ccw` for literal rotation/cycle actions
-- use `wb-spinner` or `wb-spinner-pulse` for loading state instead of inventing a loader icon class
-
-Important icon behavior:
-
-- CSS mask classes are `wb-icon-*`
-- if an `<i class="wb-icon wb-icon-missing">` class does not resolve to a generated rule, the fallback glyph is `help-circle`, not a blank box
-- current icon source of truth is `src/css/icons/webblocks-icons.svg`, built into `webblocks-icons.css` by `scripts/build-icons.js`
+[average checks](tests/rating.html) and
+[native input checks](tests/rating-input.html).
 
 ---
 

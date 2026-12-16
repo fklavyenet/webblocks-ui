@@ -13,6 +13,13 @@
 <div dir="rtl"><span class="wb-rating-stars" style="--wb-rating-value:86%" role="img" aria-label="RTL example: average 4.3 out of 5"></span></div>
 <div class="wb-cluster"><span class="wb-rating-stars" style="--wb-rating-value:70%;--wb-rating-size:2rem;--wb-rating-color:var(--wb-accent);--wb-rating-empty:var(--wb-border)" role="img" aria-label="Average 3.5 out of 5"></span><span>3.5 / 5</span></div>
 </div></section>
-<section class="wb-card"><div class="wb-card-body wb-stack wb-gap-3"><h2>Integration</h2><p>Keep the existing empty span and percentage API. Calculate (average / 5) × 100 and supply a localized accessible numeric label. UI visually clamps values to 0–100%. The native wb-rating-input submit buttons still use text stars.</p><pre><code>&lt;span class="wb-rating-stars" style="--wb-rating-value:86%"
+<section class="wb-card"><div class="wb-card-body wb-stack wb-gap-3"><h2>Integration</h2><p>Keep the existing empty span and percentage API. Calculate (average / 5) × 100 and supply a localized accessible numeric label. UI visually clamps values to 0–100%.</p><pre><code>&lt;span class="wb-rating-stars" style="--wb-rating-value:86%"
       role="img" aria-label="Average 4.3 out of 5"&gt;&lt;/span&gt;</code></pre><a href="../packages/webblocks/INTEGRATION.md#rating">API</a></div></section>
+<section class="wb-card"><div class="wb-card-body wb-stack wb-gap-3"><h2>Voting stars</h2><p>Each native submit button now draws an SVG star. Keep its original ★ text as the no-CSS fallback, name/value, localized accessible label and aria-pressed state. Enabled hover previews the pointed value; leaving restores the saved selection. Tab and Enter/Space remain native. Optional shared busy feedback keeps its spinner and label, then restores the star.</p><pre><code>&lt;form class="wb-rating-input" method="post" action="/ratings" aria-label="Rate this example"&gt;
+  &lt;button type="submit" name="rating_value" value="1" aria-label="1 star"&gt;★&lt;/button&gt;
+  &lt;button type="submit" name="rating_value" value="2" aria-label="2 stars"&gt;★&lt;/button&gt;
+  &lt;button type="submit" name="rating_value" value="3" aria-label="3 stars" aria-pressed="true"&gt;★&lt;/button&gt;
+  &lt;button type="submit" name="rating_value" value="4" aria-label="4 stars"&gt;★&lt;/button&gt;
+  &lt;button type="submit" name="rating_value" value="5" aria-label="5 stars"&gt;★&lt;/button&gt;
+&lt;/form&gt;</code></pre><a href="../packages/webblocks/tests/rating-input.html">Try synthetic form submissions and pointer/keyboard states</a></div></section>
 </div></main></body></html>

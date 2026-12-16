@@ -269,8 +269,8 @@ Rating standard:
 
 - `wb-rating` is the canonical star rating primitive, split into a read-only average display and an interactive input
 - `wb-rating-stars` is the read-only average: five fixed SVG stars matching `wb-icon-star-filled`, with a partial gold fill driven by `--wb-rating-value` (a percentage), plus `role="img"` and an `aria-label` carrying the numeric average
-- the empty span markup stays unchanged; the self-contained masks require neither icon CSS nor JavaScript. Fill starts at the writing direction's inline start, and values are visually clamped to 0–100%. The existing interactive input still uses text stars.
-- `wb-rating-input` is a no-JavaScript input where each star is its own submit control; hover fills the pointed star and every star before it, and `aria-pressed="true"` on a star persists a chosen value on re-render
+- the empty span markup stays unchanged; the self-contained masks require neither icon CSS nor JavaScript. Fill starts at the writing direction's inline start, and values are visually clamped to 0–100%. The input uses the same SVG mask and retains its original `★` text as a no-CSS fallback.
+- `wb-rating-input` is a no-JavaScript input where each star is its own submit control; enabled hover previews the pointed star and every star before it, overriding the saved selection until pointer leave, and `aria-pressed="true"` on a star persists a chosen value on re-render
 - the input degrades safely without JavaScript because each star is a real submit button; enhanced JS is optional, not required
 - colors and size are host-overridable per instance with `--wb-rating-color` (filled), `--wb-rating-empty` (unfilled, defaults to `--wb-border`), and `--wb-rating-size`
 - `wb-rating` carries no form logic, endpoints, storage, or CSRF; the host owns the form action, hidden fields, submission, aggregation, and any per-visitor rules

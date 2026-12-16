@@ -108,7 +108,7 @@
       },
       {
         "path": "docs/rating.html",
-        "description": "Self-contained SVG star ratings with unchanged percentage and empty-span API, fractional fill, LTR/RTL, size/color overrides and native input compatibility."
+        "description": "Self-contained SVG star ratings with unchanged percentage and empty-span API, fractional fill, LTR/RTL, size/color overrides and native SVG submit buttons with fallback text, hover/pressed/focus and busy feedback compatibility."
       },
       {
         "path": "docs/meter.html",

@@ -13,6 +13,13 @@
 <div dir="rtl"><span class="wb-rating-stars" style="--wb-rating-value:86%" role="img" aria-label="RTL-Beispiel: durchschnittlich 4,3 von 5"></span></div>
 <div class="wb-cluster"><span class="wb-rating-stars" style="--wb-rating-value:70%;--wb-rating-size:2rem;--wb-rating-color:var(--wb-accent);--wb-rating-empty:var(--wb-border)" role="img" aria-label="Durchschnittlich 3,5 von 5"></span><span>3,5 / 5</span></div>
 </div></section>
-<section class="wb-card"><div class="wb-card-body wb-stack wb-gap-3"><h2>Integration</h2><p>Behalte das vorhandene leere span-Element und die Prozent-API bei. Berechne (Durchschnitt / 5) × 100 und gib eine lokalisierte zugängliche Beschriftung mit dem Zahlenwert an. UI begrenzt die sichtbare Füllung auf 0–100 %. Die nativen Absende-Buttons von wb-rating-input verwenden weiterhin Sternzeichen.</p><pre><code>&lt;span class="wb-rating-stars" style="--wb-rating-value:86%"
+<section class="wb-card"><div class="wb-card-body wb-stack wb-gap-3"><h2>Integration</h2><p>Behalte das vorhandene leere span-Element und die Prozent-API bei. Berechne (Durchschnitt / 5) × 100 und gib eine lokalisierte zugängliche Beschriftung mit dem Zahlenwert an. UI begrenzt die sichtbare Füllung auf 0–100 %.</p><pre><code>&lt;span class="wb-rating-stars" style="--wb-rating-value:86%"
       role="img" aria-label="Durchschnittlich 4,3 von 5"&gt;&lt;/span&gt;</code></pre><a href="../../packages/webblocks/INTEGRATION.md#rating">API</a></div></section>
+<section class="wb-card"><div class="wb-card-body wb-stack wb-gap-3"><h2>Sterne zur Bewertung</h2><p>Jeder native Absende-Button zeigt jetzt einen SVG-Stern. Behalte den ursprünglichen Text ★ als Darstellung ohne CSS sowie name/value, die lokalisierte zugängliche Beschriftung und den aria-pressed-Zustand bei. Beim Überfahren eines aktivierten Sterns wird der entsprechende Wert angezeigt; beim Verlassen erscheint wieder die gespeicherte Auswahl. Tab und Enter/Leertaste funktionieren weiterhin nativ. Die optionale gemeinsame Verarbeitungsanzeige behält Spinner und Beschriftung bei und stellt danach den Stern wieder her.</p><pre><code>&lt;form class="wb-rating-input" method="post" action="/ratings" aria-label="Dieses Beispiel bewerten"&gt;
+  &lt;button type="submit" name="rating_value" value="1" aria-label="1 Stern"&gt;★&lt;/button&gt;
+  &lt;button type="submit" name="rating_value" value="2" aria-label="2 Sterne"&gt;★&lt;/button&gt;
+  &lt;button type="submit" name="rating_value" value="3" aria-label="3 Sterne" aria-pressed="true"&gt;★&lt;/button&gt;
+  &lt;button type="submit" name="rating_value" value="4" aria-label="4 Sterne"&gt;★&lt;/button&gt;
+  &lt;button type="submit" name="rating_value" value="5" aria-label="5 Sterne"&gt;★&lt;/button&gt;
+&lt;/form&gt;</code></pre><a href="../../packages/webblocks/tests/rating-input.html">Synthetische Formularübermittlung sowie Maus- und Tastaturzustände testen</a></div></section>
 </div></main></body></html>
