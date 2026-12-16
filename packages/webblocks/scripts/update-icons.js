@@ -21,7 +21,7 @@ const ROOT    = path.join(__dirname, '..');
 const OUT_DIR = path.join(ROOT, 'src', 'css', 'icons');
 const OUT_SVG = path.join(OUT_DIR, 'webblocks-icons.svg');
 
-const ICONS = ICON_REGISTRY.map((icon) => icon.name);
+const ICONS = ICON_REGISTRY;
 
 // Render a single Lucide node to SVG string
 function renderNode(node) {
@@ -110,11 +110,14 @@ function parseIconsFromBundle(bundleCode) {
     let symbols = '';
     const missing = [];
 
-    for (const name of ICONS) {
-      const icon = lucide[name];
+    for (const entry of ICONS) {
+      const name = entry.name;
+      const icon = lucide[entry.variantOf || name];
       if (!icon) { missing.push(name); continue; }
       const id = toKebab(name);
-      const inner = icon.map(renderNode).join('\n    ');
+      let inner = icon.map(renderNode).join('\n    ');
+      // Keep local filled variants when refreshing the upstream outline set.
+      if (entry.fill) inner = `<g fill="${entry.fill}">${inner}</g>`;
       symbols += `  <symbol id="wb-icon-${id}" viewBox="0 0 24 24" fill="none"
     stroke="currentColor" stroke-width="2"
     stroke-linecap="round" stroke-linejoin="round">

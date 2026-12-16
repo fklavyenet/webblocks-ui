@@ -21,7 +21,7 @@ const GROUPS = [
     category: 'editorial',
     contexts: ['editorial'],
     keywords: ['content', 'editorial'],
-    names: ['Star', 'Bookmark', 'Heart', 'Share2', 'Book', 'BookOpen', 'Box', 'GraduationCap']
+    names: ['Star', 'StarFilled', 'Bookmark', 'Heart', 'Share2', 'Book', 'BookOpen', 'Box', 'GraduationCap']
   },
   {
     category: 'content',
@@ -215,6 +215,12 @@ const OVERRIDES = {
     contexts: ['navigation', 'reference'],
     keywords: ['star', 'icons', 'reference', 'catalog']
   },
+  'star-filled': {
+    variantOf: 'Star',
+    fill: 'currentColor',
+    contexts: ['rating', 'state'],
+    keywords: ['star', 'filled', 'solid', 'rating', 'favorite']
+  },
   'layout-grid': {
     contexts: ['navigation', 'patterns'],
     keywords: ['patterns', 'grid', 'overview', 'sections']
@@ -365,6 +371,7 @@ function buildIconRegistry() {
 
       registry.push({
         name,
+        ...(override.variantOf ? { variantOf: override.variantOf, fill: override.fill } : {}),
         slug,
         label,
         cssClass: `wb-icon-${slug}`,

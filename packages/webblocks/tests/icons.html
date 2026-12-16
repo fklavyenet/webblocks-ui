@@ -32,7 +32,7 @@
   var checks = [];
   var sandbox = document.getElementById('sandbox');
   var aliases = { 'wb-icon-refresh': 'wb-icon-rotate-cw', 'wb-icon-refresh-cw': 'wb-icon-rotate-cw', 'wb-icon-sync': 'wb-icon-repeat' };
-  var samples = ['menu', 'settings', 'search', 'eye', 'eye-off', 'rotate-cw', 'refresh', 'refresh-cw', 'repeat', 'sync', 'sidebar', 'panel-left', 'circle-help', 'help-circle', 'brand-cms', 'arrow-up-down'];
+  var samples = ['menu', 'settings', 'search', 'eye', 'eye-off', 'rotate-cw', 'refresh', 'refresh-cw', 'repeat', 'sync', 'sidebar', 'panel-left', 'circle-help', 'help-circle', 'brand-cms', 'arrow-up-down', 'star', 'star-filled'];
   function check(name, value) { checks.push({ name: name, passed: Boolean(value) }); }
   function icon(name, parent) {
     var el = document.createElement('i'); el.className = 'wb-icon ' + name; el.setAttribute('aria-hidden', 'true');
@@ -60,9 +60,9 @@
     var manifest = JSON.parse(assets[0]);
     var symbols = new Map();
     assets.slice(1).forEach(function (xml) { new DOMParser().parseFromString(xml, 'image/svg+xml').querySelectorAll('symbol').forEach(function (symbol) { symbols.set(symbol.id, symbol); }); });
-    check('source SVGs and manifest retain all 200 canonical icons', symbols.size === 200 && manifest.length === 200);
+    check('source SVGs and manifest retain all 201 canonical icons', symbols.size === 201 && manifest.length === 201);
     var names = manifest.map(function (entry) { return entry.css_class; }).concat(Object.keys(aliases));
-    check('canonical and compatibility names remain distinct', new Set(names).size === 203);
+    check('canonical and compatibility names remain distinct', new Set(names).size === 204);
     for (var name of names) {
       var el = icon(name);
       var computed = getComputedStyle(el);
@@ -80,6 +80,12 @@
       actualImage.src = computed.maskImage.slice(5, -2);
       try { await actualImage.decode(); check(name + ' actual mask image decodes', true); }
       catch (_) { check(name + ' actual mask image decodes', false); }
+      if (name === 'wb-icon-star' || name === 'wb-icon-star-filled') {
+        var canvas = document.createElement('canvas'); canvas.width = canvas.height = 24;
+        var context = canvas.getContext('2d'); context.drawImage(actualImage, 0, 0, 24, 24);
+        var centerAlpha = context.getImageData(12, 12, 1, 1).data[3];
+        check(name + ' has the expected center fill', name === 'wb-icon-star-filled' ? centerAlpha === 255 : centerAlpha === 0);
+      }
       if (samples.indexOf(name.replace('wb-icon-', '')) >= 0) {
         var card = document.createElement('section'); card.className = 'wb-card';
         var body = document.createElement('div'); body.className = 'wb-card-body wb-stack wb-gap-2';
@@ -124,7 +130,7 @@
     document.getElementById('light').addEventListener('click', function () { document.documentElement.setAttribute('data-mode', 'light'); });
     document.getElementById('dark').addEventListener('click', function () { document.documentElement.setAttribute('data-mode', 'dark'); });
     var failed = checks.filter(function (result) { return !result.passed; });
-    document.getElementById('summary').textContent = (failed.length ? 'FAIL' : 'PASS') + ': ' + checks.length + ' checks; ' + failed.length + ' failures; 200 icons and 3 aliases.';
+    document.getElementById('summary').textContent = (failed.length ? 'FAIL' : 'PASS') + ': ' + checks.length + ' checks; ' + failed.length + ' failures; ' + manifest.length + ' icons and 3 aliases.';
     failed.forEach(function (result) { var item = document.createElement('li'); item.textContent = result.name; document.getElementById('failures').appendChild(item); });
     window.iconTestResults = { passed: !failed.length, checks: checks.length, failures: failed };
   }

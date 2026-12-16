@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SVG rating browser tests — WebBlocks UI</title>
+  <link rel="stylesheet" href="../dist/webblocks-ui.css">
+</head>
+<body>
+<main class="wb-container wb-stack wb-gap-4 wb-py-6">
+  <h1>SVG ratings with unchanged markup</h1>
+  <p id="summary" role="status">Waiting for checks.</p>
+  <ol id="failures" class="wb-marker-list"></ol>
+  <p>Self-contained source and dist checks. Neither frame loads icon CSS or WebBlocks JavaScript. Examples show 0%, 10%, 50%, 86% and 100% in both directions.</p>
+  <div class="wb-action-group"><button class="wb-btn" type="button" id="light">Light theme</button><button class="wb-btn" type="button" id="dark">Dark theme</button></div>
+  <section><h2>Source CSS</h2><iframe id="source" title="Source SVG ratings" width="540" height="500"></iframe></section>
+  <section><h2>Built CSS</h2><iframe id="dist" title="Built SVG ratings" width="540" height="500"></iframe></section>
+</main>
+<script>
+(async function () {
+  'use strict';
+  var checks = [];
+  function check(name, passed) { checks.push({ name: name, passed: Boolean(passed) }); }
+  async function read(path) { var response = await fetch(path); if (!response.ok) throw new Error('Missing fixture: ' + path); return response.text(); }
+  function edges(value) {
+    var parts = value.slice(6, -1).split(/\s+/).map(parseFloat);
+    if (parts.length === 1) return [parts[0], parts[0], parts[0], parts[0]];
+    if (parts.length === 2) return [parts[0], parts[1], parts[0], parts[1]];
+    if (parts.length === 3) return [parts[0], parts[1], parts[2], parts[1]];
+    return parts;
+  }
+  function maskXML(value) {
+    return new DOMParser().parseFromString(decodeURIComponent(value.slice(value.indexOf('data:image/svg+xml,') + 19, -2)), 'image/svg+xml');
+  }
+  async function prepare(id, css) {
+    var frame = document.getElementById(id);
+    var ready = new Promise(function (resolve) { frame.onload = resolve; });
+    frame.srcdoc = '<!doctype html><html lang="en" data-mode="light"><head><meta charset="utf-8"></head><body></body></html>';
+    await ready;
+    var doc = frame.contentDocument;
+    var style = doc.createElement('style'); style.textContent = css; doc.head.appendChild(style);
+    doc.body.innerHTML = '<div id="probe"><span class="wb-rating-stars" role="img" aria-label="Average 4.3 out of 5" style="--wb-rating-value:86%"></span></div><form class="wb-rating-input"></form>';
+    var form = doc.querySelector('form');
+    for (var n = 1; n <= 5; n++) form.insertAdjacentHTML('beforeend', '<button type="submit" name="rating_value" value="' + n + '" aria-label="' + n + ' stars" aria-pressed="' + (n === 3) + '">★</button>');
+    return { frame: frame, doc: doc, win: frame.contentWindow, star: doc.querySelector('span'), probe: doc.getElementById('probe'), form: form };
+  }
+  try {
+    var assets = await Promise.all(['../src/css/foundation/tokens.css', '../src/css/foundation/dark.css', '../src/css/primitives/rating.css', '../dist/webblocks-ui.css', '../src/css/icons/webblocks-icons.svg'].map(read));
+    var subjects = await Promise.all([prepare('source', assets.slice(0, 3).join('\n')), prepare('dist', assets[3])]);
+    var filledIcon = new DOMParser().parseFromString(assets[4], 'image/svg+xml').getElementById('wb-icon-star-filled');
+    for (var subject of subjects) {
+      var star = subject.star, win = subject.win, doc = subject.doc, id = subject.frame.id;
+      subject.probe.style.color = 'var(--wb-border)';
+      var mask = win.getComputedStyle(star, '::after').maskImage;
+      var xml = maskXML(mask);
+      check(id + ' uses filled icon geometry', xml.querySelector('path').getAttribute('d') === filledIcon.querySelector('path').getAttribute('d') && xml.querySelector('g').getAttribute('fill') === 'currentColor');
+      var image = new Image(); image.src = mask.slice(5, -2); await image.decode();
+      var canvas = document.createElement('canvas'); canvas.width = canvas.height = 24;
+      var context = canvas.getContext('2d'); context.drawImage(image, 0, 0, 24, 24);
+      check(id + ' SVG decodes with a filled center and transparent corner', context.getImageData(12, 12, 1, 1).data[3] === 255 && context.getImageData(0, 0, 1, 1).data[3] === 0);
+      check(id + ' keeps the original accessible empty span', star.children.length === 0 && star.textContent === '' && star.getAttribute('role') === 'img' && star.getAttribute('aria-label') === 'Average 4.3 out of 5');
+      check(id + ' needs no scripts or icon stylesheet', !doc.querySelector('script, link'));
+      for (var width of [320, 960]) {
+        subject.frame.width = width;
+        for (var mode of ['light', 'dark']) {
+          doc.documentElement.setAttribute('data-mode', mode);
+          for (var direction of ['ltr', 'rtl']) {
+            subject.probe.dir = direction;
+            for (var font of ['serif', 'monospace']) {
+              subject.probe.style.fontFamily = font;
+              for (var size of [16, 24, 40]) {
+                star.style.setProperty('--wb-rating-size', size + 'px');
+                for (var percent of [0, 10, 20, 50, 86, 100]) {
+                  star.style.setProperty('--wb-rating-value', percent + '%');
+                  var before = win.getComputedStyle(star, '::before'), after = win.getComputedStyle(star, '::after');
+                  var clip = edges(after.clipPath), label = [id, width, mode, direction, font, size, percent].join('/');
+                  check(label + ' font-independent five square tiles', star.getBoundingClientRect().width === size * 5 && star.getBoundingClientRect().height === size);
+                  check(label + ' empty and colored layers stay aligned', before.width === after.width && parseFloat(after.width) === size * 5 && parseFloat(after.height) === size);
+                  check(label + ' uses identical fixed SVG masks', before.maskImage === mask && after.maskImage === mask && after.webkitMaskImage === mask && after.maskSize === size + 'px ' + size + 'px' && after.maskRepeat === 'repeat-x');
+                  check(label + ' clips only the expected percentage at inline start', clip[0] === 0 && clip[2] === 0 && Math.abs(clip[direction === 'rtl' ? 3 : 1] - (100 - percent)) < 0.001 && clip[direction === 'rtl' ? 1 : 3] === 0);
+                  check(label + ' uses empty pseudo content', before.content === '""' && after.content === '""');
+                  check(label + ' keeps default fill and themed empty color', after.backgroundColor === 'rgb(245, 158, 11)' && before.backgroundColor === win.getComputedStyle(subject.probe).color);
+                  check(label + ' fits a narrow host', star.getBoundingClientRect().right <= width);
+                }
+              }
+            }
+          }
+        }
+      }
+      subject.probe.dir = 'ltr';
+      for (var value of [-25, 125]) {
+        star.style.setProperty('--wb-rating-value', value + '%');
+        check(id + ' visually clamps ' + value, edges(win.getComputedStyle(star, '::after').clipPath)[1] === (value < 0 ? 100 : 0));
+      }
+      star.style.setProperty('--wb-rating-color', 'rgb(12, 34, 56)'); star.style.setProperty('--wb-rating-empty', 'rgb(78, 90, 123)');
+      check(id + ' retains color overrides', win.getComputedStyle(star, '::after').backgroundColor === 'rgb(12, 34, 56)' && win.getComputedStyle(star, '::before').backgroundColor === 'rgb(78, 90, 123)');
+      star.removeAttribute('style');
+      check(id + ' keeps default size and zero value', star.getBoundingClientRect().width === 120 && edges(win.getComputedStyle(star, '::after').clipPath)[1] === 100);
+      check(id + ' input keeps integer submit values and text stars', Array.from(subject.form.children).every(function (button, index) { return button.type === 'submit' && button.name === 'rating_value' && button.value === String(index + 1) && button.textContent === '★'; }));
+      await new Promise(function (resolve) { requestAnimationFrame(resolve); });
+      doc.getAnimations().forEach(function (animation) { animation.finish(); });
+      var colors = Array.from(subject.form.children).map(function (button) { return win.getComputedStyle(button).color; });
+      check(id + ' input retains selected and preceding star colors', colors.slice(0, 3).every(function (color) { return color === 'rgb(245, 158, 11)'; }) && colors[3] === colors[4] && colors[3] !== colors[2]);
+      subject.form.children[2].focus();
+      check(id + ' input retains keyboard focus', doc.activeElement === subject.form.children[2]);
+      subject.frame.width = 540; doc.documentElement.setAttribute('data-mode', 'light'); doc.body.innerHTML = '';
+      for (var dir of ['ltr', 'rtl']) {
+        var group = doc.createElement('section'); group.dir = dir; group.style.cssText = 'padding:12px;display:grid;gap:12px;background:var(--wb-surface);color:var(--wb-text)';
+        group.innerHTML = '<strong>' + dir.toUpperCase() + '</strong>';
+        for (var value of [0, 10, 50, 86, 100]) group.insertAdjacentHTML('beforeend', '<div><span class="wb-rating-stars" style="--wb-rating-value:' + value + '%" role="img" aria-label="' + value / 20 + ' out of 5"></span> <span>' + value / 20 + ' / 5</span></div>');
+        doc.body.appendChild(group);
+      }
+    }
+    ['light', 'dark'].forEach(function (mode) { document.getElementById(mode).onclick = function () { document.documentElement.setAttribute('data-mode', mode); subjects.forEach(function (subject) { subject.doc.documentElement.setAttribute('data-mode', mode); }); }; });
+    var failed = checks.filter(function (result) { return !result.passed; });
+    document.getElementById('summary').textContent = (failed.length ? 'FAIL' : 'PASS') + ': ' + checks.length + ' checks; ' + failed.length + ' failures.';
+    failed.forEach(function (result) { var li = document.createElement('li'); li.textContent = result.name; document.getElementById('failures').appendChild(li); });
+    window.ratingTestResults = { passed: !failed.length, checks: checks.length, failures: failed };
+  } catch (error) { document.getElementById('summary').textContent = 'FAIL: ' + error.stack; }
+})();
+</script>
+</body>
+</html>
