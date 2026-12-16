@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.46.0] — 2026-12-16
+
+### Added
+- Add `wb-icon-star-filled` with the same geometry as the existing outline star, register it in the icon catalog and preserve the local filled variant during optional upstream icon refreshes.
+
+### Changed
+- Draw `wb-rating-stars` with self-contained SVG masks instead of font glyphs, retaining the existing empty span, percentage API, size/color properties and accessible numeric labels without requiring icon CSS or JavaScript.
+- Keep continuous fractional fill on fixed square tiles, follow inline start in LTR/RTL and visually clamp percentages to 0–100%. Native rating input buttons retain their existing text stars and behavior.
+- Add English, German and Turkish examples, integration and AI guidance, and source/dist browser regressions. See [the v2.46.0 upgrade notes](releases/v2.46.0.md).
+
 ## [2.45.1] — 2026-12-14
 
 ### Fixed
