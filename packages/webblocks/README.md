@@ -183,7 +183,13 @@ Use `INTEGRATION.md` for canonical data attributes, method names, and behavioral
 
 ## Icons
 
-WebBlocks ships 200 icons through `dist/webblocks-icons.css` — 199 curated Lucide glyphs plus the hand-drawn brand mark `brand-cms`, including docs/admin navigation controls such as `layout-dashboard`, `layout-grid`, `box`, `circle-dot`, `route`, `images`, `cookie`, and `megaphone` alongside builder controls such as `grip-vertical`, `plus`, `minus`, `arrow-up`, `arrow-down`, and `arrow-up-down`.
+WebBlocks ships 201 icons through `dist/webblocks-icons.css` — 199 curated Lucide glyphs, the local `star-filled` variant and the hand-drawn brand mark `brand-cms`, including docs/admin navigation controls such as `layout-dashboard`, `layout-grid`, `box`, `circle-dot`, `route`, `images`, `cookie`, and `megaphone` alongside builder controls such as `grip-vertical`, `plus`, `minus`, `arrow-up`, `arrow-down`, and `arrow-up-down`.
+
+Use `wb-icon-star` for an outline star and `wb-icon-star-filled` for its solid
+counterpart. The read-only `wb-rating-stars` primitive uses the same solid SVG
+geometry internally without requiring icon CSS. Existing empty-span markup,
+percentage fill, accessible labels and size/color properties remain supported;
+see [the rating contract](INTEGRATION.md#rating).
 
 Each generated icon rule stores its SVG once in the internal `--wb-icon-mask` property and uses it for both `-webkit-mask-image` and `mask-image`. All icon classes, compatibility aliases, and helper classes keep the same markup and behavior; consumers do not need to set this internal property.
 
@@ -343,6 +349,7 @@ packages/webblocks/
 - `scripts/update-icons.js` refreshes the curated icon source from Lucide and is maintainer-only
 - `scripts/validate-icons.sh` verifies shipped manifest and docs icon classes resolve to generated selectors in `dist/webblocks-icons.css` and every source/dist glyph rule shares one SVG payload between both mask properties; open `tests/icons.html` for all glyphs, aliases, SVG geometry, class replacement, themes, sizes, fallback and stylesheet-order checks
 - `scripts/validate-toast.sh` verifies the toast source and integration guide keep the documented transient/persistent behavior contract
+- `scripts/validate-rating.sh` checks the self-contained rating masks against the filled icon; open `tests/rating.html` for source/dist fractional fill, fonts, sizes, colors, LTR/RTL, accessibility and unchanged native input checks
 - `scripts/validate-native-inputs.sh` verifies the native file, color, and range contracts match source, dist, and integration documentation
 - `scripts/validate-password-generator.sh` verifies secure password generation, localized feedback hooks, built runtime inclusion, and documentation coverage
 - `scripts/validate-clipboard.sh` verifies the general Clipboard contract, empty-target state, localized feedback, and source/dist documentation coverage

@@ -107,6 +107,10 @@
         "description": "Admin, auth, and sidebar product brand mark rules."
       },
       {
+        "path": "docs/rating.html",
+        "description": "Self-contained SVG star ratings with unchanged percentage and empty-span API, fractional fill, LTR/RTL, size/color overrides and native input compatibility."
+      },
+      {
         "path": "docs/meter.html",
         "description": "Native bounded measurement examples with zero/full values, localized labels and independent poll percentages."
       },

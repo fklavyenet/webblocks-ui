@@ -3320,6 +3320,46 @@ Canonical action icon naming:
 - `wb-icon-eye` -> canonical hidden-password toggle glyph
 - `wb-icon-eye-off` -> canonical visible-password toggle glyph
 
+Star variants:
+
+- `wb-icon-star` is the outline star; `wb-icon-star-filled` is the solid star
+  with the same geometry. Both use the standard size and color helpers.
+- The filled variant is derived locally from Lucide's `Star` geometry and is
+  preserved by the optional icon update tool; it is not a separate Lucide name.
+- The read-only rating uses the same filled geometry internally. An icon alone
+  does not supply fractional fill or replace the rating's accessible label.
+
+## Rating
+
+`wb-rating-stars` draws five SVG masks matching `wb-icon-star-filled`, with an
+empty-color base and a clipped filled-color layer. Both layers keep their full
+width so fractional values do not scale or shift the stars. The masks are included
+in the main UI CSS: no icon stylesheet, added children or JavaScript is required.
+
+```html
+<span class="wb-rating-stars" style="--wb-rating-value: 86%"
+      role="img" aria-label="Average 4.3 out of 5"></span>
+```
+
+Keep the existing empty span, `role="img"`, localized accessible numeric label
+and percentage API when upgrading. Hosts calculate `(average / 5) * 100`; UI
+visually clamps the percentage to 0–100% and fills from inline start (left in
+LTR, right in RTL). Half and arbitrary fractional values remain supported.
+
+`--wb-rating-size` is the size of one square SVG tile (default `1.5rem`); the row
+is five tiles wide and one tile high, independent of the surrounding font.
+`--wb-rating-color` controls the fill and `--wb-rating-empty` the unfilled stars.
+All three existing custom properties remain supported. The default unfilled
+color is `--wb-border`; unfilled stars remain solid silhouettes in that color.
+
+`wb-rating-input` remains the native form of five submit buttons containing `★`.
+Its hover, focus and `aria-pressed` behavior is unchanged. Hosts own aggregation,
+storage, form routes, CSRF, localized labels and per-visitor rules. This change
+does not update any consumer's pinned UI version automatically.
+
+See [live examples](../../docs/rating.html) and
+[source/dist browser checks](tests/rating.html).
+
 Canonical vs alias rule:
 
 - prefer `wb-icon-rotate-cw` and `wb-icon-repeat` when documenting the base glyphs

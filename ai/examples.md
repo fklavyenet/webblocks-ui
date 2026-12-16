@@ -186,7 +186,7 @@ Use alert for user-correctable validation errors:
 
 ## Rating
 
-Read-only average (partial fill via `--wb-rating-value` percentage). The host owns the number; the primitive only draws it:
+Read-only average (partial SVG fill via `--wb-rating-value` percentage). The host owns the number; the primitive only draws it. Keep the empty span: no icon CSS, child icons or JavaScript is required. The five fixed tiles match `wb-icon-star-filled` and fill from inline start in LTR/RTL:
 
 ```html
 <span class="wb-rating-stars" style="--wb-rating-value: 86%"

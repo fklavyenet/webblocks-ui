@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rating — WebBlocks UI</title><link rel="stylesheet" href="../packages/webblocks/dist/webblocks-ui.css"></head>
+<body><main class="wb-content-shell"><header class="wb-content-header"><a href="primitives.html">Primitives</a><h1 class="wb-content-title">Rating</h1><p>Five SVG stars with continuous partial fill. No icon stylesheet or JavaScript is required.</p></header><div class="wb-content-body wb-stack wb-gap-6">
+<section class="wb-card"><div class="wb-card-header"><h2 class="wb-card-title">Average rating</h2></div><div class="wb-card-body wb-stack wb-gap-4">
+<div class="wb-cluster"><span class="wb-rating-stars" style="--wb-rating-value:86%" role="img" aria-label="Average 4.3 out of 5"></span><span>4.3 / 5</span></div>
+<div class="wb-cluster"><span class="wb-rating-stars" style="--wb-rating-value:50%" role="img" aria-label="Average 2.5 out of 5"></span><span>2.5 / 5</span></div>
+<div class="wb-cluster"><span class="wb-rating-stars" role="img" aria-label="0 out of 5"></span><span>0 / 5</span></div>
+<div class="wb-cluster"><span class="wb-rating-stars" style="--wb-rating-value:100%" role="img" aria-label="5 out of 5"></span><span>5 / 5</span></div>
+</div></section>
+<section class="wb-card"><div class="wb-card-header"><h2 class="wb-card-title">Direction and customization</h2></div><div class="wb-card-body wb-stack wb-gap-4">
+<p>The fill starts on the left in LTR and on the right in RTL. The shapes and dimensions remain independent of the text font.</p>
+<div dir="rtl"><span class="wb-rating-stars" style="--wb-rating-value:86%" role="img" aria-label="RTL example: average 4.3 out of 5"></span></div>
+<div class="wb-cluster"><span class="wb-rating-stars" style="--wb-rating-value:70%;--wb-rating-size:2rem;--wb-rating-color:var(--wb-accent);--wb-rating-empty:var(--wb-border)" role="img" aria-label="Average 3.5 out of 5"></span><span>3.5 / 5</span></div>
+</div></section>
+<section class="wb-card"><div class="wb-card-body wb-stack wb-gap-3"><h2>Integration</h2><p>Keep the existing empty span and percentage API. Calculate (average / 5) × 100 and supply a localized accessible numeric label. UI visually clamps values to 0–100%. The native wb-rating-input submit buttons still use text stars.</p><pre><code>&lt;span class="wb-rating-stars" style="--wb-rating-value:86%"
+      role="img" aria-label="Average 4.3 out of 5"&gt;&lt;/span&gt;</code></pre><a href="../packages/webblocks/INTEGRATION.md#rating">API</a></div></section>
+</div></main></body></html>

@@ -374,6 +374,16 @@ Before finishing downstream UI work, verify:
 - UI owns the themed track and fill without JavaScript or inline CSS. Hosts own values, validation, formatting, aggregation and visibility.
 - Keep the same scale for compared values. Multiple-choice poll options remain independent percentages.
 
+## Rating
+
+Use the existing empty `span.wb-rating-stars` with `--wb-rating-value` as a
+percentage, `role="img"` and a localized accessible numeric label. UI draws five
+fixed SVG masks matching `wb-icon-star-filled`, clips fractional fill from inline
+start in LTR/RTL and visually clamps the value to 0–100%. Main UI CSS contains
+the masks; no icon stylesheet, child icons or JavaScript is required. Retain the
+existing size and color properties. `wb-rating-input` keeps its native submit
+buttons and text stars. Hosts own calculation, storage and submission.
+
 
 ## Task progress
 

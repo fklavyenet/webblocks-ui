@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="tr" data-mode="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Puanlama — WebBlocks UI</title><link rel="stylesheet" href="../../packages/webblocks/dist/webblocks-ui.css"></head>
+<body><main class="wb-content-shell"><header class="wb-content-header"><a href="primitives.html">Primitives</a><h1 class="wb-content-title">Puanlama</h1><p>Kesintisiz kısmi doluluk gösteren beş SVG yıldız. İkon stil dosyası veya JavaScript gerekmez.</p></header><div class="wb-content-body wb-stack wb-gap-6">
+<section class="wb-card"><div class="wb-card-header"><h2 class="wb-card-title">Ortalama puan</h2></div><div class="wb-card-body wb-stack wb-gap-4">
+<div class="wb-cluster"><span class="wb-rating-stars" style="--wb-rating-value:86%" role="img" aria-label="Ortalama puan: 5 üzerinden 4,3"></span><span>4,3 / 5</span></div>
+<div class="wb-cluster"><span class="wb-rating-stars" style="--wb-rating-value:50%" role="img" aria-label="Ortalama puan: 5 üzerinden 2,5"></span><span>2,5 / 5</span></div>
+<div class="wb-cluster"><span class="wb-rating-stars" role="img" aria-label="5 üzerinden 0"></span><span>0 / 5</span></div>
+<div class="wb-cluster"><span class="wb-rating-stars" style="--wb-rating-value:100%" role="img" aria-label="5 üzerinden 5"></span><span>5 / 5</span></div>
+</div></section>
+<section class="wb-card"><div class="wb-card-header"><h2 class="wb-card-title">Yön ve özelleştirme</h2></div><div class="wb-card-body wb-stack wb-gap-4">
+<p>Doluluk LTR yönünde soldan, RTL yönünde sağdan başlar. Yıldızların şekli ve boyutları metnin yazı tipinden bağımsızdır.</p>
+<div dir="rtl"><span class="wb-rating-stars" style="--wb-rating-value:86%" role="img" aria-label="RTL örneği: ortalama puan 5 üzerinden 4,3"></span></div>
+<div class="wb-cluster"><span class="wb-rating-stars" style="--wb-rating-value:70%;--wb-rating-size:2rem;--wb-rating-color:var(--wb-accent);--wb-rating-empty:var(--wb-border)" role="img" aria-label="Ortalama puan: 5 üzerinden 3,5"></span><span>3,5 / 5</span></div>
+</div></section>
+<section class="wb-card"><div class="wb-card-body wb-stack wb-gap-3"><h2>Entegrasyon</h2><p>Mevcut boş span öğesini ve yüzde API’sini koruyun. (Ortalama / 5) × 100 değerini hesaplayın ve sayısal puanı içeren yerelleştirilmiş bir erişilebilir etiket sağlayın. UI, görsel doluluğu %0–100 aralığında sınırlar. Yerel wb-rating-input gönderme düğmeleri yıldız karakterlerini kullanmaya devam eder.</p><pre><code>&lt;span class="wb-rating-stars" style="--wb-rating-value:86%"
+      role="img" aria-label="Ortalama puan: 5 üzerinden 4,3"&gt;&lt;/span&gt;</code></pre><a href="../../packages/webblocks/INTEGRATION.md#rating">API</a></div></section>
+</div></main></body></html>
