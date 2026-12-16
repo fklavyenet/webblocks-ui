@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.46.1] — 2026-12-16
+
+### Fixed
+- Draw native `wb-rating-input` buttons with the shared filled-star SVG mask, retaining existing HTML, fallback text, submitter/hidden-field values, localized accessible labels, pressed state and keyboard focus/activation without icon CSS or required JavaScript.
+- Preview the enabled hovered value even below a saved selection, restore selection on pointer leave and ignore disabled hover. Preserve optional shared busy spinner/label and adjacent feedback, restoring SVG after cleanup.
+- Add source/dist native form and state regressions and update English, German and Turkish rating guidance. Average percentage/fractional fill remains unchanged. See [the v2.46.1 upgrade notes](releases/v2.46.1.md).
+
 ## [2.46.0] — 2026-12-16
 
 ### Added

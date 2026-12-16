@@ -1,6 +1,6 @@
 # WebBlocks UI AI Contract
 
-Version: v2.46.0
+Version: v2.46.1
 
 This is the canonical downstream AI usage contract for WebBlocks UI. Downstream projects should reference the copy shipped with the pinned WebBlocks UI release.
 
@@ -381,8 +381,13 @@ percentage, `role="img"` and a localized accessible numeric label. UI draws five
 fixed SVG masks matching `wb-icon-star-filled`, clips fractional fill from inline
 start in LTR/RTL and visually clamps the value to 0–100%. Main UI CSS contains
 the masks; no icon stylesheet, child icons or JavaScript is required. Retain the
-existing size and color properties. `wb-rating-input` keeps its native submit
-buttons and text stars. Hosts own calculation, storage and submission.
+existing size and color properties. `wb-rating-input` uses the same SVG mask on
+native submit buttons, keeping the original `★` fallback text, name/value,
+localized accessible labels and server-rendered `aria-pressed`. Enabled hover
+previews the pointed value; leaving restores selection. Preserve disabled,
+keyboard/focus and optional shared busy/adjacent feedback behavior. No child
+icons or separate submission handler are needed. Hosts own calculation, storage
+and submission.
 
 
 ## Task progress

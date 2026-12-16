@@ -193,7 +193,7 @@ Read-only average (partial SVG fill via `--wb-rating-value` percentage). The hos
       role="img" aria-label="Average 4.3 out of 5"></span>
 ```
 
-Interactive input degrades without JavaScript: each star is a real submit button, hover fills up to the pointed star. The host owns the form action, hidden fields, and storage:
+Interactive SVG input works without JavaScript or icon CSS. Keep the original `★` fallback text: each star remains a real submit button. Enabled hover previews up to the pointed star, leaving restores the server-rendered `aria-pressed` selection, and keyboard focus/activation remain native. Optional shared busy feedback keeps its spinner/label and restores the star on cleanup. The host owns the form action, hidden fields, localized labels and storage:
 
 ```html
 <form class="wb-rating-input" method="post" action="/ratings">
