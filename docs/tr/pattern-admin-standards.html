@@ -367,6 +367,7 @@
                             <tbody>
                               <tr><td>Form yapısı</td><td><code>form.wb-filter-bar.wb-filter-bar--fields</code> kullan. Etiketli <code>wb-field</code> alanlarını doğrudan <code>wb-filter-bar-fields</code> içine koy. Ana aramayı ilk sıraya al ve alanına <code>wb-filter-bar-search</code> ekle.</td></tr>
                               <tr><td>Alan ve aksiyon hizalaması</td><td>Etiketleri, kontrolleri ve <code>wb-filter-bar-actions &gt; .wb-action-group</code> grubunu WebBlocks UI hizalar. Kontrollerde <code>wb-input</code> ve <code>wb-filter-select</code> kullan.</td></tr>
+                              <tr><td>Seçili filtreler</td><td>Seçili değer, geçerli kapsamın varsayılanından farklıysa <code>wb-filter-bar</code> içindeki <code>wb-field</code> alanına <code>is-filtered</code> ekle. Doğrudan alt öğe olan <code>wb-input</code>, <code>wb-select</code> ve <code>wb-filter-select</code> kontrolleri, geçerli vurgu renginde kenarlık ve hafif renkli arka plan kullanır. Seçim, sıfırlama ve temizleme sırasında sınıfı proje günceller; UI durum yazısı veya filtre rozeti eklemez. Bu durum, isteğin tamamlandığını doğrulamaz. Odak, select oku ve devre dışı/hata stilleri korunur.</td></tr>
                               <tr><td>Etiketler</td><td>İngilizcede <code>Filter</code> ve <code>Reset</code>, diğer dillerde karşılıklarını kullan.</td></tr>
                               <tr><td>Reset'ın görünürlüğü</td><td>Reset bağlantısı varsayılan bir filtreyi veya kapsadığı sıralamayı geri yükleyecekse göster. Listenin üst kaydını ve erişim kapsamını koru.</td></tr>
                               <tr><td>Buton boyutu</td><td>Filtre aksiyonlarının input ve select yüksekliğine uyması için normal <code>wb-btn</code> butonları kullan. Filtre çubuğu aksiyon butonları için <code>wb-btn-sm</code> kullanma.</td></tr>
@@ -382,7 +383,7 @@
                               <label class="wb-label" for="adminFilterSearch">Ara</label>
                               <input id="adminFilterSearch" class="wb-input" type="search" name="q">
                             </div>
-                            <div class="wb-field">
+                            <div class="wb-field is-filtered">
                               <label class="wb-label" for="adminFilterStatus">Durum</label>
                               <select id="adminFilterStatus" class="wb-filter-select" name="status">
                                 <option value="">Tümü</option>
@@ -403,7 +404,7 @@
       &lt;label class="wb-label" for="search"&gt;Ara&lt;/label&gt;
       &lt;input id="search" class="wb-input" type="search" name="q"&gt;
     &lt;/div&gt;
-    &lt;div class="wb-field"&gt;
+    &lt;div class="wb-field is-filtered"&gt;
       &lt;label class="wb-label" for="status"&gt;Durum&lt;/label&gt;
       &lt;select id="status" class="wb-filter-select" name="status"&gt;
         &lt;option value=""&gt;Tümü&lt;/option&gt;

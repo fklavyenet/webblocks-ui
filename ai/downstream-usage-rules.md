@@ -87,6 +87,8 @@ Admin filter bar actions:
 * for labelled filters, use `wb-filter-bar wb-filter-bar--fields` and a single `wb-filter-bar-fields` flow; put each control in `wb-field`, search in `wb-field wb-filter-bar-search`, and an action group in `wb-filter-bar-actions`
 * do not mix `wb-stack` or gap utilities into labelled filter fields; the component owns label spacing, row separation, wrapping, and intrinsic-width, end-aligned actions that stay inline when space permits
 * do not add project-specific filter alignment CSS
+* inside `wb-filter-bar`, mark a field with `wb-field is-filtered` when its selected value differs from its scoped default; direct `wb-input`, `wb-select` and `wb-filter-select` controls receive theme-owned accent styling without status text or filter chips
+* hosts own default detection and class updates on selection/reset/clearing, including meaningful `0`, `false` and nonempty defaults; the CSS-only state does not imply request completion or applied results, and retains native labels/values, focus and disabled/error presentation
 * keep row actions and compact toolbar icon buttons under their separate action standards
 
 ## Semantic Detail Lists And Tables

@@ -367,6 +367,7 @@
                             <tbody>
                               <tr><td>Form structure</td><td>Use a real <code>form.wb-filter-bar.wb-filter-bar--fields</code>. Place each labelled <code>wb-field</code> inside <code>wb-filter-bar-fields</code>. Put the primary search first and add <code>wb-filter-bar-search</code> to its field.</td></tr>
                               <tr><td>Field and action alignment</td><td>WebBlocks UI aligns labels, controls and the <code>wb-filter-bar-actions &gt; .wb-action-group</code>. Use <code>wb-input</code> and <code>wb-filter-select</code> for controls.</td></tr>
+                              <tr><td>Selected filters</td><td>Add <code>is-filtered</code> to a <code>wb-field</code> inside <code>wb-filter-bar</code> when its selected value differs from the scoped default. Direct <code>wb-input</code>, <code>wb-select</code> and <code>wb-filter-select</code> controls use the current accent border and soft fill. The host updates the class on selection, reset and clearing; UI adds no status text or filter chips. The state does not confirm request completion. Focus, select arrows and disabled/error styles remain intact.</td></tr>
                               <tr><td>Labels</td><td>Use <code>Filter</code> and <code>Reset</code> in English and their equivalents in other locales.</td></tr>
                               <tr><td>Reset visibility</td><td>Show Reset when it would restore a default filter or a sort that the link controls. Keep the list’s parent and authorization scope.</td></tr>
                               <tr><td>Button size</td><td>Use normal <code>wb-btn</code> buttons so filter actions match input and select height. Do not use <code>wb-btn-sm</code> for filter bar action buttons.</td></tr>
@@ -382,7 +383,7 @@
                               <label class="wb-label" for="adminFilterSearch">Search</label>
                               <input id="adminFilterSearch" class="wb-input" type="search" name="q">
                             </div>
-                            <div class="wb-field">
+                            <div class="wb-field is-filtered">
                               <label class="wb-label" for="adminFilterStatus">Status</label>
                               <select id="adminFilterStatus" class="wb-filter-select" name="status">
                                 <option value="">All</option>
@@ -403,7 +404,7 @@
       &lt;label class="wb-label" for="search"&gt;Search&lt;/label&gt;
       &lt;input id="search" class="wb-input" type="search" name="q"&gt;
     &lt;/div&gt;
-    &lt;div class="wb-field"&gt;
+    &lt;div class="wb-field is-filtered"&gt;
       &lt;label class="wb-label" for="status"&gt;Status&lt;/label&gt;
       &lt;select id="status" class="wb-filter-select" name="status"&gt;
         &lt;option value=""&gt;All&lt;/option&gt;

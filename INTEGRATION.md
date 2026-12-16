@@ -423,7 +423,7 @@ Flexbox, field grids, and container queries; no measurement JavaScript.
       <label class="wb-label" for="filter-search">Search</label>
       <input class="wb-input" id="filter-search" name="search" type="search">
     </div>
-    <div class="wb-field">
+    <div class="wb-field is-filtered">
       <label class="wb-label" for="filter-status">Status</label>
       <select class="wb-filter-select" id="filter-status" name="status">
         <option value="">All statuses</option>
@@ -446,6 +446,14 @@ when it restores default filters or a non-default sort that it controls, and
 preserve access scope and parent context in its URL. Live search uses the
 search input's built-in clear control. Do not add empty labels, spacer
 elements, manual action offsets or downstream alignment styles.
+
+For a selected filter value that differs from its scoped default, add
+`is-filtered` to its `wb-field` inside `wb-filter-bar`. UI supplies the accent
+border and soft fill using the current theme; the host owns default detection
+and class updates on selection, reset and search clearing. It adds no status
+text or filter chips and does not imply a completed request. Disabled/error
+controls and focus rings retain their existing styles. See the
+[selected filter contract](packages/webblocks/INTEGRATION.md#selected-filter-fields).
 
 ## Chart integration
 

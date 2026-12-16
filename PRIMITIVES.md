@@ -295,6 +295,15 @@ Canonical interactive input:
 </form>
 ```
 
+## Selected filter fields
+
+Use `wb-field is-filtered` inside `wb-filter-bar` for a selected filter value
+that differs from its scoped default. Direct `wb-input`, `wb-select` and
+`wb-filter-select` controls use the current accent border and soft background.
+Hosts own the class and default detection; UI adds no status text or chip row.
+Disabled/error and focus styles remain intact. See the
+[filter contract](packages/webblocks/INTEGRATION.md#selected-filter-fields).
+
 ## Surfaces
 
 Surfaces are visible structured regions that are larger than a single primitive but smaller than a full page pattern.

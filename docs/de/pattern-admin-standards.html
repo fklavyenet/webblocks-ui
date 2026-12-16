@@ -367,6 +367,7 @@
                             <tbody>
                               <tr><td>Formularaufbau</td><td>Verwende ein echtes <code>form.wb-filter-bar.wb-filter-bar--fields</code>. Jedes beschriftete <code>wb-field</code> steht direkt in <code>wb-filter-bar-fields</code>. Setze die Hauptsuche an den Anfang und ergänze die Feldklasse <code>wb-filter-bar-search</code>.</td></tr>
                               <tr><td>Ausrichtung von Feldern und Aktionen</td><td>WebBlocks UI richtet Labels, Felder und <code>wb-filter-bar-actions &gt; .wb-action-group</code> aus. Verwende <code>wb-input</code> und <code>wb-filter-select</code> für die Felder.</td></tr>
+                              <tr><td>Ausgewählte Filter</td><td>Ergänze <code>is-filtered</code> an einem <code>wb-field</code> innerhalb von <code>wb-filter-bar</code>, wenn der ausgewählte Wert vom Standardwert des aktuellen Geltungsbereichs abweicht. Direkte Kindelemente mit <code>wb-input</code>, <code>wb-select</code> oder <code>wb-filter-select</code> erhalten einen Rahmen und einen dezenten Hintergrund in der aktuellen Akzentfarbe. Die Anwendung aktualisiert die Klasse bei Auswahl, Zurücksetzen und Leeren; die UI ergänzt weder Statustext noch Filter-Badges. Der Zustand bestätigt keinen abgeschlossenen Request. Fokus, Select-Pfeile sowie deaktivierte und fehlerhafte Felder behalten ihre bisherigen Stile.</td></tr>
                               <tr><td>Beschriftungen</td><td>Verwende <code>Filter</code> und <code>Reset</code> auf Englisch und die entsprechenden Übersetzungen in anderen Sprachen.</td></tr>
                               <tr><td>Sichtbarkeit von Reset</td><td>Zeige Reset an, wenn der Link einen Standardfilter oder die Standardsortierung wiederherstellt. Übergeordnetes Objekt und Zugriffsbereich der Liste bleiben erhalten.</td></tr>
                               <tr><td>Buttongröße</td><td>Nutze normale <code>wb-btn</code>-Buttons, damit Filteraktionen zur Höhe von Input- und Select-Feldern passen. Verwende für Aktions-Buttons der Filterleiste kein <code>wb-btn-sm</code>.</td></tr>
@@ -382,7 +383,7 @@
                               <label class="wb-label" for="adminFilterSearch">Suchen</label>
                               <input id="adminFilterSearch" class="wb-input" type="search" name="q">
                             </div>
-                            <div class="wb-field">
+                            <div class="wb-field is-filtered">
                               <label class="wb-label" for="adminFilterStatus">Status</label>
                               <select id="adminFilterStatus" class="wb-filter-select" name="status">
                                 <option value="">Alle</option>
@@ -403,7 +404,7 @@
       &lt;label class="wb-label" for="search"&gt;Suchen&lt;/label&gt;
       &lt;input id="search" class="wb-input" type="search" name="q"&gt;
     &lt;/div&gt;
-    &lt;div class="wb-field"&gt;
+    &lt;div class="wb-field is-filtered"&gt;
       &lt;label class="wb-label" for="status"&gt;Status&lt;/label&gt;
       &lt;select id="status" class="wb-filter-select" name="status"&gt;
         &lt;option value=""&gt;Alle&lt;/option&gt;

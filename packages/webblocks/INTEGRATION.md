@@ -3761,7 +3761,7 @@ Flexbox, field grids, and container queries; no measurement JavaScript.
       <label class="wb-label" for="filter-search">Search</label>
       <input class="wb-input" id="filter-search" name="search" type="search">
     </div>
-    <div class="wb-field">
+    <div class="wb-field is-filtered">
       <label class="wb-label" for="filter-status">Status</label>
       <select class="wb-filter-select" id="filter-status" name="status">
         <option value="">All statuses</option>
@@ -3784,6 +3784,28 @@ when it restores default filters or a non-default sort that it controls, and
 preserve access scope and parent context in its URL. Live search uses the
 search input's built-in clear control. Do not add empty labels, spacer
 elements, manual action offsets or downstream alignment styles.
+
+#### Selected filter fields
+
+Inside `wb-filter-bar`, add `is-filtered` to a `wb-field` whose selected filter
+value differs from its scoped default. The direct `wb-input`, `wb-select` or
+`wb-filter-select` receives an accent border and soft fill from `--wb-accent`
+and `--wb-accent-soft`; its text stays on `--wb-text`. The select arrow and
+existing focus ring remain intact. Disabled controls (including disabled
+fieldsets), `[aria-invalid="true"]`, `wb-input-error` and `wb-select-error`
+retain their normal disabled/error appearance. Other forms are unaffected.
+
+The host renders or toggles this class when its filter values change and removes
+it on return to the defaults, including reset and search clearing. Compare actual
+domain defaults: `0`, `false` and nonempty values can all be valid defaults or
+non-default filters. Do not infer this state from `:valid`, `:placeholder-shown`
+or the presence of a value. Keep the native labels and selected values visible.
+This is a CSS-only indication of the selected filter value, not confirmation
+that a request completed or the displayed results changed. Submitted/AJAX hosts
+still own draft versus applied state, queries, errors and response timing.
+
+This state adds no status text, check icon, filter badge or chip row, and needs
+no WebBlocks JavaScript. Do not copy its styles into consuming projects.
 
 ---
 
