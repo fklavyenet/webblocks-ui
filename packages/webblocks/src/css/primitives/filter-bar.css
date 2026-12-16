@@ -198,6 +198,14 @@
   box-shadow: 0 0 0 3px var(--wb-primary-soft);
 }
 
+/* Hosts mark non-default filter choices; native values remain the visible state.
+   Change only the fill color so select arrows and focus rings stay intact.
+   Disabled and invalid controls retain their existing presentation. */
+.wb-filter-bar .wb-field.is-filtered > :is(.wb-input, .wb-select, .wb-filter-select):not(:disabled, [aria-invalid="true"], .wb-input-error, .wb-select-error) {
+  border-color: var(--wb-accent);
+  background-color: var(--wb-accent-soft);
+}
+
 /* ── Filter count badge ───────────────────────────────────── */
 
 .wb-filter-count {
