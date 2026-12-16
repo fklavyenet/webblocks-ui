@@ -1,6 +1,6 @@
 # WebBlocks UI AI Contract
 
-Version: v2.46.1
+Version: v2.47.0
 
 This is the canonical downstream AI usage contract for WebBlocks UI. Downstream projects should reference the copy shipped with the pinned WebBlocks UI release.
 
@@ -57,6 +57,16 @@ and lets `wb-table-wrap` handle overflow. Do not replace semantic table markup
 with a description list merely to reproduce this column layout.
 
 Labelled filter forms use `wb-filter-bar--fields` with one `wb-filter-bar-fields` flow. Use direct `wb-field` children, optional `wb-filter-bar-search`, and `wb-filter-bar-actions > .wb-action-group`. Do not combine these fields with `wb-stack` or gap utilities; UI owns field alignment, row separation, and intrinsic-width actions that wrap together only when needed.
+
+Inside `wb-filter-bar`, use `wb-field is-filtered` when its selected filter value
+differs from the scoped default. UI gives direct `wb-input`, `wb-select` and
+`wb-filter-select` controls the current accent border and soft fill, preserving
+text, select arrows, focus and disabled/error states. Hosts own default detection
+and class updates on selection, reset and clearing; nonempty, `0` or `false`
+alone does not determine the state. This CSS-only state adds no status text or
+filter chips and does not confirm request completion or applied results. Keep
+native labels/values and host-owned draft versus applied behavior. Do not copy
+the styles into products or use this API with an older release that lacks it.
 
 Use `search.wb-filter-bar` for standalone search and filtering regions. Use
 `form.wb-filter-bar` for filters that submit to a URL. Use localized **Filter**

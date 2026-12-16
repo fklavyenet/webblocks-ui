@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.47.0] — 2026-12-16
+
+### Added
+- Add the CSS-only `wb-field is-filtered` state inside `wb-filter-bar` for selected values that differ from host-owned defaults. Use current accent tokens without status text or filter chips, preserving select arrows, focus and disabled/error presentation.
+- Document host-owned default detection and selection/reset/clearing in the integration and AI contracts, with English, German and Turkish examples. See [the v2.47.0 upgrade notes](releases/v2.47.0.md).
+
 ## [2.46.1] — 2026-12-16
 
 ### Fixed
