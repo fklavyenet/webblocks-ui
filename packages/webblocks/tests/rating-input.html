@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SVG rating input browser tests — WebBlocks UI</title><link rel="stylesheet" href="../dist/webblocks-ui.css"></head>
+<body><main class="wb-container wb-stack wb-gap-4 wb-py-6">
+<h1>Native SVG rating input</h1><p id="summary" role="status">Waiting for checks.</p><ol id="failures" class="wb-marker-list"></ol>
+<p>The frames exercise source and dist without icon CSS. Native form tests run before optional action feedback is loaded. Hover selectors are also modeled deterministically; use the live rows for real pointer, Tab, Enter and Space checks. All submissions stay in these synthetic fixtures.</p>
+<section><h2>Source CSS</h2><iframe id="source" title="Source rating input" width="540" height="220"></iframe></section>
+<section><h2>Built CSS</h2><iframe id="dist" title="Built rating input" width="540" height="220"></iframe></section>
+</main><script>
+(async function () {
+  'use strict';
+  var checks = [];
+  function check(name, passed) { checks.push({name:name,passed:Boolean(passed)}); }
+  async function read(path) { var response=await fetch(path); if(!response.ok) throw new Error('Missing fixture: '+path); return response.text(); }
+  function settle(subject) { subject.buttons.forEach(function (b) { subject.win.getComputedStyle(b).color; }); subject.doc.getAnimations().forEach(function(a){a.finish();}); }
+  function select(subject, value) { subject.buttons.forEach(function(b,index){b.setAttribute('aria-pressed',String(index+1===value));}); }
+  function colors(subject, value) { settle(subject); return subject.buttons.every(function(b,index){return subject.win.getComputedStyle(b).color===(index<value?'rgb(200, 120, 0)':'rgb(60, 70, 80)');}); }
+  async function prepare(id, css, hoverCSS) {
+    var frame=document.getElementById(id), ready=new Promise(function(resolve){frame.onload=resolve;});
+    frame.srcdoc='<!doctype html><html lang="en" data-mode="light"><head><meta charset="utf-8"></head><body></body></html>'; await ready;
+    var doc=frame.contentDocument, style=doc.createElement('style'); style.textContent=css; doc.head.appendChild(style);
+    var modeled=doc.createElement('style'); modeled.textContent=hoverCSS; doc.head.appendChild(modeled);
+    doc.body.innerHTML='<form class="wb-rating-input" method="post" action="/ratings" aria-label="Rate synthetic sample" style="--wb-rating-color:rgb(200,120,0);--wb-rating-empty:rgb(60,70,80)"><input type="hidden" name="block_id" value="12"><input type="hidden" name="_token" value="synthetic-token"></form><p id="result" role="status">No synthetic submission.</p>';
+    var form=doc.querySelector('form');
+    for(var n=1;n<=5;n++) form.insertAdjacentHTML('beforeend','<button type="submit" name="rating_value" value="'+n+'" aria-label="'+n+' stars" aria-pressed="false">★</button>');
+    var subject={frame:frame,doc:doc,win:frame.contentWindow,style:style,modeled:modeled,form:form,buttons:Array.from(form.querySelectorAll('button')),submissions:[]};
+    form.addEventListener('submit',function(event){event.preventDefault(); var data=new subject.win.FormData(form,event.submitter); subject.submissions.push(Array.from(data.entries())); doc.getElementById('result').textContent='Synthetic value: '+data.get('rating_value')+'; submissions: '+subject.submissions.length;});
+    return subject;
+  }
+  try {
+    var paths=['../src/css/foundation/tokens.css','../src/css/foundation/dark.css','../src/css/foundation/reset.css','../src/css/primitives/loading.css','../src/css/primitives/rating.css','../dist/webblocks-ui.css','../src/js/action-feedback.js','../dist/webblocks-ui.js'];
+    var assets=await Promise.all(paths.map(read));
+    var rules=new CSSStyleSheet(); rules.replaceSync(assets[4]);
+    var hoverCSS=Array.from(rules.cssRules).filter(function(rule){return rule.selectorText&&rule.selectorText.includes(':hover');}).map(function(rule){return rule.cssText.replace(/:hover/g,'[data-test-hover]');}).join('\n');
+    var subjects=await Promise.all([prepare('source',assets.slice(0,5).join('\n'),hoverCSS),prepare('dist',assets[5],hoverCSS)]);
+    for(var subject of subjects){
+      var doc=subject.doc, win=subject.win, form=subject.form, id=subject.frame.id;
+      check(id+' works before loading a runtime or icon stylesheet',!win.WBActionFeedback&&!doc.querySelector('script,link'));
+      for(var width of [320,960]){
+        subject.frame.width=width;
+        for(var mode of ['light','dark']){
+          doc.documentElement.setAttribute('data-mode',mode);
+          for(var direction of ['ltr','rtl']){
+            form.dir=direction;
+            for(var font of ['serif','monospace']){
+              form.style.fontFamily=font;
+              for(var size of [16,24,40]){
+                form.style.setProperty('--wb-rating-size',size+'px');
+                for(var value of [0,1,2,3,4,5]){
+                  select(subject,value); settle(subject);
+                  var label=[id,width,mode,direction,font,size,value].join('/');
+                  check(label+' selected and preceding colors',colors(subject,value));
+                  check(label+' fixed SVG tiles and hidden fallback glyph',subject.buttons.every(function(button){var style=win.getComputedStyle(button), icon=win.getComputedStyle(button,'::before'), rect=button.getBoundingClientRect(), range=doc.createRange(); range.selectNodeContents(button); var text=range.getBoundingClientRect(); return rect.width===size+4&&rect.height===size&&icon.content==='""'&&icon.maskImage.includes('data:image/svg+xml')&&icon.maskImage===win.getComputedStyle(form).getPropertyValue('--wb-rating-star-mask').trim()&&icon.maskRepeat==='no-repeat'&&parseFloat(icon.width)===size&&parseFloat(icon.height)===size&&style.overflow==='hidden'&&(text.right<=rect.left||text.left>=rect.right);}));
+                  check(label+' named native controls and untouched fallback text',subject.buttons.every(function(button,index){return button.name==='rating_value'&&button.value===String(index+1)&&button.type==='submit'&&button.getAttribute('aria-label')===String(index+1)+' stars'&&button.textContent==='★'&&button.children.length===0;}));
+                  check(label+' fits a narrow host',form.scrollWidth<=width);
+                }
+              }
+            }
+          }
+        }
+      }
+      for(var direction of ['ltr','rtl']){
+        form.dir=direction;
+        for(var selected of [0,2,4,5]){
+          select(subject,selected);
+          for(var hovered=1;hovered<=5;hovered++){
+            var button=subject.buttons[hovered-1]; button.setAttribute('data-test-hover','');
+            check(id+'/'+direction+'/'+selected+'/'+hovered+' pointer preview overrides saved value',colors(subject,hovered));
+            button.removeAttribute('data-test-hover'); check(id+'/'+direction+'/'+selected+'/'+hovered+' pointer leave restores saved value',colors(subject,selected));
+          }
+        }
+      }
+      select(subject,3);
+      subject.buttons[4].disabled=true; subject.buttons[4].setAttribute('data-test-hover','');
+      check(id+' disabled hover keeps saved value',colors(subject,3));
+      subject.buttons[4].click(); check(id+' disabled controls do not submit',subject.submissions.length===0);
+      subject.buttons[4].disabled=false; subject.buttons[4].removeAttribute('data-test-hover');
+      subject.buttons[0].setAttribute('aria-disabled','true'); subject.buttons[0].setAttribute('data-test-hover','');
+      check(id+' aria-disabled hover keeps saved value',colors(subject,3));
+      subject.buttons[0].removeAttribute('aria-disabled'); subject.buttons[0].removeAttribute('data-test-hover');
+      for(var button of subject.buttons){
+        button.click(); var data=new Map(subject.submissions.at(-1));
+        check(id+' native submit value '+button.value,data.get('rating_value')===button.value&&data.get('block_id')==='12'&&data.get('_token')==='synthetic-token'&&subject.submissions.length===Number(button.value));
+      }
+      var required=doc.createElement('input'); required.required=true; required.name='reason'; form.appendChild(required);
+      subject.buttons[0].click(); check(id+' native validation rejects incomplete form',subject.submissions.length===5); required.remove();
+      subject.style.sheet.disabled=true; subject.modeled.sheet.disabled=true;
+      check(id+' no-CSS fallback keeps visible text stars',subject.buttons.every(function(button){return button.textContent==='★'&&win.getComputedStyle(button,'::before').content==='none'&&win.getComputedStyle(button).textIndent==='0px';}));
+      subject.buttons[1].click(); check(id+' no-CSS native form still submits',subject.submissions.length===6&&new Map(subject.submissions.at(-1)).get('rating_value')==='2');
+      subject.style.sheet.disabled=false; subject.modeled.sheet.disabled=false;
+      subject.buttons[2].focus();
+      check(id+' keyboard focus keeps a visible outline',doc.activeElement===subject.buttons[2]&&win.getComputedStyle(subject.buttons[2]).outlineStyle==='solid'&&win.getComputedStyle(subject.buttons[2]).outlineWidth==='2px');
+      var runtime=doc.createElement('script'); runtime.textContent=id==='source'?assets[6]:assets[7]; doc.body.appendChild(runtime);
+      var target=subject.buttons[2], original=target.firstChild, label=target.getAttribute('aria-label');
+      var finish=win.WBActionFeedback.begin(form,target,{label:'Saving rating',progress:false});
+      check(id+' busy feedback exposes its spinner and processing label',typeof finish==='function'&&target.classList.contains('is-busy')&&target.getAttribute('aria-busy')==='true'&&target.getAttribute('aria-label')==='Saving rating'&&target.querySelector('.wb-spinner')&&win.getComputedStyle(target).textIndent==='0px'&&win.getComputedStyle(target).overflow==='visible'&&win.getComputedStyle(target,'::before').content==='none'&&target.getBoundingClientRect().width>44);
+      check(id+' pending payload keeps the original rating value',new win.FormData(form,target).get('rating_value')==='3');
+      var count=subject.submissions.length; target.click(); check(id+' shared pending guard blocks repeats',subject.submissions.length===count);
+      finish();
+      check(id+' cleanup restores original node, label and SVG',target.firstChild===original&&target.getAttribute('aria-label')===label&&!target.hasAttribute('aria-busy')&&win.getComputedStyle(target,'::before').maskImage.includes('data:image/svg+xml')&&target.getBoundingClientRect().width===44);
+      var adjacent=win.WBActionFeedback.begin(form,target,{label:'Saving rating',inline:'adjacent',feedback:false,progress:false});
+      check(id+' adjacent feedback retains the SVG and its dimensions',!target.classList.contains('is-busy')&&target.getBoundingClientRect().width===44&&win.getComputedStyle(target,'::before').maskImage.includes('data:image/svg+xml')); adjacent();
+      subject.frame.width=540; doc.documentElement.setAttribute('data-mode','light'); form.dir='ltr'; form.style.fontFamily='system-ui'; form.style.setProperty('--wb-rating-size','24px'); select(subject,3);
+      subject.submissions.length=0; doc.getElementById('result').textContent='Ready for real hover, Tab, Enter and Space checks.';
+    }
+    var failed=checks.filter(function(x){return !x.passed;});
+    document.getElementById('summary').textContent=(failed.length?'FAIL':'PASS')+': '+checks.length+' checks; '+failed.length+' failures.';
+    failed.forEach(function(x){var li=document.createElement('li');li.textContent=x.name;document.getElementById('failures').appendChild(li);});
+    window.ratingInputTestResults={passed:!failed.length,checks:checks.length,failures:failed};
+  } catch(error){document.getElementById('summary').textContent='FAIL: '+error.stack;}
+})();
+</script></body></html>
