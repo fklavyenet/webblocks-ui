@@ -81,6 +81,9 @@
       button.classList.toggle('is-open', expanded);
       var label = button.getAttribute(expanded ? 'data-wb-sidebar-label-expanded' : 'data-wb-sidebar-label-collapsed');
       if (label) {
+        // A visible tooltip describes the previous action until its next hover.
+        // Dismiss only this trigger's tooltip when the action name changes.
+        if (button.getAttribute('aria-label') !== label && window.WBTooltip) window.WBTooltip.hide(button);
         button.setAttribute('aria-label', label);
         if (button.hasAttribute('data-wb-tooltip')) button.setAttribute('data-wb-tooltip', label);
       }

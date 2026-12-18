@@ -53,6 +53,7 @@
       const draft = doc.getElementById('footer-color');
       draft.value = '#263b32';
       doc.querySelector('details').open = false;
+      win.WBTooltip.show(toggle);
       toggle.click();
       check(!win.WBSidebar.isOpen(sidebar) && !visible() && sidebar.inert && sidebar.getAttribute('aria-hidden') === 'true', label + ': desktop fully hidden and inert');
       check(near(bodyWidth(), win.innerWidth) && bodyWidth() > expandedWidth && toggle.getAttribute('aria-expanded') === 'false', label + ': content reclaims full width');
@@ -60,6 +61,7 @@
       check(win.localStorage.getItem('wb-sidebar:' + key) === 'collapsed', label + ': desktop preference saved');
       check(toggle.getAttribute('aria-label') === 'Show sidebar' && toggle.dataset.wbTooltip === 'Show sidebar' && mask() !== expandedMask, label + ': collapsed panel and action name');
       check(unmarked.getAttribute('aria-label') === 'Static navigation', label + ': unmarked accessible name preserved');
+      check(!Array.from(doc.querySelectorAll('[role=tooltip]')).some(tip => !tip.hidden && tip.getBoundingClientRect().width > 0), label + ': changed action dismisses stale visible tooltip');
       unmarked.remove();
 
       toggle.click();

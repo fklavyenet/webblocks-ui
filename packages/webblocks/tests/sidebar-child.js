@@ -27,7 +27,9 @@
       link.href = '../src/css/layout/sidebar.css';
       document.head.append(link);
       await load('../src/js/utils/dom.js');
+      await load('../src/js/utils/overlay.js');
       await load('../src/js/sidebar.js');
+      await load('../src/js/tooltip.js');
     } else await load('../dist/webblocks-ui.js');
     window.fixtureReady = true;
   });
