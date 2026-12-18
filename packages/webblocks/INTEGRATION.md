@@ -2882,6 +2882,20 @@ already initialized nodes. Existing `wb:sidebar:open` / `close` events remain.
 Keep native keyboard activation on real buttons. Pin UI v2.48.0 or later before
 enabling this API in a consumer; older releases do not contain this feature.
 
+For an arrowless state indicator (v2.48.1+), use
+`i.wb-icon.wb-icon-panel-left.wb-icon-lg[data-wb-sidebar-icon="panel"]` inside
+the trigger. The existing panel outline gains a filled sidebar pane while
+`aria-expanded="true"`; other icons are unchanged. No new icon library is needed.
+Supply localized `data-wb-sidebar-label-expanded="Hide sidebar"` and
+`data-wb-sidebar-label-collapsed="Show sidebar"` on the button. UI synchronizes
+`aria-label` and an existing `data-wb-tooltip` with the current viewport state,
+including initialization, restored desktop preference and breakpoint changes.
+Omit both label hooks to retain a static authored accessible name.
+After host transient-state cleanup, call `WBSidebar.init(sidebar)` to reconcile
+desktop visibility, trigger ARIA and labels; use `WBSidebar.close(sidebar)` to
+close a mobile drawer through the controller and release its scroll ownership.
+
+
 ```html
 <div class="wb-dashboard-shell">
   <div class="wb-sidebar-backdrop" data-wb-sidebar-backdrop></div>
@@ -2891,10 +2905,11 @@ enabling this API in a consumer; older releases do not contain this feature.
   </aside>
   <div class="wb-dashboard-body">
     <header class="wb-navbar">
-      <button class="wb-navbar-toggle" data-wb-sidebar-desktop-toggle type="button"
+      <button class="wb-navbar-toggle" data-wb-sidebar-desktop-toggle
+              data-wb-sidebar-label-expanded="Hide sidebar" data-wb-sidebar-label-collapsed="Show sidebar" type="button"
               data-wb-toggle="sidebar" data-wb-target="#app-sidebar"
-              aria-controls="app-sidebar" aria-expanded="false" aria-label="Toggle navigation">
-        <i class="wb-icon wb-icon-menu wb-icon-lg" aria-hidden="true"></i>
+              aria-controls="app-sidebar" aria-expanded="false" aria-label="Show sidebar">
+        <i class="wb-icon wb-icon-panel-left wb-icon-lg" data-wb-sidebar-icon="panel" aria-hidden="true"></i>
       </button>
     </header>
     <main class="wb-dashboard-main">...</main>

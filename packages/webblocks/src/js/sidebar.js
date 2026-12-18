@@ -79,6 +79,11 @@
     triggers(sidebar).forEach(function (button) {
       button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
       button.classList.toggle('is-open', expanded);
+      var label = button.getAttribute(expanded ? 'data-wb-sidebar-label-expanded' : 'data-wb-sidebar-label-collapsed');
+      if (label) {
+        button.setAttribute('aria-label', label);
+        if (button.hasAttribute('data-wb-tooltip')) button.setAttribute('data-wb-tooltip', label);
+      }
     });
   }
 

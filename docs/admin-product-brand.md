@@ -90,7 +90,15 @@ The inline SVG is a direct child of the brand link. Use the shared 3 rem
 choose a separate SVG viewBox that yields a visible drawing about 30 CSS px
 on its longer side and preserves the original aspect ratio.
 
-On mobile admin shells, use the shipped `wb-navbar-toggle` with the
+For opt-in desktop-collapsible sidebars (UI v2.48.1+), use an arrowless
+`wb-icon wb-icon-panel-left wb-icon-lg` with `data-wb-sidebar-icon="panel"`
+in the external navbar toggle. Its sidebar pane fills while expanded. Supply
+localized Show sidebar / Hide sidebar labels through
+`data-wb-sidebar-label-collapsed` / `data-wb-sidebar-label-expanded`;
+the shared controller owns their ARIA and existing tooltip synchronization.
+This panel control works on mobile too; keep the internal × close button.
+
+For legacy mobile-only sidebars, use the shipped `wb-navbar-toggle` with the
 `wb-icon wb-icon-menu wb-icon-lg` classes in the top bar. The shared
 `wb-icon-lg` class sizes the glyph to 24 CSS px. The open sidebar overlays
 the top bar, so put a

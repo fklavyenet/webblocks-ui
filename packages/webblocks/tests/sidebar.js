@@ -39,6 +39,16 @@
       const bodyWidth = () => doc.querySelector('.wb-dashboard-body').getBoundingClientRect().width;
       check(win.WBSidebar.isOpen(sidebar) && visible() && !sidebar.inert && toggle.getAttribute('aria-expanded') === 'true', label + ': initial desktop visibility/ARIA');
       check(win.getComputedStyle(toggle).display !== 'none' && toggle.getBoundingClientRect().width > 0, label + ': invoker visible on desktop');
+      const mask = () => win.getComputedStyle(toggle.querySelector('[data-wb-sidebar-icon]')).maskImage;
+      const expandedMask = mask();
+      check(toggle.getAttribute('aria-label') === 'Hide sidebar' && toggle.dataset.wbTooltip === 'Hide sidebar', label + ': initial action name and tooltip');
+      const unmarked = toggle.cloneNode(true);
+      unmarked.removeAttribute('id');
+      unmarked.removeAttribute('data-wb-sidebar-label-expanded');
+      unmarked.removeAttribute('data-wb-sidebar-label-collapsed');
+      unmarked.setAttribute('aria-label', 'Static navigation');
+      unmarked.querySelector('i').removeAttribute('data-wb-sidebar-icon');
+      toggle.after(unmarked);
       const expandedWidth = bodyWidth();
       const draft = doc.getElementById('footer-color');
       draft.value = '#263b32';
@@ -48,6 +58,10 @@
       check(near(bodyWidth(), win.innerWidth) && bodyWidth() > expandedWidth && toggle.getAttribute('aria-expanded') === 'false', label + ': content reclaims full width');
       check(doc.body.style.overflow !== 'hidden' && !doc.querySelector('[data-wb-sidebar-backdrop]').classList.contains('is-open'), label + ': desktop has no scroll lock/backdrop');
       check(win.localStorage.getItem('wb-sidebar:' + key) === 'collapsed', label + ': desktop preference saved');
+      check(toggle.getAttribute('aria-label') === 'Show sidebar' && toggle.dataset.wbTooltip === 'Show sidebar' && mask() !== expandedMask, label + ': collapsed panel and action name');
+      check(unmarked.getAttribute('aria-label') === 'Static navigation', label + ': unmarked accessible name preserved');
+      unmarked.remove();
+
       toggle.click();
       sidebar.querySelector('a').focus();
       win.WBSidebar.close(sidebar);
@@ -67,10 +81,12 @@
       win = await load(1024, query);
       doc = win.document; sidebar = doc.querySelector('.wb-sidebar'); toggle = doc.getElementById('toggle');
       check(!win.WBSidebar.isOpen(sidebar) && !visible(), label + ': collapsed preference survives navigation/reload');
+      check(toggle.getAttribute('aria-label') === 'Show sidebar' && toggle.dataset.wbTooltip === 'Show sidebar', label + ': reload restores collapsed action name');
       await resize(390);
       check(visible() && sidebar.inert && !win.WBSidebar.isOpen(sidebar) && toggle.getAttribute('aria-expanded') === 'false', label + ': mobile starts closed despite desktop state');
       toggle.click();
       check(win.WBSidebar.isOpen(sidebar) && !sidebar.inert && doc.body.style.overflow === 'hidden' && win.getComputedStyle(doc.querySelector('[data-wb-sidebar-backdrop]')).display === 'block', label + ': mobile opens with backdrop and scroll lock');
+      check(toggle.getAttribute('aria-label') === 'Hide sidebar' && toggle.dataset.wbTooltip === 'Hide sidebar' && mask() === expandedMask, label + ': mobile expanded panel and action name');
       await resize(400);
       check(win.WBSidebar.isOpen(sidebar), label + ': mobile resize keeps an open drawer');
       sidebar.querySelector('.wb-nav-group-item').click();
@@ -98,6 +114,7 @@
       win = await load(1024, query);
       doc = win.document; sidebar = doc.querySelector('.wb-sidebar'); toggle = doc.getElementById('toggle');
       check(win.WBSidebar.isOpen(sidebar) && visible(), label + ': expanded preference also survives reload');
+      check(toggle.getAttribute('aria-label') === 'Hide sidebar' && toggle.dataset.wbTooltip === 'Hide sidebar' && mask() === expandedMask, label + ': reload restores expanded panel and action name');
       await resize(390);
       toggle.click(); await resize(1024);
       check(win.WBSidebar.isOpen(sidebar) && visible() && !sidebar.classList.contains('is-open'), label + ': expanded desktop restores independently of mobile');

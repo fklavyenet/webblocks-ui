@@ -1,5 +1,5 @@
 /*!
- * WebBlocks UI v2.48.0 (https://webblocksui.com/)
+ * WebBlocks UI v2.48.1 (https://webblocksui.com/)
  * Copyright 2026 WebBlocks UI
  * Licensed under MIT
  */
@@ -4742,6 +4742,11 @@
     triggers(sidebar).forEach(function (button) {
       button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
       button.classList.toggle('is-open', expanded);
+      var label = button.getAttribute(expanded ? 'data-wb-sidebar-label-expanded' : 'data-wb-sidebar-label-collapsed');
+      if (label) {
+        button.setAttribute('aria-label', label);
+        if (button.hasAttribute('data-wb-tooltip')) button.setAttribute('data-wb-tooltip', label);
+      }
     });
   }
 

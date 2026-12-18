@@ -194,3 +194,8 @@ Use this checklist after downstream UI changes that use WebBlocks UI.
 - [ ] Native labels/group naming, keyboard selection, focus-visible and disabled behavior remain intact; no second choice controller is added.
 - [ ] Selected, unsaved, pending and active states remain distinct; save/review controls stay in the owning footer.
 - [ ] Responsive equal-size choices, long values, light/dark and LTR/RTL are checked; existing filled cards remain compatible.
+
+- [ ] Optional sidebar panel indicators remain arrowless, with a filled pane only
+  while expanded. Localized action names and existing tooltips agree with ARIA
+  after initialization, reload, viewport transitions and host pageshow cleanup.
+  Unmarked controls retain their original icon and accessible name.
