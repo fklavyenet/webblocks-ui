@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sidebar fixture</title>
+  <link rel="stylesheet" href="../dist/webblocks-ui.css">
+  <link rel="stylesheet" href="../dist/webblocks-icons.css">
+  <script src="sidebar-child.js"></script>
+</head>
+<body>
+  <div class="wb-dashboard-shell">
+    <div class="wb-sidebar-backdrop" data-wb-sidebar-backdrop></div>
+    <aside class="wb-sidebar" id="app-sidebar" data-wb-sidebar-desktop="collapsible">
+      <div class="wb-sidebar-brand">
+        <span>Northstar Studio</span>
+        <button id="close" class="wb-btn wb-btn-ghost wb-btn-icon wb-visible-mobile" type="button" data-wb-toggle="sidebar" data-wb-target="#app-sidebar" aria-controls="app-sidebar" aria-expanded="false" aria-label="Close navigation"><i class="wb-icon wb-icon-x" aria-hidden="true"></i></button>
+      </div>
+      <nav class="wb-sidebar-nav" aria-label="Navigation">
+        <a class="wb-sidebar-link" href="#dashboard">Dashboard</a>
+        <details class="wb-nav-group" open>
+          <summary class="wb-nav-group-toggle">Structure and design</summary>
+          <div class="wb-nav-group-items"><a class="wb-nav-group-item" href="#appearance">Appearance</a></div>
+        </details>
+      </nav>
+    </aside>
+    <div class="wb-dashboard-body">
+      <header class="wb-navbar">
+        <button id="toggle" class="wb-navbar-toggle" data-wb-sidebar-desktop-toggle type="button" data-wb-toggle="sidebar" data-wb-target="#app-sidebar" aria-controls="app-sidebar" aria-expanded="false" aria-label="Toggle navigation"><i class="wb-icon wb-icon-menu wb-icon-lg" aria-hidden="true"></i></button>
+        <span>Appearance</span>
+      </header>
+      <main class="wb-dashboard-main"><h1>Appearance</h1><label for="footer-color">Footer background</label><input id="footer-color" class="wb-color" type="color" value="#a6c9af"><button class="wb-btn">Save</button></main>
+    </div>
+  </div>
+</body>
+</html>

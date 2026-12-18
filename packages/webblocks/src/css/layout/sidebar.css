@@ -201,3 +201,14 @@
     transform: translateX(0);
   }
 }
+
+/* Desktop collapse is opt-in. The trigger remains in the dashboard body. */
+.wb-navbar-toggle[data-wb-sidebar-desktop-toggle] {
+  display: inline-flex;
+}
+
+@media (min-width: 769px) {
+  .wb-sidebar[data-wb-sidebar-desktop="collapsible"].is-collapsed {
+    display: none;
+  }
+}
