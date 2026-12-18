@@ -2852,6 +2852,56 @@ Important:
 - canonical page-header stack is: breadcrumb optional, `wb-page-header-title` required, `wb-page-subtitle` optional, actions optional
 - breadcrumb belongs above the title inside `wb-page-header-main`, not as a competing heading
 
+### Desktop sidebar visibility
+
+Desktop sidebar hiding is opt-in. Add `data-wb-sidebar-desktop="collapsible"`
+to the `wb-sidebar`, and use `wb-navbar-toggle` with `data-wb-sidebar-desktop-toggle` on an external
+sidebar toggle in `wb-dashboard-body`. Keep `data-wb-toggle="sidebar"`, the
+explicit target, localized accessible name, `aria-controls` and initial
+`aria-expanded`. Keep the restoring control outside the sidebar.
+
+Optional `data-wb-sidebar-storage="host.scope"` remembers expanded/collapsed
+state in this browser under `wb-sidebar:host.scope`. Hosts choose a stable,
+product-specific key; omit it for no persistence. UI owns storage reads/writes,
+`is-collapsed`, `inert`, `aria-hidden`, trigger state and focus return. Blocked
+or unavailable storage falls back to in-memory interaction. Do not copy the
+controller into consumers or store mobile open state as a desktop preference.
+
+Above 768 CSS px, collapsing removes the entire sidebar and releases its space;
+there is no backdrop or body scroll lock. At 768 px and below, the existing
+mobile drawer, backdrop, Escape and navigation-link closing remain. Changing
+between desktop and mobile closes the mobile drawer, restores scroll and
+reapplies the independent desktop preference. Reopening retains native
+navigation group state and content/form values. Existing sidebars without the
+opt-in keep their visible desktop and mobile-only API behavior.
+
+`WBSidebar.open`, `close`, `toggle` and `isOpen` follow the current viewport for
+opted-in sidebars. `WBSidebar.init(sidebar)` initializes newly inserted sidebars;
+`WBSidebar.init()` initializes all opt-ins, without rereading saved state for
+already initialized nodes. Existing `wb:sidebar:open` / `close` events remain.
+Keep native keyboard activation on real buttons. Pin UI v2.48.0 or later before
+enabling this API in a consumer; older releases do not contain this feature.
+
+```html
+<div class="wb-dashboard-shell">
+  <div class="wb-sidebar-backdrop" data-wb-sidebar-backdrop></div>
+  <aside class="wb-sidebar" id="app-sidebar"
+         data-wb-sidebar-desktop="collapsible" data-wb-sidebar-storage="my-app.admin.sidebar">
+    <!-- Existing sidebar brand, mobile close button, navigation and footer. -->
+  </aside>
+  <div class="wb-dashboard-body">
+    <header class="wb-navbar">
+      <button class="wb-navbar-toggle" data-wb-sidebar-desktop-toggle type="button"
+              data-wb-toggle="sidebar" data-wb-target="#app-sidebar"
+              aria-controls="app-sidebar" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="wb-icon wb-icon-menu wb-icon-lg" aria-hidden="true"></i>
+      </button>
+    </header>
+    <main class="wb-dashboard-main">...</main>
+  </div>
+</div>
+```
+
 ### Auth Shell
 
 ```html
@@ -3700,7 +3750,7 @@ Always classify by UI role, not by file location.
 10. `WBAjaxToggle` disables the checkbox during the request and reverts its state on failure.
 11. `WBCommandPalette` uses `Cmd/Ctrl + K`; `data-wb-cmd-shortcut` is mentioned in comments but is not actually wired in the shipped JS, so do not rely on custom shortcut attributes.
 12. `wb-navbar` is sticky by default; add `wb-navbar--static` to opt out.
-13. `wb-sidebar` is always visible on desktop by CSS; JS open/close matters mainly for mobile.
+13. `wb-sidebar` stays visible on desktop unless explicitly opted into desktop full-hide; see Desktop sidebar visibility.
 14. `sitemap` is not a shipped Lucide icon in this set; use `wb-icon-folder-tree` when you need that concept.
 
 ---

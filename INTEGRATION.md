@@ -33,6 +33,36 @@ sorting handlers into consuming apps. See the
 [sorting contract](packages/webblocks/INTEGRATION.md#table-sorting) and
 [runnable examples](docs/table-sort.html).
 
+# Desktop sidebar visibility
+
+Desktop sidebar hiding is opt-in. Add `data-wb-sidebar-desktop="collapsible"`
+to the `wb-sidebar`, and use `wb-navbar-toggle` with `data-wb-sidebar-desktop-toggle` on an external
+sidebar toggle in `wb-dashboard-body`. Keep `data-wb-toggle="sidebar"`, the
+explicit target, localized accessible name, `aria-controls` and initial
+`aria-expanded`. Keep the restoring control outside the sidebar.
+
+Optional `data-wb-sidebar-storage="host.scope"` remembers expanded/collapsed
+state in this browser under `wb-sidebar:host.scope`. Hosts choose a stable,
+product-specific key; omit it for no persistence. UI owns storage reads/writes,
+`is-collapsed`, `inert`, `aria-hidden`, trigger state and focus return. Blocked
+or unavailable storage falls back to in-memory interaction. Do not copy the
+controller into consumers or store mobile open state as a desktop preference.
+
+Above 768 CSS px, collapsing removes the entire sidebar and releases its space;
+there is no backdrop or body scroll lock. At 768 px and below, the existing
+mobile drawer, backdrop, Escape and navigation-link closing remain. Changing
+between desktop and mobile closes the mobile drawer, restores scroll and
+reapplies the independent desktop preference. Reopening retains native
+navigation group state and content/form values. Existing sidebars without the
+opt-in keep their visible desktop and mobile-only API behavior.
+
+`WBSidebar.open`, `close`, `toggle` and `isOpen` follow the current viewport for
+opted-in sidebars. `WBSidebar.init(sidebar)` initializes newly inserted sidebars;
+`WBSidebar.init()` initializes all opt-ins, without rereading saved state for
+already initialized nodes. Existing `wb:sidebar:open` / `close` events remain.
+Keep native keyboard activation on real buttons. Pin UI v2.48.0 or later before
+enabling this API in a consumer; older releases do not contain this feature.
+
 # 1. Core Principle
 
 **Do not reach for custom CSS first.**
