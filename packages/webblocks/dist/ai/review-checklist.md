@@ -9,6 +9,12 @@ Use this checklist after downstream UI changes that use WebBlocks UI.
 - [ ] Settings screens use `wb-settings-shell`.
 - [ ] No project-local shell wrapper duplicates a shipped shell pattern.
 
+## Desktop sidebar visibility
+
+- [ ] Desktop full-hide is explicitly enabled on the sidebar, with an always-visible restoring button outside it. Existing consumers without opt-in remain unchanged.
+- [ ] UI owns viewport-specific visibility, ARIA, inert state, focus return and an optional product-scoped browser preference. No host controller or mutable desktop/mobile shared preference exists.
+- [ ] Desktop has no backdrop/scroll lock; mobile Escape, backdrop, close button and grouped links close the drawer. Reload, 768/769 px transitions, blocked storage, keyboard focus, light/dark and LTR/RTL are checked with source and dist.
+
 ## Surfaces
 
 - [ ] Generic framed content uses `wb-card`.

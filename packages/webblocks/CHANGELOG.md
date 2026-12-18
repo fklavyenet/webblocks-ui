@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.48.0] — 2026-12-18
+
+### Added
+- Add opt-in desktop full-hide for sidebars, an always-visible restoring toggle and a product-scoped browser preference. Keep desktop visibility independent of mobile overlay state, with UI-owned ARIA, inertness and focus return.
+- Preserve existing unmarked desktop sidebars and mobile drawer interactions. Cover reloads, blocked storage, grouped links, 768/769 px transitions and light/dark LTR/RTL states with source/dist browser regressions.
+
 ## [2.47.0] — 2026-12-16
 
 ### Added
