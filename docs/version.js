@@ -1,8 +1,8 @@
 (function () {
   'use strict';
 
-  var version = '2.48.1';
-  var versionTag = 'v2.48.1';
+  var version = '2.48.2';
+  var versionTag = 'v2.48.2';
 
   function applyVersion() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-webblocks-version]'), function (element) {
