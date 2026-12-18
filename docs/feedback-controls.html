@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerts and buttons - WebBlocks UI</title>
+<script src="version.js">
+</script>
+<script src="webblocks-assets.js">
+</script>
+</head>
+<body>
+<main class="wb-container wb-container-lg wb-stack wb-gap-6 wb-py-6">
+<a href="primitives.html">← Primitives</a>
+<header>
+<h1>Alerts and buttons</h1>
+<p>Opt-in shared controls. Existing classes retain their rendering. Available in v2.49.0. Consumer pins are updated separately.</p>
+</header>
+<div class="wb-btn-group" aria-label="Appearance">
+<button type="button" class="wb-btn wb-btn--outline wb-btn--neutral" data-wb-mode-set="light">Light</button>
+<button type="button" class="wb-btn wb-btn--outline wb-btn--neutral" data-wb-mode-set="dark">Dark</button>
+<button type="button" class="wb-btn wb-btn--outline wb-btn--neutral" data-wb-mode-set="auto">System</button>
+</div>
+<div class="wb-btn-group" aria-label="Theme accents">
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--primary wb-btn-sm" data-wb-accent-set="ocean">ocean</button>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--primary wb-btn-sm" data-wb-accent-set="forest">forest</button>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--primary wb-btn-sm" data-wb-accent-set="sunset">sunset</button>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--primary wb-btn-sm" data-wb-accent-set="royal">royal</button>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--primary wb-btn-sm" data-wb-accent-set="mint">mint</button>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--primary wb-btn-sm" data-wb-accent-set="amber">amber</button>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--primary wb-btn-sm" data-wb-accent-set="rose">rose</button>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--primary wb-btn-sm" data-wb-accent-set="slate-fire">slate-fire</button>
+</div>
+<p>Use one appearance and one tone. Primary follows the selected accent; other tones keep their semantic meaning. Use native buttons and the existing action-feedback lifecycle. A consequential operation uses a button and confirmation; a switch applies a reversible setting immediately.</p>
+<div class="wb-table-wrap">
+<table class="wb-table">
+<caption>Semantic tone × Appearance</caption>
+<thead>
+<tr>
+<th scope="col">Tone</th>
+<th scope="col">Solid</th>
+<th scope="col">Outline</th>
+<th scope="col">Soft</th>
+<th scope="col">Ghost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Primary</th>
+<td>
+<button type="button" class="wb-btn wb-btn--solid wb-btn--primary">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Primary</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--outline wb-btn--primary">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Primary</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--soft wb-btn--primary">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Primary</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--primary">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Primary</button>
+</td>
+</tr>
+<tr>
+<th scope="row">Neutral</th>
+<td>
+<button type="button" class="wb-btn wb-btn--solid wb-btn--neutral">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Neutral</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--outline wb-btn--neutral">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Neutral</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--soft wb-btn--neutral">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Neutral</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--neutral">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Neutral</button>
+</td>
+</tr>
+<tr>
+<th scope="row">Success</th>
+<td>
+<button type="button" class="wb-btn wb-btn--solid wb-btn--success">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Success</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--outline wb-btn--success">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Success</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--soft wb-btn--success">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Success</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--success">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Success</button>
+</td>
+</tr>
+<tr>
+<th scope="row">Warning</th>
+<td>
+<button type="button" class="wb-btn wb-btn--solid wb-btn--warning">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Warning</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--outline wb-btn--warning">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Warning</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--soft wb-btn--warning">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Warning</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--warning">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Warning</button>
+</td>
+</tr>
+<tr>
+<th scope="row">Danger</th>
+<td>
+<button type="button" class="wb-btn wb-btn--solid wb-btn--danger">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Danger</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--outline wb-btn--danger">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Danger</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--soft wb-btn--danger">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Danger</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--danger">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Danger</button>
+</td>
+</tr>
+<tr>
+<th scope="row">Info</th>
+<td>
+<button type="button" class="wb-btn wb-btn--solid wb-btn--info">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Info</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--outline wb-btn--info">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Info</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--soft wb-btn--info">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Info</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--info">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Info</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Warning is a button color, not an alert role. Keep visible action labels and accessible names. These samples do not operate real services.</p>
+<section class="wb-card wb-card-body wb-stack wb-gap-3">
+<h2>Sizes and states</h2>
+<div class="wb-btn-group">
+<button type="button" class="wb-btn wb-btn--solid wb-btn--primary wb-btn-sm">Small</button>
+<button type="button" class="wb-btn wb-btn--solid wb-btn--primary">Default</button>
+<button type="button" class="wb-btn wb-btn--solid wb-btn--primary wb-btn-lg">Large</button>
+<button type="button" class="wb-btn wb-btn--solid wb-btn--primary" disabled>Disabled</button>
+<button type="button" class="wb-btn wb-btn--solid wb-btn--warning is-busy" aria-busy="true" aria-disabled="true">Processing</button>
+<button type="button" class="wb-btn wb-btn--outline wb-btn--neutral wb-btn-icon" aria-label="Edit">
+<i class="wb-icon wb-icon-pencil" aria-hidden="true">
+</i>
+</button>
+</div>
+</section>
+<section>
+<h2>Optional alert anatomy</h2>
+<p>Icon, title and close control are independently optional. The icon aligns with the first line; wrapped text keeps its own column. Soft color and structured layout can be chosen independently.</p>
+<div class="wb-alert wb-alert-info wb-alert--soft wb-alert--structured">
+<i class="wb-icon wb-icon-info wb-alert-icon" aria-hidden="true">
+</i>
+<div class="wb-alert-content">
+<strong class="wb-alert-title">Info</strong>
+<p>This operation pauses the service. Files and settings remain available.</p>
+</div>
+<button type="button" class="wb-alert-close" data-wb-dismiss="alert" aria-label="Dismiss">
+<i class="wb-icon wb-icon-x" aria-hidden="true">
+</i>
+</button>
+</div>
+<div class="wb-alert wb-alert-success wb-alert--soft wb-alert--structured">
+<i class="wb-icon wb-icon-check wb-alert-icon" aria-hidden="true">
+</i>
+<div class="wb-alert-content">
+<strong class="wb-alert-title">Success</strong>
+<p>This operation pauses the service. Files and settings remain available.</p>
+</div>
+<button type="button" class="wb-alert-close" data-wb-dismiss="alert" aria-label="Dismiss">
+<i class="wb-icon wb-icon-x" aria-hidden="true">
+</i>
+</button>
+</div>
+<div class="wb-alert wb-alert-warning wb-alert--soft wb-alert--structured">
+<i class="wb-icon wb-icon-triangle-alert wb-alert-icon" aria-hidden="true">
+</i>
+<div class="wb-alert-content">
+<strong class="wb-alert-title">Warning</strong>
+<p>This operation pauses the service. Files and settings remain available.</p>
+</div>
+<button type="button" class="wb-alert-close" data-wb-dismiss="alert" aria-label="Dismiss">
+<i class="wb-icon wb-icon-x" aria-hidden="true">
+</i>
+</button>
+</div>
+<div class="wb-alert wb-alert-danger wb-alert--soft wb-alert--structured">
+<i class="wb-icon wb-icon-octagon-alert wb-alert-icon" aria-hidden="true">
+</i>
+<div class="wb-alert-content">
+<strong class="wb-alert-title">Danger</strong>
+<p>This operation pauses the service. Files and settings remain available.</p>
+</div>
+<button type="button" class="wb-alert-close" data-wb-dismiss="alert" aria-label="Dismiss">
+<i class="wb-icon wb-icon-x" aria-hidden="true">
+</i>
+</button>
+</div>
+<div class="wb-alert wb-alert-warning wb-alert--soft wb-alert--structured">
+<i class="wb-icon wb-icon-triangle-alert wb-alert-icon" aria-hidden="true">
+</i>
+<div class="wb-alert-content">
+<p>This operation pauses the service. Files and settings remain available.</p>
+</div>
+</div>
+<div class="wb-alert wb-alert-warning wb-alert--soft wb-alert--structured">
+<div class="wb-alert-content">
+<strong class="wb-alert-title">Title without icon</strong>
+<p>This operation pauses the service. Files and settings remain available.</p>
+</div>
+</div>
+<div class="wb-alert wb-alert-warning wb-alert--soft wb-alert--structured">
+<div class="wb-alert-content">
+<p>This operation pauses the service. Files and settings remain available.</p>
+</div>
+</div>
+</section>
+<p>Static guidance is not announced automatically. Hosts choose live-region urgency for dynamically inserted feedback. Dismiss buttons use the shared runtime.</p>
+<section>
+<h2>Existing buttons</h2>
+<p>The six historical variants remain supported. New warning/info shorthands use solid semantic tones. Do not mix the new modifiers with old variants.</p>
+<div class="wb-btn-group">
+<button type="button" class="wb-btn wb-btn-primary">primary</button>
+<button type="button" class="wb-btn wb-btn-secondary">secondary</button>
+<button type="button" class="wb-btn wb-btn-outline">outline</button>
+<button type="button" class="wb-btn wb-btn-ghost">ghost</button>
+<button type="button" class="wb-btn wb-btn-success">success</button>
+<button type="button" class="wb-btn wb-btn-danger">danger</button>
+<button type="button" class="wb-btn wb-btn-warning">warning</button>
+<button type="button" class="wb-btn wb-btn-info">info</button>
+</div>
+</section>
+<pre>
+<code>&lt;button type=&quot;button&quot; class=&quot;wb-btn wb-btn--solid wb-btn--warning&quot;&gt;Pause&lt;/button&gt;
+&lt;div class=&quot;wb-alert wb-alert-warning wb-alert--soft wb-alert--structured&quot;&gt;
+  &lt;i class=&quot;wb-icon wb-icon-triangle-alert wb-alert-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+  &lt;div class=&quot;wb-alert-content&quot;&gt;&lt;p&gt;Message&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;</code>
+</pre>
+<a href="../packages/webblocks/INTEGRATION.md">Detailed integration contract</a>
+</main>
+</body>
+</html>

@@ -63,6 +63,10 @@
     ],
     "html_docs": [
       {
+        "path": "docs/feedback-controls.html",
+        "description": "Opt-in 24-combination button family and stronger soft alerts, independently optional title/icon/close anatomy, first-line alignment, themes and legacy compatibility."
+      },
+      {
         "path": "docs/dropdown-states.html",
         "description": "Shared dropdown trigger and menu-row hover, expanded, selected, disabled and keyboard-focus states, with native and legacy live examples."
       },

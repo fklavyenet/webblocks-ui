@@ -402,6 +402,55 @@ Also shipped:
 - `wb-btn-group`
 - `wb-btn-group-join`
 
+
+#### Appearance and tone family (v2.49.0+)
+
+Existing flat variants above keep their v2 rendering. New opt-in controls choose
+one appearance (`wb-btn--solid`, `wb-btn--outline`, `wb-btn--soft`,
+`wb-btn--ghost`) and one tone (`wb-btn--primary`, `wb-btn--neutral`,
+`wb-btn--success`, `wb-btn--warning`, `wb-btn--danger`, `wb-btn--info`).
+Do not mix these modifiers with legacy flat variants. Omitting the tone uses
+primary. Sizes, icon-only controls, groups, native disabled states and
+`WBActionFeedback` work with both families. No extra button component or
+JavaScript is required.
+
+```html
+<button type="button" class="wb-btn wb-btn--solid wb-btn--warning">
+  <i class="wb-icon wb-icon-pause" aria-hidden="true"></i>Pause service
+</button>
+<button type="button" class="wb-btn wb-btn--outline wb-btn--neutral">Cancel</button>
+<button type="button" class="wb-btn wb-btn--soft wb-btn--success">Approve</button>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--info">Details</button>
+```
+
+`wb-btn-warning` and `wb-btn-info` are new solid-tone shorthands; use the explicit
+two-axis family for other appearances. Historical `wb-btn-outline` remains
+primary outline; `wb-btn-secondary` remains a bordered neutral surface. Existing
+primary/success/danger controls are not recolored by this addition.
+
+New primary controls follow the selected accent's readable text palette when
+`data-accent` is supplied, so white labels are not assumed to contrast against
+every existing accent. Other tones use component-scoped palettes and remain
+semantic across accents. `--wb-btn-solid`, `--wb-btn-solid-hover`,
+`--wb-btn-solid-active`, `--wb-btn-on-solid`, `--wb-btn-ink`, `--wb-btn-soft`,
+`--wb-btn-soft-hover`, `--wb-btn-soft-active` and `--wb-btn-outline` are the
+new family's component properties. Customize upstream and verify contrast;
+do not patch a consumer's vendored CSS or change shared semantic tokens merely
+to recolor a single control. Transparent controls expect a normal UI surface;
+custom photographs or colored surfaces need separate contrast checks.
+
+Keep text and accessible action names; color does not express state by itself.
+Use native `disabled` on buttons. `aria-disabled` link authors still suppress
+navigation/keyboard activation; CSS pointer blocking alone is not a guard.
+For pending actions use the existing localized `WBActionFeedback` lifecycle,
+including repeat protection and actual completion cleanup, rather than a local
+spinner or a timer. Warning is an action tone, not an alert or an ARIA role.
+Use a button plus confirmation for consequential operations; a switch is for
+an immediately applied, reversible setting. Hosts own confirmation and state.
+
+See the [live family reference](../../docs/feedback-controls.html) and
+[dependency-free browser regressions](tests/feedback-controls.html).
+
 ### Action feedback
 
 Use `WBActionFeedback` for shared processing feedback and repeat activation
@@ -610,6 +659,48 @@ when the system prefers dark. Auto mode keeps the light palette when the
 system prefers light. Hosts do not need a local color override.
 
 For dismissible alerts, use `data-wb-dismiss="alert"` on the close button.
+
+
+#### Soft alerts and optional structured anatomy (v2.49.0+)
+
+Legacy alert colors and markup remain compatible. Opt into the stronger soft
+palette with `wb-alert--soft` alongside one existing semantic tone. Body and
+title use neutral readable text, with a tinted background, thin border and
+colored icon. Component properties `--wb-alert-ink`, `--wb-alert-fill`,
+`--wb-alert-border` and `--wb-alert-accent` own these colors in light, dark and
+automatic modes; the global semantic palette is unchanged.
+
+Use `wb-alert--structured` independently for a real optional icon, one
+`wb-alert-content` wrapper, and an optional close button. The title and icon are
+independently optional. Remove absent elements rather than leaving empty
+placeholders. No icon means no reserved column. Text wraps under text; the
+18px icon has a 12px logical gap and centers on the first title/message line,
+not on the complete multiline block. Keep title and first body line typography
+inherited for that alignment. Native `strong` or a heading at the correct
+outline level works for `wb-alert-title`.
+
+```html
+<div class="wb-alert wb-alert-warning wb-alert--soft wb-alert--structured">
+  <i class="wb-icon wb-icon-triangle-alert wb-alert-icon" aria-hidden="true"></i>
+  <div class="wb-alert-content">
+    <strong class="wb-alert-title">Service interruption</strong>
+    <p>The service will stop accepting requests. Files and settings remain available.</p>
+  </div>
+  <button type="button" class="wb-alert-close" data-wb-dismiss="alert" aria-label="Dismiss">
+    <i class="wb-icon wb-icon-x" aria-hidden="true"></i>
+  </button>
+</div>
+```
+
+Use the shipped `info`, `check`, `triangle-alert` and `octagon-alert` icons for
+info/success/warning/danger. They are decorative beside descriptive text; there
+is no automatic icon or title insertion. Close buttons use the existing
+`WBDismiss` handler and a localized accessible name. The structured class owns
+the layout, so `wb-alert-dismiss` is unnecessary there. Use semantic headings
+or paragraphs, and let hosts choose `role="alert"` only for urgent dynamic
+announcements, or an appropriate polite status region. Static modal guidance
+needs neither a duplicate title nor a second live announcement. This addition
+does not change callouts, toasts or existing alert dismissal behavior.
 
 ### Feedback Standard
 

@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.49.0] — 2026-12-18
+
+### Added
+- Add an opt-in four-appearance, six-tone button family, warning/info solid shorthands, contrast-aware accent colors and existing shared busy feedback support. Preserve historical flat variants.
+- Add stronger opt-in soft alerts with neutral text and optional structured title, real UI icon and close control. Align 18px icons to the first line with a 12px logical gap, including multiline and RTL content.
+- Add source/dist state, contrast, original-v2 appearance, responsive anatomy and action-feedback regressions, plus English, German and Turkish live references and integration contracts.
+
 ## [2.48.0] — 2026-12-18
 
 ### Added

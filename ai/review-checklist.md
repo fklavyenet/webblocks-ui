@@ -199,3 +199,12 @@ Use this checklist after downstream UI changes that use WebBlocks UI.
   while expanded. Localized action names and existing tooltips agree with ARIA
   after initialization, reload, viewport transitions and host pageshow cleanup.
   Unmarked controls retain their original icon and accessible name.
+
+## Opt-in feedback controls
+
+- [ ] Keep historical flat button/alert markup and computed appearance compatible.
+- [ ] New buttons choose one appearance and one tone, without legacy variants.
+- [ ] Cover all 24 combinations, normal/hover/pressed/focus, disabled and shared busy feedback.
+- [ ] Check text (4.5:1), icon/focus (3:1), source/dist, light/dark/auto, accents and presets.
+- [ ] Verify optional title/icon/close anatomy, 18px first-line icon alignment, 12px gap, RTL and 320px wrapping without empty columns.
+- [ ] Use shipped icons, localized names and existing dismissal/action controllers.

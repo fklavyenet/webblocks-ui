@@ -552,3 +552,24 @@ The check means selected, not saved or active. Hosts show active-state labels
 separately and keep review/save actions in the owning form or card footer.
 Existing unmodified filled cards and button-check controls stay compatible.
 Do not copy the outline, selected-check or responsive-grid styles into products.
+
+
+## Opt-in alert and button families (v2.49.0+)
+
+- Preserve existing flat `wb-btn-*` and semantic `wb-alert-*` rendering. New
+  button appearances are `wb-btn--solid|outline|soft|ghost` with one tone
+  `wb-btn--primary|neutral|success|warning|danger|info`; never combine with old
+  flat variants. Omitting the tone defaults to primary. `wb-btn-warning`/`wb-btn-info`
+  are new solid shorthands, not alert roles. Keep native controls, sizes,
+  icon-only accessible names and shared `WBActionFeedback` ownership.
+- `wb-alert--soft` is an opt-in component palette with neutral text. Combine
+  independently with `wb-alert--structured`, optional direct decorative
+  `i.wb-icon.wb-alert-icon`, one `.wb-alert-content`, optional title inside
+  content, and optional direct `.wb-alert-close[data-wb-dismiss="alert"]`.
+  Omit absent elements. UI owns the 18px icon, 12px logical gap, first-line
+  alignment, wrapping, RTL and no-icon column removal. Keep inherited first
+  line typography. Use `info`, `check`, `triangle-alert`, `octagon-alert`.
+- Existing alerts, toasts, callouts and global semantic/accent tokens are not
+  restyled. See package INTEGRATION and `docs/feedback-controls.html`. Consume
+  these APIs only after they exist in the consumer's pinned release; pin
+  updates require host authorization; never copy these components locally.

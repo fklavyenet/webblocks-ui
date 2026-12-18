@@ -222,3 +222,29 @@ Override colors and size with `--wb-rating-color`, `--wb-rating-empty`, and `--w
 
 Keep a statistic's supporting delta inside the same description. Existing
 non-native cards remain supported for compatibility.
+
+## Opt-in feedback controls (v2.49.0+)
+
+```html
+<button type="button" class="wb-btn wb-btn--solid wb-btn--warning">
+  <i class="wb-icon wb-icon-pause" aria-hidden="true"></i>Pause service
+</button>
+<button type="button" class="wb-btn wb-btn--outline wb-btn--neutral">Cancel</button>
+<button type="button" class="wb-btn wb-btn--soft wb-btn--success">Approve</button>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--info">Details</button>
+```
+
+```html
+<div class="wb-alert wb-alert-warning wb-alert--soft wb-alert--structured">
+  <i class="wb-icon wb-icon-triangle-alert wb-alert-icon" aria-hidden="true"></i>
+  <div class="wb-alert-content">
+    <strong class="wb-alert-title">Service interruption</strong>
+    <p>The service will stop accepting requests. Files and settings remain available.</p>
+  </div>
+  <button type="button" class="wb-alert-close" data-wb-dismiss="alert" aria-label="Dismiss">
+    <i class="wb-icon wb-icon-x" aria-hidden="true"></i>
+  </button>
+</div>
+```
+
+Do not mix new button modifiers with old flat variants. Icon, title and close are optional; omit the elements. See the package integration contract for complete semantics and compatibility.

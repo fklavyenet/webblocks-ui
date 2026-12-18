@@ -129,3 +129,7 @@ grid, shared title/indicator anatomy and neutral technical values. Selection is
 separate from saved or active state; products retain their own review/save flow.
 See [live examples](docs/selection-cards.html) and the
 [integration contract](packages/webblocks/INTEGRATION.md#administration-selection-cards).
+
+## Alert and button families (v2.49.0)
+
+The [live alert and button reference](docs/feedback-controls.html) shows the opt-in soft alerts and 24 appearance/tone combinations. Historical flat classes remain supported. Run `bash packages/webblocks/build.sh` and open [the source/dist browser regressions](packages/webblocks/tests/feedback-controls.html) through a local static server in an existing browser. See the package integration guide for optional anatomy, accessibility and compatibility. Consumer pins remain explicit; existing classes keep their original v2 rendering.

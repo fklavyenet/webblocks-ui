@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="de" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hinweise und Buttons - WebBlocks UI</title>
+<script src="../version.js">
+</script>
+<script src="../webblocks-assets.js">
+</script>
+</head>
+<body>
+<main class="wb-container wb-container-lg wb-stack wb-gap-6 wb-py-6">
+<a href="primitives.html">← Primitives</a>
+<header>
+<h1>Hinweise und Buttons</h1>
+<p>Optionale gemeinsame Bedienelemente. Bestehende Klassen behalten ihre Darstellung. Verfügbar ab v2.49.0. Die Versionsbindungen der Anwendungen werden separat aktualisiert.</p>
+</header>
+<div class="wb-btn-group" aria-label="Darstellung">
+<button type="button" class="wb-btn wb-btn--outline wb-btn--neutral" data-wb-mode-set="light">Hell</button>
+<button type="button" class="wb-btn wb-btn--outline wb-btn--neutral" data-wb-mode-set="dark">Dunkel</button>
+<button type="button" class="wb-btn wb-btn--outline wb-btn--neutral" data-wb-mode-set="auto">System</button>
+</div>
+<div class="wb-btn-group" aria-label="Themenakzente">
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--primary wb-btn-sm" data-wb-accent-set="ocean">ocean</button>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--primary wb-btn-sm" data-wb-accent-set="forest">forest</button>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--primary wb-btn-sm" data-wb-accent-set="sunset">sunset</button>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--primary wb-btn-sm" data-wb-accent-set="royal">royal</button>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--primary wb-btn-sm" data-wb-accent-set="mint">mint</button>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--primary wb-btn-sm" data-wb-accent-set="amber">amber</button>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--primary wb-btn-sm" data-wb-accent-set="rose">rose</button>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--primary wb-btn-sm" data-wb-accent-set="slate-fire">slate-fire</button>
+</div>
+<p>Eine Darstellung und eine Farbrolle wählen. Primär folgt dem ausgewählten Akzent; die anderen Farben behalten ihre semantische Bedeutung. Native Buttons und den vorhandenen Ablauf für Aktionsrückmeldungen verwenden. Ein folgenreicher Vorgang nutzt einen Button mit Bestätigung; ein Schalter wendet eine umkehrbare Einstellung sofort an.</p>
+<div class="wb-table-wrap">
+<table class="wb-table">
+<caption>Semantische Farbrolle × Darstellung</caption>
+<thead>
+<tr>
+<th scope="col">Farbrolle</th>
+<th scope="col">Gefüllt</th>
+<th scope="col">Umrandet</th>
+<th scope="col">Sanft</th>
+<th scope="col">Dezent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Primär</th>
+<td>
+<button type="button" class="wb-btn wb-btn--solid wb-btn--primary">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Primär</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--outline wb-btn--primary">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Primär</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--soft wb-btn--primary">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Primär</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--primary">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Primär</button>
+</td>
+</tr>
+<tr>
+<th scope="row">Neutral</th>
+<td>
+<button type="button" class="wb-btn wb-btn--solid wb-btn--neutral">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Neutral</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--outline wb-btn--neutral">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Neutral</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--soft wb-btn--neutral">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Neutral</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--neutral">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Neutral</button>
+</td>
+</tr>
+<tr>
+<th scope="row">Erfolg</th>
+<td>
+<button type="button" class="wb-btn wb-btn--solid wb-btn--success">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Erfolg</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--outline wb-btn--success">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Erfolg</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--soft wb-btn--success">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Erfolg</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--success">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Erfolg</button>
+</td>
+</tr>
+<tr>
+<th scope="row">Warnung</th>
+<td>
+<button type="button" class="wb-btn wb-btn--solid wb-btn--warning">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Warnung</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--outline wb-btn--warning">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Warnung</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--soft wb-btn--warning">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Warnung</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--warning">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Warnung</button>
+</td>
+</tr>
+<tr>
+<th scope="row">Gefahr</th>
+<td>
+<button type="button" class="wb-btn wb-btn--solid wb-btn--danger">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Gefahr</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--outline wb-btn--danger">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Gefahr</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--soft wb-btn--danger">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Gefahr</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--danger">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Gefahr</button>
+</td>
+</tr>
+<tr>
+<th scope="row">Information</th>
+<td>
+<button type="button" class="wb-btn wb-btn--solid wb-btn--info">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Information</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--outline wb-btn--info">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Information</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--soft wb-btn--info">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Information</button>
+</td>
+<td>
+<button type="button" class="wb-btn wb-btn--ghost wb-btn--info">
+<i class="wb-icon wb-icon-check" aria-hidden="true">
+</i>Information</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Warning bezeichnet eine Buttonfarbe, keine Alert-Rolle. Sichtbare Aktionsbeschriftungen und zugängliche Namen beibehalten. Diese Beispiele steuern keine echten Dienste.</p>
+<section class="wb-card wb-card-body wb-stack wb-gap-3">
+<h2>Größen und Zustände</h2>
+<div class="wb-btn-group">
+<button type="button" class="wb-btn wb-btn--solid wb-btn--primary wb-btn-sm">Klein</button>
+<button type="button" class="wb-btn wb-btn--solid wb-btn--primary">Standard</button>
+<button type="button" class="wb-btn wb-btn--solid wb-btn--primary wb-btn-lg">Groß</button>
+<button type="button" class="wb-btn wb-btn--solid wb-btn--primary" disabled>Deaktiviert</button>
+<button type="button" class="wb-btn wb-btn--solid wb-btn--warning is-busy" aria-busy="true" aria-disabled="true">In Bearbeitung</button>
+<button type="button" class="wb-btn wb-btn--outline wb-btn--neutral wb-btn-icon" aria-label="Bearbeiten">
+<i class="wb-icon wb-icon-pencil" aria-hidden="true">
+</i>
+</button>
+</div>
+</section>
+<section>
+<h2>Optionale Hinweisstruktur</h2>
+<p>Symbol, Titel und Schließen-Schaltfläche sind unabhängig voneinander optional. Das Symbol richtet sich an der ersten Zeile aus; umgebrochener Text bleibt in seiner eigenen Spalte. Sanfte Farben und strukturierte Anordnung lassen sich unabhängig wählen.</p>
+<div class="wb-alert wb-alert-info wb-alert--soft wb-alert--structured">
+<i class="wb-icon wb-icon-info wb-alert-icon" aria-hidden="true">
+</i>
+<div class="wb-alert-content">
+<strong class="wb-alert-title">Information</strong>
+<p>Dieser Vorgang pausiert den Dienst. Dateien und Einstellungen bleiben verfügbar.</p>
+</div>
+<button type="button" class="wb-alert-close" data-wb-dismiss="alert" aria-label="Schließen">
+<i class="wb-icon wb-icon-x" aria-hidden="true">
+</i>
+</button>
+</div>
+<div class="wb-alert wb-alert-success wb-alert--soft wb-alert--structured">
+<i class="wb-icon wb-icon-check wb-alert-icon" aria-hidden="true">
+</i>
+<div class="wb-alert-content">
+<strong class="wb-alert-title">Erfolg</strong>
+<p>Dieser Vorgang pausiert den Dienst. Dateien und Einstellungen bleiben verfügbar.</p>
+</div>
+<button type="button" class="wb-alert-close" data-wb-dismiss="alert" aria-label="Schließen">
+<i class="wb-icon wb-icon-x" aria-hidden="true">
+</i>
+</button>
+</div>
+<div class="wb-alert wb-alert-warning wb-alert--soft wb-alert--structured">
+<i class="wb-icon wb-icon-triangle-alert wb-alert-icon" aria-hidden="true">
+</i>
+<div class="wb-alert-content">
+<strong class="wb-alert-title">Warnung</strong>
+<p>Dieser Vorgang pausiert den Dienst. Dateien und Einstellungen bleiben verfügbar.</p>
+</div>
+<button type="button" class="wb-alert-close" data-wb-dismiss="alert" aria-label="Schließen">
+<i class="wb-icon wb-icon-x" aria-hidden="true">
+</i>
+</button>
+</div>
+<div class="wb-alert wb-alert-danger wb-alert--soft wb-alert--structured">
+<i class="wb-icon wb-icon-octagon-alert wb-alert-icon" aria-hidden="true">
+</i>
+<div class="wb-alert-content">
+<strong class="wb-alert-title">Gefahr</strong>
+<p>Dieser Vorgang pausiert den Dienst. Dateien und Einstellungen bleiben verfügbar.</p>
+</div>
+<button type="button" class="wb-alert-close" data-wb-dismiss="alert" aria-label="Schließen">
+<i class="wb-icon wb-icon-x" aria-hidden="true">
+</i>
+</button>
+</div>
+<div class="wb-alert wb-alert-warning wb-alert--soft wb-alert--structured">
+<i class="wb-icon wb-icon-triangle-alert wb-alert-icon" aria-hidden="true">
+</i>
+<div class="wb-alert-content">
+<p>Dieser Vorgang pausiert den Dienst. Dateien und Einstellungen bleiben verfügbar.</p>
+</div>
+</div>
+<div class="wb-alert wb-alert-warning wb-alert--soft wb-alert--structured">
+<div class="wb-alert-content">
+<strong class="wb-alert-title">Titel ohne Symbol</strong>
+<p>Dieser Vorgang pausiert den Dienst. Dateien und Einstellungen bleiben verfügbar.</p>
+</div>
+</div>
+<div class="wb-alert wb-alert-warning wb-alert--soft wb-alert--structured">
+<div class="wb-alert-content">
+<p>Dieser Vorgang pausiert den Dienst. Dateien und Einstellungen bleiben verfügbar.</p>
+</div>
+</div>
+</section>
+<p>Statische Hinweise werden nicht automatisch angesagt. Anwendungen bestimmen die Dringlichkeit von Live-Regionen für dynamisch eingefügte Rückmeldungen. Schließen-Buttons nutzen die gemeinsame Laufzeit.</p>
+<section>
+<h2>Bestehende Buttons</h2>
+<p>Die sechs bisherigen Varianten werden weiterhin unterstützt. Die neuen Kurzformen warning/info verwenden gefüllte semantische Farben. Neue Modifikatoren nicht mit alten Varianten mischen.</p>
+<div class="wb-btn-group">
+<button type="button" class="wb-btn wb-btn-primary">primary</button>
+<button type="button" class="wb-btn wb-btn-secondary">secondary</button>
+<button type="button" class="wb-btn wb-btn-outline">outline</button>
+<button type="button" class="wb-btn wb-btn-ghost">ghost</button>
+<button type="button" class="wb-btn wb-btn-success">success</button>
+<button type="button" class="wb-btn wb-btn-danger">danger</button>
+<button type="button" class="wb-btn wb-btn-warning">warning</button>
+<button type="button" class="wb-btn wb-btn-info">info</button>
+</div>
+</section>
+<pre>
+<code>&lt;button type=&quot;button&quot; class=&quot;wb-btn wb-btn--solid wb-btn--warning&quot;&gt;Pause&lt;/button&gt;
+&lt;div class=&quot;wb-alert wb-alert-warning wb-alert--soft wb-alert--structured&quot;&gt;
+  &lt;i class=&quot;wb-icon wb-icon-triangle-alert wb-alert-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+  &lt;div class=&quot;wb-alert-content&quot;&gt;&lt;p&gt;Message&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;</code>
+</pre>
+<a href="../../packages/webblocks/INTEGRATION.md">Vollständiger Integrationsvertrag</a>
+</main>
+</body>
+</html>
