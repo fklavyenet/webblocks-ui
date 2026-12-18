@@ -1,0 +1,259 @@
+/* ============================================================
+   WebBlocks UI — Button (wb-btn)
+   ============================================================ */
+
+.wb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wb-s2);
+  padding: 0.5em 1.1em;
+  border: 1px solid transparent;
+  border-radius: var(--wb-r-md);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background var(--wb-t),
+    border-color var(--wb-t),
+    color var(--wb-t),
+    box-shadow var(--wb-t),
+    transform var(--wb-t-f);
+  -webkit-appearance: none;
+}
+
+.wb-btn:focus-visible {
+  outline: 2px solid var(--wb-primary);
+  outline-offset: 3px;
+}
+
+.wb-btn:active {
+  transform: translateY(1px);
+}
+
+.wb-btn:disabled,
+.wb-btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Variants ─────────────────────────────────────────────── */
+
+.wb-btn-primary {
+  background: var(--wb-primary);
+  color: var(--wb-accent-on);
+  border-color: var(--wb-primary);
+}
+.wb-btn-primary:hover {
+  background: var(--wb-primary-dark);
+  border-color: var(--wb-primary-dark);
+  text-decoration: none;
+  color: var(--wb-accent-on);
+}
+
+.wb-btn-secondary {
+  background: var(--wb-surface);
+  color: var(--wb-text);
+  border-color: var(--wb-border);
+}
+.wb-btn-secondary:hover {
+  background: var(--wb-surface-2);
+  text-decoration: none;
+}
+
+.wb-btn-ghost {
+  background: transparent;
+  color: var(--wb-text);
+  border-color: transparent;
+}
+.wb-btn-ghost:hover {
+  background: var(--wb-surface-2);
+  text-decoration: none;
+}
+
+.wb-btn-outline {
+  background: transparent;
+  color: var(--wb-primary);
+  border-color: var(--wb-primary);
+}
+.wb-btn-outline:hover {
+  background: var(--wb-primary-soft);
+  text-decoration: none;
+  color: var(--wb-primary);
+}
+
+.wb-btn-danger {
+  background: var(--wb-danger);
+  color: var(--wb-white);
+  border-color: var(--wb-danger);
+}
+.wb-btn-danger:hover {
+  background: var(--wb-danger-dark);
+  border-color: var(--wb-danger-dark);
+  text-decoration: none;
+  color: var(--wb-white);
+}
+
+.wb-btn-success {
+  background: var(--wb-success);
+  color: var(--wb-white);
+  border-color: var(--wb-success);
+}
+.wb-btn-success:hover {
+  background: var(--wb-success-dark);
+  border-color: var(--wb-success-dark);
+  text-decoration: none;
+  color: var(--wb-white);
+}
+
+/* ── Sizes ────────────────────────────────────────────────── */
+
+.wb-btn-sm {
+  font-size: 0.8rem;
+  padding: 0.35em 0.8em;
+  border-radius: var(--wb-r-sm);
+  gap: var(--wb-s1);
+}
+
+.wb-btn-lg {
+  font-size: 1rem;
+  padding: 0.65em 1.4em;
+  border-radius: var(--wb-r-lg);
+}
+
+/* ── Icon-only ────────────────────────────────────────────── */
+.wb-btn-icon {
+  padding: 0.5em;
+  aspect-ratio: 1 / 1;
+}
+.wb-btn-icon.wb-btn-sm { padding: 0.35em; }
+.wb-btn-icon.wb-btn-lg { padding: 0.65em; }
+
+/* ── Group ────────────────────────────────────────────────── */
+.wb-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wb-s2);
+}
+
+.wb-btn-group-join {
+  display: flex;
+  align-items: center;
+}
+.wb-btn-group-join .wb-btn {
+  border-radius: 0;
+}
+.wb-btn-group-join .wb-btn:first-child {
+  border-radius: var(--wb-r-md) 0 0 var(--wb-r-md);
+}
+.wb-btn-group-join .wb-btn:last-child {
+  border-radius: 0 var(--wb-r-md) var(--wb-r-md) 0;
+}
+.wb-btn-group-join .wb-btn + .wb-btn {
+  margin-left: -1px;
+}
+
+/* ── Icon-button indicator dot ────────────────────────────── */
+/* Unread/available marker for icon buttons (notifications, update
+   available, ...). Sits at the top-right corner; the surface-colored
+   ring lifts it clear of the icon strokes. Decorative — the button's
+   aria-label conveys state, so mark the dot aria-hidden. */
+.wb-btn:has(> .wb-btn-dot),
+.wb-btn:has(> .wb-btn-badge) {
+  position: relative;
+}
+.wb-btn-dot {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--wb-r-full);
+  background: var(--wb-danger);
+  border: 2px solid var(--wb-surface);
+  pointer-events: none;
+}
+.wb-btn-dot--accent {
+  background: var(--wb-primary);
+}
+
+/* Numeric status for icon actions such as a shopping cart. Unlike wb-btn-dot,
+   this carries host-authored text. Keep the action's aria-label in sync with
+   the full value; a host may visually cap the badge copy (for example 99+). */
+.wb-btn-badge {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding-inline: 0.25rem;
+  border-radius: var(--wb-r-full);
+  background: var(--wb-danger);
+  color: #fff;
+  border: 2px solid var(--wb-surface);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* ── Busy state ───────────────────────────────────────────────
+   In-flight action feedback: a leading spinner, progress cursor,
+   and a click shield. Toggle `.is-busy` (plus `aria-busy="true"`
+   and guarded activation). WBActionFeedback preserves successful
+   controls instead of disabling submitters before serialization. */
+
+@keyframes wb-btn-busy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.wb-btn.is-busy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: progress;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.wb-btn.is-busy::before {
+  content: "";
+  flex: 0 0 auto;
+  inline-size: 0.85em;
+  block-size: 0.85em;
+  margin-inline-end: 0.5em;
+  border: 2px solid currentColor;
+  border-block-start-color: transparent;
+  border-radius: 50%;
+  animation: wb-btn-busy-spin 0.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-btn.is-busy::before {
+    animation-duration: 1.6s;
+  }
+}
+
+/* Compact actions use one real spinner without widening the icon slot. */
+.wb-btn.is-busy.wb-action-feedback-icon::before { content: none; }
+.wb-action-icon.is-busy,
+.wb-action-btn.is-busy,
+.wb-dropdown-item.is-busy { cursor: progress; }
+
+.wb-action-feedback-icon > .wb-spinner {
+  width: var(--wb-icon-size, 1.125rem);
+  height: var(--wb-icon-size, 1.125rem);
+}

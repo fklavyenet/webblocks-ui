@@ -1,0 +1,130 @@
+/* ============================================================
+   WebBlocks UI — Alert (wb-alert)
+   ============================================================ */
+
+.wb-alert {
+  display: block;
+  padding: var(--wb-s3) var(--wb-s4);
+  border-radius: var(--wb-r-lg);
+  border: 1px solid var(--wb-border);
+  background: var(--wb-surface-2);
+  color: var(--wb-text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: var(--wb-s3);
+}
+.wb-alert:last-child {
+  margin-bottom: 0;
+}
+
+.wb-alert > * {
+  margin: 0;
+}
+
+.wb-alert > * + * {
+  margin-top: var(--wb-s2);
+}
+
+.wb-alert > .wb-alert-title + * {
+  margin-top: 0;
+}
+
+.wb-alert-icon {
+  display: inline-block;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0 0 var(--wb-s2);
+  vertical-align: middle;
+}
+
+.wb-alert-title {
+  font-weight: 600;
+  display: block;
+  margin: 0 0 var(--wb-s1);
+}
+
+/* ── Variants ─────────────────────────────────────────────── */
+
+.wb-alert-info {
+  background: var(--wb-info-soft);
+  border-color: transparent;
+  color: var(--wb-info-dark);
+}
+html[data-mode="dark"] .wb-alert-info {
+  color: var(--wb-info-light);
+}
+
+.wb-alert-success {
+  background: var(--wb-success-soft);
+  border-color: transparent;
+  color: var(--wb-success-dark);
+}
+html[data-mode="dark"] .wb-alert-success {
+  color: var(--wb-success-light);
+}
+
+.wb-alert-warning {
+  background: var(--wb-warning-soft);
+  border-color: transparent;
+  color: var(--wb-warning-dark);
+}
+html[data-mode="dark"] .wb-alert-warning {
+  color: var(--wb-warning-light);
+}
+
+.wb-alert-danger {
+  background: var(--wb-danger-soft);
+  border-color: transparent;
+  color: var(--wb-danger-dark);
+}
+html[data-mode="dark"] .wb-alert-danger {
+  color: var(--wb-danger-light);
+}
+
+/* Auto mode uses the light palette unless the system prefers dark. */
+@media (prefers-color-scheme: dark) {
+  html[data-mode="auto"] .wb-alert-info {
+    color: var(--wb-info-light);
+  }
+  html[data-mode="auto"] .wb-alert-success {
+    color: var(--wb-success-light);
+  }
+  html[data-mode="auto"] .wb-alert-warning {
+    color: var(--wb-warning-light);
+  }
+  html[data-mode="auto"] .wb-alert-danger {
+    color: var(--wb-danger-light);
+  }
+}
+
+/* ── Dismissible ──────────────────────────────────────────── */
+.wb-alert-dismiss {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wb-s3);
+}
+
+.wb-alert-close {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: var(--wb-s1);
+  border-radius: var(--wb-r-sm);
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+  background: none;
+  border: none;
+  line-height: 1;
+  font-size: 1rem;
+  transition: opacity var(--wb-t);
+}
+.wb-alert-close:hover { opacity: 1; }
+
+/* ── Dismiss animation ────────────────────────────────────── */
+.wb-alert.is-leaving {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+}

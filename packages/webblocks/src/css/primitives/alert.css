@@ -128,3 +128,115 @@ html[data-mode="dark"] .wb-alert-danger {
   transform: translateY(-4px);
   pointer-events: none;
 }
+
+/* ── Opt-in soft palette ─────────────────────────────────────
+   Tone, icon and title remain independent. Old alerts are unchanged. */
+.wb-alert--soft { --wb-alert-ink: #233044; }
+.wb-alert--soft.wb-alert-info {
+  --wb-alert-fill: #dff1ff;
+  --wb-alert-border: #83b9de;
+  --wb-alert-accent: #09699c;
+}
+.wb-alert--soft.wb-alert-success {
+  --wb-alert-fill: #e1f4e7;
+  --wb-alert-border: #83c198;
+  --wb-alert-accent: #1d6b3b;
+}
+.wb-alert--soft.wb-alert-warning {
+  --wb-alert-fill: #fff0cc;
+  --wb-alert-border: #dfb35c;
+  --wb-alert-accent: #9a5706;
+}
+.wb-alert--soft.wb-alert-danger {
+  --wb-alert-fill: #ffe6e8;
+  --wb-alert-border: #dc959e;
+  --wb-alert-accent: #b33040;
+}
+
+html[data-mode="dark"] .wb-alert--soft { --wb-alert-ink: #e6edf7; }
+html[data-mode="dark"] .wb-alert--soft.wb-alert-info {
+  --wb-alert-fill: #153448;
+  --wb-alert-border: #3c7c9f;
+  --wb-alert-accent: #8bd9ff;
+}
+html[data-mode="dark"] .wb-alert--soft.wb-alert-success {
+  --wb-alert-fill: #1a3829;
+  --wb-alert-border: #47865f;
+  --wb-alert-accent: #95e0ae;
+}
+html[data-mode="dark"] .wb-alert--soft.wb-alert-warning {
+  --wb-alert-fill: #3a2b14;
+  --wb-alert-border: #9b7335;
+  --wb-alert-accent: #ffd080;
+}
+html[data-mode="dark"] .wb-alert--soft.wb-alert-danger {
+  --wb-alert-fill: #40232c;
+  --wb-alert-border: #a65a6d;
+  --wb-alert-accent: #ffb0bd;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-mode="auto"] .wb-alert--soft { --wb-alert-ink: #e6edf7; }
+  html[data-mode="auto"] .wb-alert--soft.wb-alert-info {
+    --wb-alert-fill: #153448;
+    --wb-alert-border: #3c7c9f;
+    --wb-alert-accent: #8bd9ff;
+  }
+  html[data-mode="auto"] .wb-alert--soft.wb-alert-success {
+    --wb-alert-fill: #1a3829;
+    --wb-alert-border: #47865f;
+    --wb-alert-accent: #95e0ae;
+  }
+  html[data-mode="auto"] .wb-alert--soft.wb-alert-warning {
+    --wb-alert-fill: #3a2b14;
+    --wb-alert-border: #9b7335;
+    --wb-alert-accent: #ffd080;
+  }
+  html[data-mode="auto"] .wb-alert--soft.wb-alert-danger {
+    --wb-alert-fill: #40232c;
+    --wb-alert-border: #a65a6d;
+    --wb-alert-accent: #ffb0bd;
+  }
+}
+
+html .wb-alert.wb-alert--soft {
+  background: var(--wb-alert-fill, var(--wb-surface-2));
+  border-color: var(--wb-alert-border, var(--wb-border));
+  color: var(--wb-alert-ink);
+}
+.wb-alert--soft p,
+.wb-alert--soft .wb-alert-title { color: inherit; }
+.wb-alert--soft > .wb-alert-icon { color: var(--wb-alert-accent, currentColor); }
+.wb-alert--soft a:not(.wb-btn) { color: inherit; text-decoration: underline; }
+
+/* ── Opt-in structured layout ────────────────────────────────
+   A real icon is optional: :has reserves its column only when present.
+   1lh follows the first content/title line, including larger text sizes. */
+.wb-alert.wb-alert--structured {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  column-gap: 12px;
+  row-gap: 0;
+}
+.wb-alert--structured:has(> .wb-alert-icon) { grid-template-columns: 18px minmax(0, 1fr); }
+.wb-alert--structured:has(> .wb-alert-close) { grid-template-columns: minmax(0, 1fr) auto; }
+.wb-alert--structured:has(> .wb-alert-icon):has(> .wb-alert-close) { grid-template-columns: 18px minmax(0, 1fr) auto; }
+.wb-alert.wb-alert--structured > * { margin: 0; }
+.wb-alert--structured > .wb-alert-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  /* Fallback for older engines without lh units. */
+  margin-block-start: max(0px, calc((1.5em - 18px) / 2));
+  margin-block-start: max(0px, calc((1lh - 18px) / 2));
+}
+.wb-alert-content { min-width: 0; overflow-wrap: anywhere; }
+.wb-alert-content > * { margin: 0; }
+.wb-alert-content > * + * { margin-block-start: var(--wb-s2); }
+.wb-alert-content > .wb-alert-title + * { margin-block-start: var(--wb-s1); }
+.wb-alert-content > .wb-alert-title { font-size: inherit; line-height: inherit; }
+.wb-alert--structured > .wb-alert-close { margin-inline: 0; }
+.wb-alert--structured > .wb-alert-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

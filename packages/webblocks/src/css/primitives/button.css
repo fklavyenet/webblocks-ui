@@ -257,3 +257,337 @@
   width: var(--wb-icon-size, 1.125rem);
   height: var(--wb-icon-size, 1.125rem);
 }
+
+/* ── Opt-in appearance × tone family ─────────────────────────
+   Existing flat variants above deliberately retain their v2 rendering.
+   Choose one appearance and one tone; do not combine with old variants.
+   Component properties do not change global semantic/accent tokens. */
+:is(.wb-btn--solid, .wb-btn--outline, .wb-btn--soft, .wb-btn--ghost, .wb-btn-warning, .wb-btn-info) {
+  --wb-btn-solid: #2563eb;
+  --wb-btn-solid-hover: #1d4ed8;
+  --wb-btn-solid-active: #1e40af;
+  --wb-btn-on-solid: #ffffff;
+  --wb-btn-ink: #1d4ed8;
+  --wb-btn-soft: #e6efff;
+  --wb-btn-soft-hover: #dbeafe;
+  --wb-btn-soft-active: #c7ddff;
+  --wb-btn-outline: #2563eb;
+}
+.wb-btn--primary {
+  --wb-btn-solid: #2563eb;
+  --wb-btn-solid-hover: #1d4ed8;
+  --wb-btn-solid-active: #1e40af;
+  --wb-btn-on-solid: #ffffff;
+  --wb-btn-ink: #1d4ed8;
+  --wb-btn-soft: #e6efff;
+  --wb-btn-soft-hover: #dbeafe;
+  --wb-btn-soft-active: #c7ddff;
+  --wb-btn-outline: #2563eb;
+}
+.wb-btn--neutral {
+  --wb-btn-solid: #334155;
+  --wb-btn-solid-hover: #253247;
+  --wb-btn-solid-active: #1e293b;
+  --wb-btn-on-solid: #ffffff;
+  --wb-btn-ink: #334155;
+  --wb-btn-soft: #e9edf3;
+  --wb-btn-soft-hover: #dde4ed;
+  --wb-btn-soft-active: #cbd5e1;
+  --wb-btn-outline: #64748b;
+}
+.wb-btn--success {
+  --wb-btn-solid: #15803d;
+  --wb-btn-solid-hover: #166534;
+  --wb-btn-solid-active: #14532d;
+  --wb-btn-on-solid: #ffffff;
+  --wb-btn-ink: #166534;
+  --wb-btn-soft: #def3e5;
+  --wb-btn-soft-hover: #cee9d9;
+  --wb-btn-soft-active: #b9ddc9;
+  --wb-btn-outline: #15803d;
+}
+.wb-btn--warning, .wb-btn-warning {
+  --wb-btn-solid: #b45309;
+  --wb-btn-solid-hover: #92400e;
+  --wb-btn-solid-active: #78350f;
+  --wb-btn-on-solid: #ffffff;
+  --wb-btn-ink: #92400e;
+  --wb-btn-soft: #fff0cc;
+  --wb-btn-soft-hover: #ffe5ab;
+  --wb-btn-soft-active: #ffda8b;
+  --wb-btn-outline: #b45309;
+}
+.wb-btn--danger {
+  --wb-btn-solid: #b91c1c;
+  --wb-btn-solid-hover: #991b1b;
+  --wb-btn-solid-active: #7f1d1d;
+  --wb-btn-on-solid: #ffffff;
+  --wb-btn-ink: #991b1b;
+  --wb-btn-soft: #ffe6e8;
+  --wb-btn-soft-hover: #ffd8dd;
+  --wb-btn-soft-active: #ffc2cb;
+  --wb-btn-outline: #b91c1c;
+}
+.wb-btn--info, .wb-btn-info {
+  --wb-btn-solid: #0369a1;
+  --wb-btn-solid-hover: #075985;
+  --wb-btn-solid-active: #0c4a6e;
+  --wb-btn-on-solid: #ffffff;
+  --wb-btn-ink: #075985;
+  --wb-btn-soft: #dff1ff;
+  --wb-btn-soft-hover: #cce8ff;
+  --wb-btn-soft-active: #b6ddfa;
+  --wb-btn-outline: #0369a1;
+}
+
+html[data-mode="dark"] :is(.wb-btn--solid, .wb-btn--outline, .wb-btn--soft, .wb-btn--ghost, .wb-btn-warning, .wb-btn-info) {
+  --wb-btn-solid: #60a5fa;
+  --wb-btn-solid-hover: #93c5fd;
+  --wb-btn-solid-active: #bfdbfe;
+  --wb-btn-on-solid: #0b1c34;
+  --wb-btn-ink: #93c5fd;
+  --wb-btn-soft: #17345c;
+  --wb-btn-soft-hover: #204477;
+  --wb-btn-soft-active: #264a7b;
+  --wb-btn-outline: #60a5fa;
+}
+html[data-mode="dark"] .wb-btn--primary {
+  --wb-btn-solid: #60a5fa;
+  --wb-btn-solid-hover: #93c5fd;
+  --wb-btn-solid-active: #bfdbfe;
+  --wb-btn-on-solid: #0b1c34;
+  --wb-btn-ink: #93c5fd;
+  --wb-btn-soft: #17345c;
+  --wb-btn-soft-hover: #204477;
+  --wb-btn-soft-active: #264a7b;
+  --wb-btn-outline: #60a5fa;
+}
+html[data-mode="dark"] .wb-btn--neutral {
+  --wb-btn-solid: #cbd5e1;
+  --wb-btn-solid-hover: #e2e8f0;
+  --wb-btn-solid-active: #f1f5f9;
+  --wb-btn-on-solid: #18212f;
+  --wb-btn-ink: #dbe4f0;
+  --wb-btn-soft: #293447;
+  --wb-btn-soft-hover: #344359;
+  --wb-btn-soft-active: #42516a;
+  --wb-btn-outline: #9aaac0;
+}
+html[data-mode="dark"] .wb-btn--success {
+  --wb-btn-solid: #86d8a6;
+  --wb-btn-solid-hover: #a8e7bf;
+  --wb-btn-solid-active: #c3f1d2;
+  --wb-btn-on-solid: #102b1c;
+  --wb-btn-ink: #a4e4bc;
+  --wb-btn-soft: #1a3829;
+  --wb-btn-soft-hover: #244a35;
+  --wb-btn-soft-active: #2b593f;
+  --wb-btn-outline: #6cc68d;
+}
+html[data-mode="dark"] .wb-btn--warning,
+html[data-mode="dark"] .wb-btn-warning {
+  --wb-btn-solid: #f6bd50;
+  --wb-btn-solid-hover: #ffd17a;
+  --wb-btn-solid-active: #ffdfa1;
+  --wb-btn-on-solid: #2c1b06;
+  --wb-btn-ink: #ffd080;
+  --wb-btn-soft: #3a2b14;
+  --wb-btn-soft-hover: #4b371a;
+  --wb-btn-soft-active: #5a421f;
+  --wb-btn-outline: #dba441;
+}
+html[data-mode="dark"] .wb-btn--danger {
+  --wb-btn-solid: #f791a0;
+  --wb-btn-solid-hover: #ffb0bd;
+  --wb-btn-solid-active: #ffc9d1;
+  --wb-btn-on-solid: #370e17;
+  --wb-btn-ink: #ffb0bd;
+  --wb-btn-soft: #40232c;
+  --wb-btn-soft-hover: #512d38;
+  --wb-btn-soft-active: #633544;
+  --wb-btn-outline: #e17a8e;
+}
+html[data-mode="dark"] .wb-btn--info,
+html[data-mode="dark"] .wb-btn-info {
+  --wb-btn-solid: #7dd3fc;
+  --wb-btn-solid-hover: #a5e3ff;
+  --wb-btn-solid-active: #c9eeff;
+  --wb-btn-on-solid: #082f49;
+  --wb-btn-ink: #8bd9ff;
+  --wb-btn-soft: #153448;
+  --wb-btn-soft-hover: #1d465f;
+  --wb-btn-soft-active: #255771;
+  --wb-btn-outline: #68bddf;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-mode="auto"] :is(.wb-btn--solid, .wb-btn--outline, .wb-btn--soft, .wb-btn--ghost, .wb-btn-warning, .wb-btn-info) {
+    --wb-btn-solid: #60a5fa;
+    --wb-btn-solid-hover: #93c5fd;
+    --wb-btn-solid-active: #bfdbfe;
+    --wb-btn-on-solid: #0b1c34;
+    --wb-btn-ink: #93c5fd;
+    --wb-btn-soft: #17345c;
+    --wb-btn-soft-hover: #204477;
+    --wb-btn-soft-active: #264a7b;
+    --wb-btn-outline: #60a5fa;
+  }
+  html[data-mode="auto"] .wb-btn--primary {
+    --wb-btn-solid: #60a5fa;
+    --wb-btn-solid-hover: #93c5fd;
+    --wb-btn-solid-active: #bfdbfe;
+    --wb-btn-on-solid: #0b1c34;
+    --wb-btn-ink: #93c5fd;
+    --wb-btn-soft: #17345c;
+    --wb-btn-soft-hover: #204477;
+    --wb-btn-soft-active: #264a7b;
+    --wb-btn-outline: #60a5fa;
+  }
+  html[data-mode="auto"] .wb-btn--neutral {
+    --wb-btn-solid: #cbd5e1;
+    --wb-btn-solid-hover: #e2e8f0;
+    --wb-btn-solid-active: #f1f5f9;
+    --wb-btn-on-solid: #18212f;
+    --wb-btn-ink: #dbe4f0;
+    --wb-btn-soft: #293447;
+    --wb-btn-soft-hover: #344359;
+    --wb-btn-soft-active: #42516a;
+    --wb-btn-outline: #9aaac0;
+  }
+  html[data-mode="auto"] .wb-btn--success {
+    --wb-btn-solid: #86d8a6;
+    --wb-btn-solid-hover: #a8e7bf;
+    --wb-btn-solid-active: #c3f1d2;
+    --wb-btn-on-solid: #102b1c;
+    --wb-btn-ink: #a4e4bc;
+    --wb-btn-soft: #1a3829;
+    --wb-btn-soft-hover: #244a35;
+    --wb-btn-soft-active: #2b593f;
+    --wb-btn-outline: #6cc68d;
+  }
+  html[data-mode="auto"] .wb-btn--warning,
+  html[data-mode="auto"] .wb-btn-warning {
+    --wb-btn-solid: #f6bd50;
+    --wb-btn-solid-hover: #ffd17a;
+    --wb-btn-solid-active: #ffdfa1;
+    --wb-btn-on-solid: #2c1b06;
+    --wb-btn-ink: #ffd080;
+    --wb-btn-soft: #3a2b14;
+    --wb-btn-soft-hover: #4b371a;
+    --wb-btn-soft-active: #5a421f;
+    --wb-btn-outline: #dba441;
+  }
+  html[data-mode="auto"] .wb-btn--danger {
+    --wb-btn-solid: #f791a0;
+    --wb-btn-solid-hover: #ffb0bd;
+    --wb-btn-solid-active: #ffc9d1;
+    --wb-btn-on-solid: #370e17;
+    --wb-btn-ink: #ffb0bd;
+    --wb-btn-soft: #40232c;
+    --wb-btn-soft-hover: #512d38;
+    --wb-btn-soft-active: #633544;
+    --wb-btn-outline: #e17a8e;
+  }
+  html[data-mode="auto"] .wb-btn--info,
+  html[data-mode="auto"] .wb-btn-info {
+    --wb-btn-solid: #7dd3fc;
+    --wb-btn-solid-hover: #a5e3ff;
+    --wb-btn-solid-active: #c9eeff;
+    --wb-btn-on-solid: #082f49;
+    --wb-btn-ink: #8bd9ff;
+    --wb-btn-soft: #153448;
+    --wb-btn-soft-hover: #1d465f;
+    --wb-btn-soft-active: #255771;
+    --wb-btn-outline: #68bddf;
+  }
+}
+
+/* Primary follows the selected accent using its readable text palette. */
+html[data-accent] :is(.wb-btn--solid, .wb-btn--outline, .wb-btn--soft, .wb-btn--ghost, .wb-btn-warning, .wb-btn-info):not(.wb-btn--neutral, .wb-btn--success, .wb-btn--warning, .wb-btn--danger, .wb-btn--info, .wb-btn-warning, .wb-btn-info) {
+  --wb-btn-solid: var(--wb-accent-text);
+  --wb-btn-solid-hover: color-mix(in srgb, var(--wb-accent-text), black 12%);
+  --wb-btn-solid-active: color-mix(in srgb, var(--wb-accent-text), black 24%);
+  --wb-btn-on-solid: #ffffff;
+  --wb-btn-ink: var(--wb-accent-text);
+  --wb-btn-soft: color-mix(in srgb, var(--wb-accent-text) 10%, var(--wb-surface));
+  --wb-btn-soft-hover: color-mix(in srgb, var(--wb-accent-text) 15%, var(--wb-surface));
+  --wb-btn-soft-active: color-mix(in srgb, var(--wb-accent-text) 18%, var(--wb-surface));
+  --wb-btn-outline: var(--wb-accent-text);
+}
+html[data-mode="dark"][data-accent] :is(.wb-btn--solid, .wb-btn--outline, .wb-btn--soft, .wb-btn--ghost, .wb-btn-warning, .wb-btn-info):not(.wb-btn--neutral, .wb-btn--success, .wb-btn--warning, .wb-btn--danger, .wb-btn--info, .wb-btn-warning, .wb-btn-info) {
+  --wb-btn-solid: var(--wb-accent-text);
+  --wb-btn-solid-hover: color-mix(in srgb, var(--wb-accent-text), white 12%);
+  --wb-btn-solid-active: color-mix(in srgb, var(--wb-accent-text), white 24%);
+  --wb-btn-on-solid: #0b1c34;
+  --wb-btn-ink: var(--wb-accent-text);
+  --wb-btn-soft: color-mix(in srgb, var(--wb-accent-text) 14%, var(--wb-surface));
+  --wb-btn-soft-hover: color-mix(in srgb, var(--wb-accent-text) 20%, var(--wb-surface));
+  --wb-btn-soft-active: color-mix(in srgb, var(--wb-accent-text) 26%, var(--wb-surface));
+  --wb-btn-outline: var(--wb-accent-text);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-mode="auto"][data-accent] :is(.wb-btn--solid, .wb-btn--outline, .wb-btn--soft, .wb-btn--ghost, .wb-btn-warning, .wb-btn-info):not(.wb-btn--neutral, .wb-btn--success, .wb-btn--warning, .wb-btn--danger, .wb-btn--info, .wb-btn-warning, .wb-btn-info) {
+    --wb-btn-solid: var(--wb-accent-text);
+    --wb-btn-solid-hover: color-mix(in srgb, var(--wb-accent-text), white 12%);
+    --wb-btn-solid-active: color-mix(in srgb, var(--wb-accent-text), white 24%);
+    --wb-btn-on-solid: #0b1c34;
+    --wb-btn-ink: var(--wb-accent-text);
+    --wb-btn-soft: color-mix(in srgb, var(--wb-accent-text) 14%, var(--wb-surface));
+    --wb-btn-soft-hover: color-mix(in srgb, var(--wb-accent-text) 20%, var(--wb-surface));
+    --wb-btn-soft-active: color-mix(in srgb, var(--wb-accent-text) 26%, var(--wb-surface));
+    --wb-btn-outline: var(--wb-accent-text);
+  }
+}
+
+:is(.wb-btn--solid, .wb-btn-warning, .wb-btn-info) {
+  background: var(--wb-btn-solid);
+  border-color: var(--wb-btn-solid);
+  color: var(--wb-btn-on-solid);
+}
+:is(.wb-btn--solid, .wb-btn-warning, .wb-btn-info):hover {
+  background: var(--wb-btn-solid-hover);
+  border-color: var(--wb-btn-solid-hover);
+  color: var(--wb-btn-on-solid);
+}
+:is(.wb-btn--solid, .wb-btn-warning, .wb-btn-info):active {
+  background: var(--wb-btn-solid-active);
+  border-color: var(--wb-btn-solid-active);
+}
+.wb-btn--outline {
+  background: transparent;
+  border-color: var(--wb-btn-outline);
+  color: var(--wb-btn-ink);
+}
+.wb-btn--outline:hover {
+  background: var(--wb-btn-soft);
+  color: var(--wb-btn-ink);
+}
+.wb-btn--soft {
+  background: var(--wb-btn-soft);
+  border-color: transparent;
+  color: var(--wb-btn-ink);
+}
+.wb-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--wb-btn-ink);
+}
+:is(.wb-btn--soft, .wb-btn--ghost):hover {
+  background: var(--wb-btn-soft-hover);
+  color: var(--wb-btn-ink);
+}
+:is(.wb-btn--outline, .wb-btn--soft, .wb-btn--ghost):active {
+  background: var(--wb-btn-soft-active);
+  color: var(--wb-btn-ink);
+}
+:is(.wb-btn--solid, .wb-btn--outline, .wb-btn--soft, .wb-btn--ghost, .wb-btn-warning, .wb-btn-info):hover { text-decoration: none; }
+:is(.wb-btn--solid, .wb-btn--outline, .wb-btn--soft, .wb-btn--ghost, .wb-btn-warning, .wb-btn-info):focus-visible {
+  outline: 2px solid var(--wb-btn-ink);
+  outline-offset: 3px;
+}
+
+/* Preserve the tested palette while processing. Existing flat busy controls
+   keep their historical opacity; the new family uses its spinner and label. */
+.wb-btn.is-busy:is(.wb-btn--solid, .wb-btn--outline, .wb-btn--soft, .wb-btn--ghost, .wb-btn-warning, .wb-btn-info) {
+  opacity: 1;
+}
