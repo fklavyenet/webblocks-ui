@@ -1,6 +1,6 @@
 @charset "UTF-8";
 /*!
- * WebBlocks UI v2.50.0 (https://webblocksui.com/)
+ * WebBlocks UI v2.50.1 (https://webblocksui.com/)
  * Copyright 2026 WebBlocks UI
  * Licensed under MIT
  */
@@ -7961,6 +7961,48 @@ padding-block: var(--wb-s2);
 flex-basis: 100%;
 }
 .wb-dashboard-header > .wb-navbar-row > .wb-navbar-end {
+margin-inline-start: auto;
+}
+}
+.wb-dashboard-header--split {
+display: grid;
+grid-template-columns: var(--wb-sidebar-w, 260px) minmax(0, 1fr);
+align-items: stretch;
+background: var(--wb-surface);
+border-bottom: 1px solid var(--wb-border);
+}
+.wb-dashboard-header--split > .wb-dashboard-header-brand {
+padding: var(--wb-s2) var(--wb-s4);
+border-inline-end: 1px solid var(--wb-border);
+}
+.wb-dashboard-header--split > .wb-dashboard-header-navbar {
+min-width: 0;
+justify-content: center;
+}
+.wb-dashboard-header--split > .wb-dashboard-header-navbar > .wb-navbar-row:first-child {
+height: auto;
+min-height: var(--wb-navbar-h, 56px);
+padding-block: var(--wb-s2);
+}
+.wb-dashboard-header--split > .wb-dashboard-header-navbar > .wb-navbar-row:last-child {
+border-bottom: 0;
+}
+@media (max-width: 640px) {
+.wb-dashboard-header--split {
+grid-template-columns: minmax(0, 1fr);
+}
+.wb-dashboard-header--split > .wb-dashboard-header-brand {
+border-inline-end: 0;
+}
+.wb-dashboard-header--split > .wb-dashboard-header-navbar > .wb-navbar-row {
+flex-wrap: wrap;
+padding-inline: var(--wb-s4);
+padding-block: var(--wb-s2);
+}
+.wb-dashboard-header--split > .wb-dashboard-header-navbar > .wb-navbar-row > .wb-navbar-start {
+flex-basis: 100%;
+}
+.wb-dashboard-header--split > .wb-dashboard-header-navbar > .wb-navbar-row > .wb-navbar-end {
 margin-inline-start: auto;
 }
 }

@@ -27,9 +27,9 @@
     await settle(); return frame.contentWindow;
   };
   try {
-    for (const source of [false, true]) for (const mode of ['light', 'dark']) for (const dir of ['ltr', 'rtl']) {
-      const label = `${source ? 'source' : 'dist'} ${mode} ${dir}`;
-      const query = new URLSearchParams({mode, dir}); if (source) query.set('source', '1');
+    for (const split of [false, true]) for (const source of [false, true]) for (const mode of ['light', 'dark']) for (const dir of ['ltr', 'rtl']) {
+      const label = `${split ? 'brand-first' : 'existing-header'} ${source ? 'source' : 'dist'} ${mode} ${dir}`;
+      const query = new URLSearchParams({mode, dir}); if (source) query.set('source', '1'); if (split) query.set('split', '1');
       let win = await load(1024, query + '&reset=1'); let doc = win.document;
       let sidebar = doc.getElementById('sidebar'); let toggle = doc.getElementById('toggle');
       const rect = el => el.getBoundingClientRect();
@@ -38,12 +38,31 @@
       const main = () => doc.querySelector('main');
       const mask = () => win.getComputedStyle(toggle.querySelector('i')).maskImage;
       check(doc.documentElement.dataset.mode === mode, label + ': requested color mode applied');
-      const stableBrand = rect(brand()); const outline = mask(); const expandedWidth = rect(main()).width;
+      const stableBrand = rect(brand()); const stableNavbar = split ? rect(doc.getElementById('navbar')) : null; const outline = mask(); const expandedWidth = rect(main()).width;
       check(near(rect(header()).width, win.innerWidth) && near(rect(header()).top, 0), label + ': header spans viewport');
       check(near(rect(sidebar).top, rect(header()).bottom) && near(rect(sidebar).bottom, win.innerHeight), label + ': desktop sidebar fits below dynamic header');
       check(near(rect(main()).top, rect(header()).bottom) && near(rect(main()).bottom, win.innerHeight), label + ': main fits remaining viewport');
       check(win.getComputedStyle(toggle).cursor === 'pointer' && win.getComputedStyle(toggle.querySelector('i')).cursor === 'pointer', label + ': actionable tooltip uses pointer');
+      if (split) {
+        const brandBox = rect(brand()); const navBox = rect(doc.getElementById('navbar'));
+        check(near(brandBox.width, rect(sidebar).width), label + ': brand column matches sidebar width');
+        check(dir === 'rtl' ? near(brandBox.right, win.innerWidth) && near(navBox.right, brandBox.left) : near(brandBox.left, 0) && near(navBox.left, brandBox.right), label + ': brand owns the logical first column, toggle stays in navbar');
+        check(parseFloat(win.getComputedStyle(header()).borderBottomWidth) > 0, label + ': full-width header divider remains outside navigation');
+        const shell = doc.querySelector('.wb-dashboard-shell');
+        shell.style.setProperty('--wb-sidebar-w', '300px'); await settle();
+        check(near(rect(brand()).width, 300) && near(rect(sidebar).width, 300), label + ': one shell width token aligns brand and sidebar');
+        shell.style.removeProperty('--wb-sidebar-w'); await settle();
+        const subrow = doc.getElementById('subrow');
+        subrow.hidden = true; await settle();
+        check(near(rect(brand()).y + rect(brand()).height / 2, rect(toggle).y + rect(toggle).height / 2), label + ': single-row navbar control is vertically centered with the brand');
+        subrow.hidden = false; await settle();
+      }
       toggle.click(); await settle();
+      if (split) {
+        const navBox = rect(doc.getElementById('navbar'));
+        check(near(navBox.x, stableNavbar.x) && near(navBox.y, stableNavbar.y) && near(navBox.width, stableNavbar.width) && near(rect(brand()).width, stableBrand.width), label + ': entire top bar geometry survives collapse');
+        check(parseFloat(win.getComputedStyle(header()).borderBottomWidth) > 0 && doc.querySelector('.wb-sidebar-footer').getClientRects().length === 0, label + ': divider remains while menu footer hides');
+      }
       check(near(rect(brand()).x, stableBrand.x) && near(rect(brand()).y, stableBrand.y) && rect(brand()).width > 0, label + ': brand stays visible in the same position');
       check(mask() === outline && !toggle.querySelector('[data-wb-sidebar-icon]') && toggle.querySelectorAll('i').length === 1, label + ': one static outline icon');
       check(near(rect(main()).width, win.innerWidth) && rect(main()).width > expandedWidth && sidebar.inert, label + ': hidden sidebar releases all space');
@@ -76,11 +95,13 @@
       toggle.click(); sidebar.querySelector('a').focus(); win.WBSidebar.close(sidebar);
       check(doc.activeElement === toggle, label + ': desktop collapse returns focus');
       win.localStorage.removeItem('wb-sidebar:tests.dashboard-header');
+      if (!split) {
       win = await load(1024, query + '&legacy=1'); doc = win.document; sidebar = doc.getElementById('sidebar');
       check(near(rect(doc.querySelector('header')).width, win.innerWidth - rect(sidebar).width) && near(rect(sidebar).top, 0), label + ': legacy shell geometry unchanged');
       await resize(390); doc.getElementById('toggle').click(); await settle();
       check(near(rect(sidebar).top, 0) && near(rect(doc.querySelector('[data-wb-sidebar-backdrop]')).top, 0), label + ': legacy mobile overlay still covers viewport');
       win.WBSidebar.close(sidebar); win.localStorage.removeItem('wb-sidebar:tests.dashboard-header');
+      }
       document.getElementById('result').textContent = `Checking: ${count} checks completed`;
     }
   } catch (error) { check(false, String(error)); }

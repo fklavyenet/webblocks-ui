@@ -18,6 +18,18 @@
     try {
       await styles;
       if (query.has('reset')) localStorage.removeItem('wb-sidebar:tests.dashboard-header');
+      if (query.has('split')) {
+        const header = document.querySelector('header');
+        const brand = document.getElementById('brand');
+        const navbar = document.createElement('div');
+        navbar.className = 'wb-navbar wb-navbar-stacked wb-dashboard-header-navbar';
+        navbar.id = 'navbar';
+        brand.classList.add('wb-dashboard-header-brand');
+        header.className = 'wb-dashboard-header wb-dashboard-header--split';
+        header.prepend(brand);
+        Array.from(header.childNodes).filter(node => node !== brand).forEach(node => navbar.append(node));
+        header.append(navbar);
+      }
       if (query.has('legacy')) {
         document.querySelector('.wb-dashboard-shell').classList.remove('wb-dashboard-shell--header');
         document.querySelector('.wb-dashboard-body').prepend(document.querySelector('header'));
