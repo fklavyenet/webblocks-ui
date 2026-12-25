@@ -134,6 +134,12 @@ See [live examples](docs/selection-cards.html) and the
 
 The [live alert and button reference](docs/feedback-controls.html) shows the opt-in soft alerts and 24 appearance/tone combinations. Historical flat classes remain supported. Run `bash packages/webblocks/build.sh` and open [the source/dist browser regressions](packages/webblocks/tests/feedback-controls.html) through a local static server in an existing browser. See the package integration guide for optional anatomy, accessibility and compatibility. Consumer pins remain explicit; existing classes keep their original v2 rendering.
 
+The brand-first persistent header adds an explicit `wb-dashboard-header--split`
+composition in v2.50.1. The brand stays in its own sidebar-width column, followed
+by the navbar and static outline toggle. Collapsing navigation preserves the
+entire top bar and bottom divider while content expands below. Existing v2.50.0
+headers remain compatible. See the [integration anatomy](packages/webblocks/INTEGRATION.md#brand-first-persistent-header-v2501).
+
 The optional persistent dashboard header keeps one product mark, visible product
 name and static outline sidebar control above both navigation and content. Use
 `wb-dashboard-shell--header` and a direct `wb-navbar wb-dashboard-header` with

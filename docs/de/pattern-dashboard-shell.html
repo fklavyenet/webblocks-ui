@@ -78,6 +78,41 @@
               <div class="wb-page-actions"><a href="pattern-admin-standards.html" class="wb-btn wb-btn-outline wb-btn-sm">Admin-Standard</a><a href="pattern-settings-shell.html" class="wb-btn wb-btn-secondary wb-btn-sm">Settings Shell öffnen</a></div>
             </div>
 
+          <section class="wb-card"><div class="wb-card-body wb-stack wb-stack-3"><h2>Marke zuerst, Navigation darunter</h2><p>Verwenden Sie wb-dashboard-header--split für eine feste Markenspalte mit anschließender Navbar. Logo und Produktname bleiben an ihrer bisherigen Position am Anfang; die unveränderte Umrissschaltfläche zum Ein- und Ausblenden steht als erstes Bedienelement in der Navbar. Beim Ausblenden der Sidebar verschwinden nur Navigation und Fußbereich unter der durchgehenden Trennlinie. Die gesamte Kopfleiste bleibt an ihrem Platz. Auf schmalen Bildschirmen stehen Marke und Navbar untereinander; die mobile Navigation beginnt unter beiden. Für eine gemeinsame benutzerdefinierte Spaltenbreite setzen Sie --wb-sidebar-w an der Shell. Binden Sie v2.50.1 oder neuer fest ein; bestehende Köpfe aus v2.50.0 bleiben unverändert.</p><pre><code>&lt;div class=&quot;wb-dashboard-shell wb-dashboard-shell--header&quot;&gt;
+  &lt;header class=&quot;wb-dashboard-header wb-dashboard-header--split&quot;&gt;
+    &lt;a class=&quot;wb-navbar-brand wb-dashboard-header-brand&quot; href=&quot;/panel&quot; aria-label=&quot;Northstar Studio&quot;&gt;
+      &lt;!-- Project-owned inline SVG mark, then the visible product name. --&gt;
+      &lt;span class=&quot;wb-truncate&quot;&gt;Northstar Studio&lt;/span&gt;
+    &lt;/a&gt;
+    &lt;div class=&quot;wb-navbar wb-navbar-stacked wb-dashboard-header-navbar&quot;&gt;
+      &lt;div class=&quot;wb-navbar-row&quot;&gt;
+        &lt;div class=&quot;wb-navbar-start&quot;&gt;
+          &lt;button class=&quot;wb-navbar-toggle&quot; type=&quot;button&quot;
+                  data-wb-toggle=&quot;sidebar&quot; data-wb-target=&quot;#app-sidebar&quot;
+                  data-wb-sidebar-desktop-toggle aria-controls=&quot;app-sidebar&quot;
+                  aria-expanded=&quot;false&quot; aria-label=&quot;Show sidebar&quot;
+                  data-wb-sidebar-label-expanded=&quot;Hide sidebar&quot;
+                  data-wb-sidebar-label-collapsed=&quot;Show sidebar&quot;
+                  data-wb-tooltip=&quot;Show sidebar&quot;&gt;
+            &lt;i class=&quot;wb-icon wb-icon-panel-left wb-icon-lg&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+          &lt;/button&gt;
+          &lt;!-- Existing breadcrumb / page context. --&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;wb-navbar-end&quot;&gt;&lt;!-- Localized account/theme controls. --&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;!-- Optional site sub-navigation stays inside this navbar. --&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;wb-sidebar-backdrop&quot; data-wb-sidebar-backdrop&gt;&lt;/div&gt;
+  &lt;aside class=&quot;wb-sidebar&quot; id=&quot;app-sidebar&quot;
+         data-wb-sidebar-desktop=&quot;collapsible&quot;
+         data-wb-sidebar-storage=&quot;northstar.panel.sidebar&quot;&gt;
+    &lt;nav class=&quot;wb-sidebar-nav&quot; aria-label=&quot;Navigation&quot;&gt;&lt;!-- Links. --&gt;&lt;/nav&gt;
+    &lt;div class=&quot;wb-sidebar-footer&quot;&gt;&lt;!-- Product version. --&gt;&lt;/div&gt;
+  &lt;/aside&gt;
+  &lt;div class=&quot;wb-dashboard-body&quot;&gt;&lt;main class=&quot;wb-dashboard-main&quot;&gt;…&lt;/main&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div></section>
+
           <section class="wb-card"><div class="wb-card-body wb-stack wb-stack-3"><h2>Dauerhaft sichtbarer Produktkopf</h2><p>Damit der Produktname auch bei ausgeblendeter Navigation sichtbar bleibt, aktivieren Sie wb-dashboard-shell--header. Platzieren Sie eine wb-navbar wb-dashboard-header als direktes Kind der Shell vor Sidebar und Inhaltsbereich. Logo, Produktname und die unveränderte Umrissschaltfläche panel-left gehören in diesen Kopf; lassen Sie data-wb-sidebar-icon weg. Auf Mobilgeräten beginnen Navigation und Hintergrundüberlagerung unter dem tatsächlichen Kopf. Bestehende Shells bleiben unverändert.</p><pre><code>&lt;div class=&quot;wb-dashboard-shell wb-dashboard-shell--header&quot;&gt;
   &lt;header class=&quot;wb-navbar wb-navbar-stacked wb-dashboard-header&quot;&gt;
     &lt;div class=&quot;wb-navbar-row&quot;&gt;

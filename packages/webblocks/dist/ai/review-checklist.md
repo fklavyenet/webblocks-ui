@@ -17,6 +17,9 @@ Use this checklist after downstream UI changes that use WebBlocks UI.
 
 ## Persistent dashboard header
 
+- [ ] New brand-first headers explicitly use `wb-dashboard-header--split`, one direct brand column and one navbar column. The brand matches the shell sidebar width; the toggle follows the brand inside the navbar. The entire top bar and bottom divider retain their geometry when only navigation/footer below are hidden.
+- [ ] Older v2.50.0 header markup retains its computed geometry. Source/dist checks include the new split anatomy, custom sidebar width, RTL, 320px wrapping and extra navbar rows without host measurement.
+
 - [ ] The optional header shell has one direct header, one product brand and an external restoring toggle. Existing shells stay unchanged.
 - [ ] Brand position survives desktop collapse/reload. Mobile drawer/backdrop start below the actual header, including stacked/wrapped headers and RTL, without host height measurement.
 - [ ] The panel icon is static and unfilled, its button uses a pointer cursor, and localized action names, keyboard activation and focus return stay shared-runtime-owned.

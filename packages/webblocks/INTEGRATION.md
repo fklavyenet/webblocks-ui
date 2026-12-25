@@ -2745,6 +2745,75 @@ run the dependency-free layout regression fixture against the built stylesheet.
 The fixture reports individual checks and a terminal pass/fail summary; it does
 not launch a browser.
 
+## Brand-first persistent header (v2.50.1+)
+
+For new product panels, prefer `wb-dashboard-header wb-dashboard-header--split`
+as the direct header in `wb-dashboard-shell wb-dashboard-shell--header`.
+Its first direct child is `a.wb-navbar-brand.wb-dashboard-header-brand`, with the
+project-owned inline SVG and visible product name. Its second is
+`div.wb-navbar.wb-navbar-stacked.wb-dashboard-header-navbar`, containing the
+existing `wb-navbar-row`, `wb-navbar-start` and `wb-navbar-end` anatomy.
+Place the external sidebar toggle first in the navbar, after the brand column;
+never place it before the product mark or inside the collapsible navigation.
+
+The brand column uses the shell's `--wb-sidebar-w` (260px by default). Set a
+custom width token on the shell so the brand and sidebar inherit the same value.
+The entire header, brand width, navbar position and full-width bottom divider
+remain unchanged when desktop navigation collapses. Only navigation and its
+footer below that divider disappear, releasing their space to the main content.
+Do not duplicate the brand inside the sidebar or add a host controller.
+
+At 640px and below, the brand occupies a separate full-width row above the
+navbar. Navbar actions wrap as needed without hiding the product name or
+overlapping the toggle. Extra navbar rows remain inside the navbar column.
+The mobile drawer and backdrop start below the actual combined header height;
+the existing 768px mobile sidebar breakpoint, independent desktop preference,
+focus, Escape and backdrop lifecycle remain owned by `WBSidebar`.
+
+Keep one static `wb-icon-panel-left wb-icon-lg` without `data-wb-sidebar-icon`.
+The toggle retains a pointer cursor, localized show/hide names and tooltip state.
+The earlier v2.50.0 single-row/stacked header anatomy below remains supported
+with the same rendering; this modifier does not reinterpret existing markup.
+Pin v2.50.1 or later before adopting the split anatomy. Published v2.50.0 assets
+are unchanged. Never patch a vendored runtime or copy the shared CSS to a host.
+
+```html
+<div class="wb-dashboard-shell wb-dashboard-shell--header">
+  <header class="wb-dashboard-header wb-dashboard-header--split">
+    <a class="wb-navbar-brand wb-dashboard-header-brand" href="/panel" aria-label="Northstar Studio">
+      <!-- Project-owned inline SVG mark, then the visible product name. -->
+      <span class="wb-truncate">Northstar Studio</span>
+    </a>
+    <div class="wb-navbar wb-navbar-stacked wb-dashboard-header-navbar">
+      <div class="wb-navbar-row">
+        <div class="wb-navbar-start">
+          <button class="wb-navbar-toggle" type="button"
+                  data-wb-toggle="sidebar" data-wb-target="#app-sidebar"
+                  data-wb-sidebar-desktop-toggle aria-controls="app-sidebar"
+                  aria-expanded="false" aria-label="Show sidebar"
+                  data-wb-sidebar-label-expanded="Hide sidebar"
+                  data-wb-sidebar-label-collapsed="Show sidebar"
+                  data-wb-tooltip="Show sidebar">
+            <i class="wb-icon wb-icon-panel-left wb-icon-lg" aria-hidden="true"></i>
+          </button>
+          <!-- Existing breadcrumb / page context. -->
+        </div>
+        <div class="wb-navbar-end"><!-- Localized account/theme controls. --></div>
+      </div>
+      <!-- Optional site sub-navigation stays inside this navbar. -->
+    </div>
+  </header>
+  <div class="wb-sidebar-backdrop" data-wb-sidebar-backdrop></div>
+  <aside class="wb-sidebar" id="app-sidebar"
+         data-wb-sidebar-desktop="collapsible"
+         data-wb-sidebar-storage="northstar.panel.sidebar">
+    <nav class="wb-sidebar-nav" aria-label="Navigation"><!-- Links. --></nav>
+    <div class="wb-sidebar-footer"><!-- Product version. --></div>
+  </aside>
+  <div class="wb-dashboard-body"><main class="wb-dashboard-main">…</main></div>
+</div>
+```
+
 ## Persistent dashboard header (v2.50.0+)
 
 Opt in with `wb-dashboard-shell wb-dashboard-shell--header`. Render a single

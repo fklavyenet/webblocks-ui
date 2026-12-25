@@ -248,3 +248,45 @@ non-native cards remain supported for compatibility.
 ```
 
 Do not mix new button modifiers with old flat variants. Icon, title and close are optional; omit the elements. See the package integration contract for complete semantics and compatibility.
+
+## Brand-first persistent dashboard header (v2.50.1+)
+
+The fixed brand comes before the navbar, and the toggle stays inside the navbar.
+Earlier header markup remains supported. Localize the control names in hosts.
+
+```html
+<div class="wb-dashboard-shell wb-dashboard-shell--header">
+  <header class="wb-dashboard-header wb-dashboard-header--split">
+    <a class="wb-navbar-brand wb-dashboard-header-brand" href="/panel" aria-label="Northstar Studio">
+      <!-- Project-owned inline SVG mark, then the visible product name. -->
+      <span class="wb-truncate">Northstar Studio</span>
+    </a>
+    <div class="wb-navbar wb-navbar-stacked wb-dashboard-header-navbar">
+      <div class="wb-navbar-row">
+        <div class="wb-navbar-start">
+          <button class="wb-navbar-toggle" type="button"
+                  data-wb-toggle="sidebar" data-wb-target="#app-sidebar"
+                  data-wb-sidebar-desktop-toggle aria-controls="app-sidebar"
+                  aria-expanded="false" aria-label="Show sidebar"
+                  data-wb-sidebar-label-expanded="Hide sidebar"
+                  data-wb-sidebar-label-collapsed="Show sidebar"
+                  data-wb-tooltip="Show sidebar">
+            <i class="wb-icon wb-icon-panel-left wb-icon-lg" aria-hidden="true"></i>
+          </button>
+          <!-- Existing breadcrumb / page context. -->
+        </div>
+        <div class="wb-navbar-end"><!-- Localized account/theme controls. --></div>
+      </div>
+      <!-- Optional site sub-navigation stays inside this navbar. -->
+    </div>
+  </header>
+  <div class="wb-sidebar-backdrop" data-wb-sidebar-backdrop></div>
+  <aside class="wb-sidebar" id="app-sidebar"
+         data-wb-sidebar-desktop="collapsible"
+         data-wb-sidebar-storage="northstar.panel.sidebar">
+    <nav class="wb-sidebar-nav" aria-label="Navigation"><!-- Links. --></nav>
+    <div class="wb-sidebar-footer"><!-- Product version. --></div>
+  </aside>
+  <div class="wb-dashboard-body"><main class="wb-dashboard-main">…</main></div>
+</div>
+```
