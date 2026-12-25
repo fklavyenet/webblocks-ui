@@ -78,6 +78,38 @@
               <div class="wb-page-actions"><a href="pattern-admin-standards.html" class="wb-btn wb-btn-outline wb-btn-sm">Yönetim standardı</a><a href="pattern-settings-shell.html" class="wb-btn wb-btn-secondary wb-btn-sm">Settings shell'i aç</a></div>
             </div>
 
+          <section class="wb-card"><div class="wb-card-body wb-stack wb-stack-3"><h2>Her zaman görünen ürün başlığı</h2><p>Gezinme gizlendiğinde ürün adının görünür kalması için wb-dashboard-shell--header sınıfını ekleyin. Tek bir wb-navbar wb-dashboard-header öğesini shell’in doğrudan çocuğu olarak sidebar ve içerik alanından önce yerleştirin. Logo, ürün adı ve değişmeyen, dolgusuz panel-left düğmesi bu başlıkta olmalı; data-wb-sidebar-icon eklemeyin. Mobil gezinme ve arka plan örtüsü, başlığın gerçek yüksekliğinin altında başlar. Mevcut shell düzenleri değişmez.</p><pre><code>&lt;div class=&quot;wb-dashboard-shell wb-dashboard-shell--header&quot;&gt;
+  &lt;header class=&quot;wb-navbar wb-navbar-stacked wb-dashboard-header&quot;&gt;
+    &lt;div class=&quot;wb-navbar-row&quot;&gt;
+      &lt;div class=&quot;wb-navbar-start&quot;&gt;
+        &lt;button class=&quot;wb-navbar-toggle&quot; type=&quot;button&quot;
+                data-wb-toggle=&quot;sidebar&quot; data-wb-target=&quot;#app-sidebar&quot;
+                data-wb-sidebar-desktop-toggle aria-controls=&quot;app-sidebar&quot;
+                aria-expanded=&quot;false&quot; aria-label=&quot;Kenar çubuğunu göster&quot;
+                data-wb-sidebar-label-expanded=&quot;Kenar çubuğunu gizle&quot;
+                data-wb-sidebar-label-collapsed=&quot;Kenar çubuğunu göster&quot;
+                data-wb-tooltip=&quot;Kenar çubuğunu göster&quot;&gt;
+          &lt;i class=&quot;wb-icon wb-icon-panel-left wb-icon-lg&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+        &lt;/button&gt;
+        &lt;a class=&quot;wb-navbar-brand&quot; href=&quot;/panel&quot; aria-label=&quot;Northstar Studio&quot;&gt;
+          &lt;!-- Ürüne ait satır içi SVG işareti ve ardından görünür ad. --&gt;
+          &lt;span class=&quot;wb-truncate&quot;&gt;Northstar Studio&lt;/span&gt;
+        &lt;/a&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;wb-navbar-end&quot;&gt;&lt;!-- Yerelleştirilmiş hesap/tema düğmeleri --&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;wb-sidebar-backdrop&quot; data-wb-sidebar-backdrop&gt;&lt;/div&gt;
+  &lt;aside class=&quot;wb-sidebar&quot; id=&quot;app-sidebar&quot;
+         data-wb-sidebar-desktop=&quot;collapsible&quot;
+         data-wb-sidebar-storage=&quot;northstar.panel.sidebar&quot;&gt;
+    &lt;nav class=&quot;wb-sidebar-nav&quot; aria-label=&quot;Gezinme&quot;&gt;&lt;!-- Bağlantılar --&gt;&lt;/nav&gt;
+    &lt;div class=&quot;wb-sidebar-footer&quot;&gt;&lt;!-- Ürün sürümü --&gt;&lt;/div&gt;
+  &lt;/aside&gt;
+  &lt;div class=&quot;wb-dashboard-body&quot;&gt;&lt;main class=&quot;wb-dashboard-main&quot;&gt;…&lt;/main&gt;&lt;/div&gt;
+&lt;/div&gt;
+</code></pre></div></section>
+
           <div class="wb-stat-row">
             <dl class="wb-stat"><dt class="wb-stat-label">Aktif çalışma alanları</dt><dd><strong class="wb-stat-value">124</strong><span class="wb-stat-delta wb-stat-delta-up">bu hafta +8</span></dd></dl>
             <dl class="wb-stat"><dt class="wb-stat-label">Bekleyen davetler</dt><dd><strong class="wb-stat-value">19</strong><span class="wb-stat-delta wb-stat-delta-down">3'ü onay bekliyor</span></dd></dl>

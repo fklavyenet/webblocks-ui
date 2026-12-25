@@ -2745,6 +2745,70 @@ run the dependency-free layout regression fixture against the built stylesheet.
 The fixture reports individual checks and a terminal pass/fail summary; it does
 not launch a browser.
 
+## Persistent dashboard header (v2.50.0+)
+
+Opt in with `wb-dashboard-shell wb-dashboard-shell--header`. Render a single
+`header.wb-navbar.wb-dashboard-header` as a direct shell child, before the
+backdrop, sidebar and `wb-dashboard-body`. Put the product's inline SVG and
+visible product name in `a.wb-navbar-brand` in that header, beside the external
+sidebar toggle. A direct SVG uses the shared 3rem logo slot; retain the product
+mark's approved aspect ratio and artwork viewBox. Do not duplicate the brand inside the sidebar. Keep the main
+content in `wb-dashboard-body > main.wb-dashboard-main`.
+
+The header spans the viewport and stays in place when the sidebar is hidden;
+only navigation and content below it change width. On mobile, the drawer and
+backdrop begin below the header, including stacked/wrapped headers. A stacked
+header may use `wb-navbar-row`, `wb-navbar-start` and `wb-navbar-end`. Keep their sizing; do not
+add competing flex-basis helpers such as `wb-flex-1` to `wb-navbar-start`. Below
+641 px its identity and actions wrap onto separate rows. Retain accessible
+controls and a visible product name; use `wb-truncate` on long text only.
+
+Use a static `i.wb-icon.wb-icon-panel-left.wb-icon-lg[aria-hidden="true"]`
+without `data-wb-sidebar-icon`. The icon remains an outline in both states;
+localized Show/Hide labels and `aria-expanded` still follow the shared sidebar
+controller. Sidebar buttons in this header use the pointer cursor even with
+a tooltip. The existing filled-pane indicator remains optional for other
+layouts. Existing unmodified shells and mobile overlays retain their behavior.
+This is a CSS-only composition; do not copy it or measure header heights in
+host JavaScript. Pin v2.50.0 or later before adopting this API.
+
+```html
+<div class="wb-dashboard-shell wb-dashboard-shell--header">
+  <header class="wb-navbar wb-navbar-stacked wb-dashboard-header">
+    <div class="wb-navbar-row">
+      <div class="wb-navbar-start">
+        <button class="wb-navbar-toggle" type="button"
+                data-wb-toggle="sidebar" data-wb-target="#app-sidebar"
+                data-wb-sidebar-desktop-toggle aria-controls="app-sidebar"
+                aria-expanded="false" aria-label="Show sidebar"
+                data-wb-sidebar-label-expanded="Hide sidebar"
+                data-wb-sidebar-label-collapsed="Show sidebar"
+                data-wb-tooltip="Show sidebar">
+          <i class="wb-icon wb-icon-panel-left wb-icon-lg" aria-hidden="true"></i>
+        </button>
+        <a class="wb-navbar-brand" href="/panel" aria-label="Northstar Studio">
+          <!-- Project-owned inline SVG mark, followed by a visible name. -->
+          <span class="wb-truncate">Northstar Studio</span>
+        </a>
+      </div>
+      <div class="wb-navbar-end"><!-- Localized account/theme controls --></div>
+    </div>
+  </header>
+  <div class="wb-sidebar-backdrop" data-wb-sidebar-backdrop></div>
+  <aside class="wb-sidebar" id="app-sidebar"
+         data-wb-sidebar-desktop="collapsible"
+         data-wb-sidebar-storage="northstar.panel.sidebar">
+    <nav class="wb-sidebar-nav" aria-label="Navigation"><!-- Links --></nav>
+    <div class="wb-sidebar-footer"><!-- Product version --></div>
+  </aside>
+  <div class="wb-dashboard-body"><main class="wb-dashboard-main">…</main></div>
+</div>
+```
+
+Run `tests/dashboard-header.html` through a local server in an existing browser
+session. It checks source/dist layouts and preserves the legacy sidebar suite
+in `tests/sidebar.html`; neither fixture launches a browser.
+
 ### Navbar
 
 ```html

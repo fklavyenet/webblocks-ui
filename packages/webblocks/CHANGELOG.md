@@ -6,6 +6,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.50.0] — 2026-12-25
+
+### Added
+- Add an opt-in persistent dashboard header with one visible product identity outside the sidebar. Collapsing navigation expands content without hiding or moving the brand.
+- Keep mobile navigation and its backdrop below the actual header, including wrapped/stacked headers and RTL, without height measurement or a new controller.
+- Support a static outline sidebar button and pointer cursor in the new header; preserve optional filled indicators and all existing shell layouts.
+- Document the composition and add source/dist responsive and legacy regression coverage.
+
 ## [2.49.0] — 2026-12-18
 
 ### Added

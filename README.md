@@ -133,3 +133,11 @@ See [live examples](docs/selection-cards.html) and the
 ## Alert and button families (v2.49.0)
 
 The [live alert and button reference](docs/feedback-controls.html) shows the opt-in soft alerts and 24 appearance/tone combinations. Historical flat classes remain supported. Run `bash packages/webblocks/build.sh` and open [the source/dist browser regressions](packages/webblocks/tests/feedback-controls.html) through a local static server in an existing browser. See the package integration guide for optional anatomy, accessibility and compatibility. Consumer pins remain explicit; existing classes keep their original v2 rendering.
+
+The optional persistent dashboard header keeps one product mark, visible product
+name and static outline sidebar control above both navigation and content. Use
+`wb-dashboard-shell--header` and a direct `wb-navbar wb-dashboard-header` with
+the existing sidebar controller. Mobile overlays begin below the actual header;
+legacy shells keep their layout. See [the dashboard example](docs/pattern-dashboard-shell.html)
+and run [the source/dist regression fixture](packages/webblocks/tests/dashboard-header.html)
+in an existing browser. Pin v2.50.0 or later before adopting this layout.

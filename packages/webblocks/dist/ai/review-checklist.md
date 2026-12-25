@@ -15,6 +15,13 @@ Use this checklist after downstream UI changes that use WebBlocks UI.
 - [ ] UI owns viewport-specific visibility, ARIA, inert state, focus return and an optional product-scoped browser preference. No host controller or mutable desktop/mobile shared preference exists.
 - [ ] Desktop has no backdrop/scroll lock; mobile Escape, backdrop, close button and grouped links close the drawer. Reload, 768/769 px transitions, blocked storage, keyboard focus, light/dark and LTR/RTL are checked with source and dist.
 
+## Persistent dashboard header
+
+- [ ] The optional header shell has one direct header, one product brand and an external restoring toggle. Existing shells stay unchanged.
+- [ ] Brand position survives desktop collapse/reload. Mobile drawer/backdrop start below the actual header, including stacked/wrapped headers and RTL, without host height measurement.
+- [ ] The panel icon is static and unfilled, its button uses a pointer cursor, and localized action names, keyboard activation and focus return stay shared-runtime-owned.
+- [ ] Source/dist checks cover 320 px, 768/769 px, long identity text, multirow headers, internal scrolling, light/dark and LTR/RTL.
+
 ## Surfaces
 
 - [ ] Generic framed content uses `wb-card`.

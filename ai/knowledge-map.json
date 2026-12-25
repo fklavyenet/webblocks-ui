@@ -96,7 +96,7 @@
       },
       {
         "path": "docs/pattern-dashboard-shell.html",
-        "description": "Dashboard shell pattern reference."
+        "description": "Dashboard shell and opt-in persistent product header, static outline sidebar control, dynamic mobile overlay bounds and legacy compatibility."
       },
       {
         "path": "docs/pattern-auth-shell.html",
