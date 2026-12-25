@@ -33,6 +33,97 @@
   height: 100%;        /* fill shell height */
 }
 
+/* ── Opt-in persistent header ────────────────────────────────
+   Direct children: header, backdrop, sidebar, dashboard body.
+   The second grid row is also the mobile overlay containing block, so a
+   wrapped/stacked header needs no fixed height or JavaScript measurement. */
+
+.wb-dashboard-shell--header {
+  display: grid;
+  position: relative;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.wb-dashboard-shell--header > .wb-dashboard-header {
+  grid-area: 1 / 1 / 2 / -1;
+  min-width: 0;
+  z-index: calc(var(--wb-z-sidebar, 200) + 1);
+}
+
+.wb-dashboard-shell--header > .wb-sidebar {
+  grid-area: 2 / 1 / 3 / 2;
+  min-height: 0;
+  border-right: 0;
+  border-inline-end: 1px solid var(--wb-border);
+}
+
+.wb-dashboard-shell--header > .wb-dashboard-body {
+  grid-area: 2 / 2 / 3 / 3;
+  height: auto;
+  min-height: 0;
+}
+
+.wb-dashboard-header .wb-navbar-brand {
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.wb-dashboard-header .wb-navbar-brand > svg {
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+}
+
+/* A tooltip describes an actionable button; it is not a help cursor. */
+.wb-dashboard-header .wb-navbar-toggle[data-wb-toggle="sidebar"] {
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.wb-dashboard-header.wb-navbar-stacked > .wb-navbar-row:first-child {
+  height: auto;
+  min-height: var(--wb-navbar-h, 56px);
+  padding-block: var(--wb-s2);
+}
+
+@media (max-width: 768px) {
+  .wb-dashboard-shell--header > .wb-sidebar {
+    position: absolute;
+    grid-area: 2 / 1 / 3 / -1;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+    height: auto;
+  }
+
+  .wb-dashboard-shell--header:dir(rtl) > .wb-sidebar:not(.is-open) {
+    transform: translateX(100%);
+  }
+
+  .wb-dashboard-shell--header > .wb-sidebar-backdrop {
+    position: absolute;
+    grid-area: 2 / 1 / 3 / -1;
+    inset: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .wb-dashboard-header > .wb-navbar-row {
+    flex-wrap: wrap;
+    padding-inline: var(--wb-s4);
+    padding-block: var(--wb-s2);
+  }
+
+  .wb-dashboard-header > .wb-navbar-row > .wb-navbar-start {
+    flex-basis: 100%;
+  }
+
+  .wb-dashboard-header > .wb-navbar-row > .wb-navbar-end {
+    margin-inline-start: auto;
+  }
+}
+
 /* ── Main content area ────────────────────────────────────── */
 
 .wb-dashboard-main {

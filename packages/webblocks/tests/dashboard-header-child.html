@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Persistent header fixture</title><script src="dashboard-header-child.js"></script></head><body>
+<div class="wb-dashboard-shell wb-dashboard-shell--header">
+  <header class="wb-navbar wb-navbar-stacked wb-dashboard-header">
+    <div class="wb-navbar-row">
+      <div class="wb-navbar-start">
+        <button id="toggle" class="wb-navbar-toggle" type="button" data-wb-sidebar-desktop-toggle data-wb-toggle="sidebar" data-wb-target="#sidebar" aria-controls="sidebar" aria-expanded="false" aria-label="Show sidebar" data-wb-sidebar-label-expanded="Hide sidebar" data-wb-sidebar-label-collapsed="Show sidebar" data-wb-tooltip="Show sidebar"><i class="wb-icon wb-icon-panel-left wb-icon-lg" aria-hidden="true"></i></button>
+        <a id="brand" class="wb-navbar-brand" href="#home" aria-label="Northstar Studio"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M4 28V4h6v9h12V4h6v24h-6v-9H10v9z"/></svg><span class="wb-truncate">Northstar Studio</span></a>
+        <nav class="wb-navbar-identity wb-visible-desktop" aria-label="Breadcrumb">Dashboard</nav>
+      </div>
+      <div class="wb-navbar-end"><button class="wb-btn wb-btn-ghost wb-btn-icon" type="button" aria-label="Notifications"><i class="wb-icon wb-icon-bell" aria-hidden="true"></i></button><button class="wb-btn wb-btn-ghost wb-btn-icon" type="button" aria-label="Theme"><i class="wb-icon wb-icon-sun-moon" aria-hidden="true"></i></button><button class="wb-btn wb-btn-ghost" type="button">EN</button><button class="wb-btn wb-btn-ghost" type="button">Account</button></div>
+    </div>
+    <nav id="subrow" class="wb-navbar-row wb-py-2" aria-label="Workspace">Workspace overview</nav>
+  </header>
+  <div class="wb-sidebar-backdrop" data-wb-sidebar-backdrop></div>
+  <aside class="wb-sidebar" id="sidebar" data-wb-sidebar-desktop="collapsible" data-wb-sidebar-storage="tests.dashboard-header"><nav class="wb-sidebar-nav" aria-label="Navigation"><a class="wb-sidebar-link" href="#dashboard">Dashboard</a><details class="wb-nav-group" open><summary class="wb-nav-group-toggle">Sites</summary><div class="wb-nav-group-items"><a class="wb-nav-group-item" href="#sites">All sites</a></div></details></nav><div class="wb-sidebar-footer">Product version</div></aside>
+  <div class="wb-dashboard-body"><main class="wb-dashboard-main"><h1>Dashboard</h1><label for="draft">Unsaved draft</label><input id="draft" class="wb-input" value="Keep this draft"><div id="long-content"></div></main></div>
+</div></body></html>
