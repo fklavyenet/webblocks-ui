@@ -1,6 +1,6 @@
 # WebBlocks UI AI Contract
 
-Version: v2.51.0
+Version: v2.52.0
 
 This is the canonical downstream AI usage contract for WebBlocks UI. Downstream projects should reference the copy shipped with the pinned WebBlocks UI release.
 
@@ -641,3 +641,30 @@ Do not copy the outline, selected-check or responsive-grid styles into products.
 - Editable native field boundaries use `--wb-control-border`, derived from theme text and surface, separately from decorative `--wb-border`. Check at least 3:1 against adjacent surfaces after custom brand/theme overrides. Focus uses the readable accent text color; native/forced-colors semantics remain intact.
 - Supply `data-wb-slider-label="Show slide {index} of {count}"` in the page language for generated dots; omitted templates retain the English fallback. Authored dots keep their labels.
 - Run the source/dist `packages/webblocks/tests/accessibility.html` fixture and relevant existing regressions. These targeted checks do not certify complete WCAG conformance.
+
+
+## Visible selection controls (v2.52.0+)
+
+Opt in with `wb-radio-card wb-radio-card--control`. Keep one direct native
+`input[type="radio|checkbox"]` immediately before `.wb-radio-card-body`.
+The real control stays visible at the logical start; checked border/fill and
+keyboard focus update immediately from native state without JavaScript. Keep
+fieldset/legend grouping, names, values, checked and disabled attributes native.
+Do not add a second decorative radio, checkbox or selection controller.
+
+Simple text choices may retain the outer native label. For rich content or
+independent image controls, use a `div.wb-radio-card` root, a matching input ID,
+and a direct `label.wb-radio-card-label[for]` inside the card body before the
+content. Give the input a content-based `aria-labelledby`. Put only the native
+label's accessible text in that label; keep headings, lists, images and buttons
+outside it. Add `wb-radio-card-interactive` to independent zoom/retry controls.
+UI owns hit-area positioning and input visibility. Clicking media controls must
+not select an answer. Disabled choices stay disabled while independent media
+buttons remain usable; the host decides which buttons are permitted.
+
+Use a normal radio for single choice and true/false, and a checkbox for multiple
+choice. Selection means the current browser choice, not a saved answer. Hosts
+keep saved-state feedback and persistence separate. Existing filled and outline
+cards retain their hidden controls and historical appearance. Pin v2.52.0 or
+later before adopting this modifier; never override the hidden-input rules in a
+consumer stylesheet.

@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.52.0] — 2026-12-27
+
+### Added
+- Add the opt-in `wb-radio-card--control` variant with visible native radio/checkbox controls, immediate checked/focus feedback and unchanged compact card spacing.
+- Support rich blocks with a separate native card label and independent zoom/retry controls, including read-only previews. Keep keyboard, form payloads, RTL and forced-color behavior native.
+- Document the shared markup and add source/dist regressions without changing existing filled or outline cards or adding JavaScript.
+
 ## [2.51.0] — 2026-12-27
 
 ### Fixed

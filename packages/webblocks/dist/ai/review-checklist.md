@@ -226,3 +226,10 @@ Use this checklist after downstream UI changes that use WebBlocks UI.
 - [ ] Tooltips preserve descriptions, stay hoverable and dismiss before their parent without moving focus; icon-only controls retain authored names.
 - [ ] Field boundaries reach 3:1 against adjacent surfaces in supported themes/states, with native forced-color behavior.
 - [ ] Generated slider-dot labels use the host locale. Source/dist accessibility fixtures and relevant existing regressions pass.
+
+## Visible choice cards
+
+- [ ] The opt-in control variant shows the real radio/checkbox with immediate checked/focus styling; legacy cards remain hidden-control variants.
+- [ ] Rich content uses a separate native label and independent media controls; zoom/retry does not toggle the choice, including disabled previews.
+- [ ] Native keyboard, payload, disabled/fieldset-disabled, long text, image-only content, light/dark, RTL, narrow and forced-color behavior is preserved.
+- [ ] Selection and persisted-answer feedback remain distinct; no host CSS or second state controller overrides the component.

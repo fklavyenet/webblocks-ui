@@ -6,4 +6,15 @@
 <label class="wb-radio-card wb-radio-card--outline"><input type="radio" name="mode" value="custom"><span class="wb-radio-card-body"><span class="wb-radio-card-title">Site-specific mail address</span><i class="wb-icon wb-icon-check wb-radio-card-indicator" aria-hidden="true"></i><span class="wb-radio-card-value wb-mono">mail.site.example</span><span class="wb-text-sm wb-text-muted">DNS and TLS preparation is required before activation.</span><span>Not yet active</span></span></label>
 </div></div></fieldset></div><div class="wb-card-footer"><span class="wb-text-sm wb-text-muted">Example only · selections are not saved</span><span>Review and save actions belong here in the product.</span></div></section>
 <p>Click either option or focus the group and use the native arrow keys. The Currently in use label remains on the saved active choice. Hosts own persistence, review and validation.</p>
-<p><a href="../packages/webblocks/INTEGRATION.md#administration-selection-cards">Integration contract</a> · <a href="../packages/webblocks/tests/radio-card.html">Source/dist regressions</a></p></main></body></html>
+<p><a href="../packages/webblocks/INTEGRATION.md#administration-selection-cards">Integration contract</a> · <a href="../packages/webblocks/tests/radio-card.html">Source/dist regressions</a></p>
+<section class="wb-card"><div class="wb-card-header"><h2 class="wb-card-title">Visible radio and checkbox controls</h2></div><div class="wb-card-body wb-stack wb-stack-4"><p>Add <code>wb-radio-card--control</code> to keep the real control visible. Selection changes immediately; saving belongs to the host.</p>
+<fieldset class="wb-fieldset"><legend>Choose one answer</legend><div class="wb-fieldset-body"><div class="wb-radio-group wb-radio-group--stack">
+<label class="wb-radio-card wb-radio-card--control"><input type="radio" name="answer" value="morning" checked><span class="wb-radio-card-body">In the morning</span></label>
+<label class="wb-radio-card wb-radio-card--control"><input type="radio" name="answer" value="afternoon"><span class="wb-radio-card-body">In the afternoon</span></label>
+</div></div></fieldset>
+<fieldset class="wb-fieldset"><legend>Choose all matching answers</legend><div class="wb-fieldset-body"><div class="wb-radio-group wb-radio-group--stack">
+<label class="wb-radio-card wb-radio-card--control"><input type="checkbox" name="shapes" value="square"><span class="wb-radio-card-body">Square</span></label>
+<label class="wb-radio-card wb-radio-card--control"><input type="checkbox" name="shapes" value="triangle" checked><span class="wb-radio-card-body">Triangle</span></label>
+</div></div></fieldset>
+<p><a href="../packages/webblocks/tests/visible-choice.html">Visible-control source/dist checks</a></p></div></section>
+</main></body></html>

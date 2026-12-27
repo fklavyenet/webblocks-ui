@@ -147,3 +147,11 @@ the existing sidebar controller. Mobile overlays begin below the actual header;
 legacy shells keep their layout. See [the dashboard example](docs/pattern-dashboard-shell.html)
 and run [the source/dist regression fixture](packages/webblocks/tests/dashboard-header.html)
 in an existing browser. Pin v2.50.0 or later before adopting this layout.
+
+## Visible radio and checkbox cards
+
+Use `wb-radio-card--control` for compact selection cards with a visible native
+radio or checkbox and immediate checked/focus styling. Rich content keeps its
+native label separate from independent image controls. Existing hidden-control
+cards remain compatible. See the [package integration contract](packages/webblocks/INTEGRATION.md#visible-selection-controls-v2520) and the
+[source/dist regression fixture](packages/webblocks/tests/visible-choice.html).

@@ -657,3 +657,11 @@ and `wb-radio-card-value` for neutral administration selections. Add
 `wb-radio-group--grid` for responsive equal-sized choices. See the
 [selection-card contract](packages/webblocks/INTEGRATION.md#administration-selection-cards)
 and [live examples](docs/selection-cards.html). Legacy filled cards remain supported.
+
+## Visible radio and checkbox cards
+
+Use `wb-radio-card--control` for compact selection cards with a visible native
+radio or checkbox and immediate checked/focus styling. Rich content keeps its
+native label separate from independent image controls. Existing hidden-control
+cards remain compatible. See the [package integration contract](packages/webblocks/INTEGRATION.md#visible-selection-controls-v2520) and the
+[source/dist regression fixture](packages/webblocks/tests/visible-choice.html).

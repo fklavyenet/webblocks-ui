@@ -225,3 +225,76 @@
   overflow-wrap: anywhere;
   white-space: normal;
 }
+
+/* Visible native controls opt in; legacy filled/outline cards stay unchanged. */
+.wb-radio-card--control {
+  isolation: isolate;
+}
+
+.wb-radio-card--control > input[type="radio"],
+.wb-radio-card--control > input[type="checkbox"] {
+  inset-inline-start: calc(var(--wb-s4) + 2px);
+  inset-block-start: calc(var(--wb-s3) + 0.25rem);
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  opacity: 1;
+  pointer-events: auto;
+  accent-color: var(--wb-accent-text);
+  cursor: pointer;
+  z-index: 1;
+}
+
+.wb-radio-card--control > .wb-radio-card-body {
+  position: relative;
+  flex: 1;
+  min-inline-size: 0;
+  padding-inline-start: calc(var(--wb-s4) + 1.125rem + var(--wb-s3));
+  border-color: var(--wb-control-border, var(--wb-border));
+}
+
+.wb-radio-card--control > input:checked + .wb-radio-card-body {
+  border-color: var(--wb-accent-text);
+}
+
+.wb-radio-card--control > input:focus-visible + .wb-radio-card-body {
+  outline-color: var(--wb-accent-text);
+}
+
+/* A separate native label permits rich blocks and independent media controls. */
+.wb-radio-card--control > .wb-radio-card-body > .wb-radio-card-label {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.wb-radio-card--control .wb-radio-card-interactive {
+  position: relative;
+}
+
+.wb-radio-card--control > input:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.wb-radio-card--control > input:disabled + .wb-radio-card-body {
+  pointer-events: auto;
+}
+
+.wb-radio-card--control > input:disabled + .wb-radio-card-body > .wb-radio-card-label {
+  cursor: default;
+}
+
+@media (forced-colors: active) {
+  .wb-radio-card--control > input {
+    accent-color: auto;
+  }
+  .wb-radio-card--control > .wb-radio-card-body {
+    border-color: CanvasText;
+  }
+  .wb-radio-card--control > input:checked + .wb-radio-card-body,
+  .wb-radio-card--control > input:focus-visible + .wb-radio-card-body {
+    border-color: Highlight;
+    outline-color: Highlight;
+  }
+}
