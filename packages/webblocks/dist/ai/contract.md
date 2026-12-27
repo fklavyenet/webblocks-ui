@@ -1,6 +1,6 @@
 # WebBlocks UI AI Contract
 
-Version: v2.50.1
+Version: v2.51.0
 
 This is the canonical downstream AI usage contract for WebBlocks UI. Downstream projects should reference the copy shipped with the pinned WebBlocks UI release.
 
@@ -163,7 +163,7 @@ Labelled filter forms use `wb-filter-bar--fields` with one `wb-filter-bar-fields
 
 Inside `wb-filter-bar`, use `wb-field is-filtered` when its selected filter value
 differs from the scoped default. UI gives direct `wb-input`, `wb-select` and
-`wb-filter-select` controls the current accent border and soft fill, preserving
+`wb-filter-select` controls the readable accent border and soft fill, preserving
 text, select arrows, focus and disabled/error states. Hosts own default detection
 and class updates on selection, reset and clearing; nonempty, `0` or `false`
 alone does not determine the state. This CSS-only state adds no status text or
@@ -632,3 +632,12 @@ Do not copy the outline, selected-check or responsive-grid styles into products.
   restyled. See package INTEGRATION and `docs/feedback-controls.html`. Consume
   these APIs only after they exist in the consumer's pinned release; pin
   updates require host authorization; never copy these components locally.
+
+## Accessibility maintenance (v2.51.0)
+
+- Modal/drawer focus includes implicit top-level `contenteditable` surfaces, controlled media and iframes while preserving authored negative tabindex and hidden/inert/disabled exclusions. Keep containment upstream; do not install a second host focus trap.
+- `WBTabs` initializes missing tab roles/relationships and roving focus without emitting an initial change event, preserves authored IDs/labels and isolates nested groups. Hosts still render the initial active tab and should provide complete first-paint semantics. Use `WBTabs.init(container)` after structural changes when immediate setup is needed.
+- Supplemental tooltips preserve existing `aria-describedby`, are hoverable, and close on Escape before their parent overlay. They remain suppressed while the same trigger is focused/hovered after dismissal. Tooltip text never replaces an icon-only control's localized accessible name.
+- Editable native field boundaries use `--wb-control-border`, derived from theme text and surface, separately from decorative `--wb-border`. Check at least 3:1 against adjacent surfaces after custom brand/theme overrides. Focus uses the readable accent text color; native/forced-colors semantics remain intact.
+- Supply `data-wb-slider-label="Show slide {index} of {count}"` in the page language for generated dots; omitted templates retain the English fallback. Authored dots keep their labels.
+- Run the source/dist `packages/webblocks/tests/accessibility.html` fixture and relevant existing regressions. These targeted checks do not certify complete WCAG conformance.

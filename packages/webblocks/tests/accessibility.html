@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Accessibility contracts — WebBlocks UI</title><link rel="stylesheet" href="../dist/webblocks-ui.css"></head>
+<body><main class="wb-container wb-py-6"><h1>Accessibility contracts</h1><p id="summary" role="status">Running source and dist checks.</p><ol id="failures" class="wb-marker-list"></ol><p>Real shared assets, synthetic controls, no browser launcher or dependency. Repeat keyboard and hover actions manually in the frames.</p><div id="frames"></div></main>
+<script>
+var reports = [];
+window.addEventListener('message', function (event) {
+ if (event.origin !== location.origin || !event.data || event.data.type !== 'wb-accessibility-result') return;
+ reports.push(event.data);
+ if (reports.length===1) addFrame('dist');
+ document.getElementById('failures').replaceChildren();
+ reports.flatMap(function (report) { return report.failures; }).forEach(function (name) { var li=document.createElement('li');li.textContent=name;document.getElementById('failures').append(li); });
+ var count=reports.reduce(function (sum,report) { return sum+report.checks; },0), failures=reports.reduce(function (sum,report) { return sum+report.failures.length; },0);
+ document.getElementById('summary').textContent=(reports.length===2 ? (failures?'FAIL':'PASS') : 'Running')+': '+count+' checks; '+failures+' failures; '+reports.length+'/2 bundles.';
+});
+function addFrame(bundle) { var frame=document.createElement('iframe');frame.title=bundle+' accessibility checks';frame.src='accessibility-child.html?bundle='+bundle;frame.style.cssText='width:100%;height:420px;border:0';document.getElementById('frames').append(frame); }
+addFrame('source');
+</script></body></html>

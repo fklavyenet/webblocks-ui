@@ -1,0 +1,9 @@
+<!doctype html><html lang="en" data-mode="light"><head><meta charset="utf-8"><title>Accessibility checks</title><script>
+var bundle = new URLSearchParams(location.search).get('bundle') || 'dist';
+var css=bundle==='source'?['foundation/reset','foundation/tokens','foundation/dark','foundation/presets','foundation/accents','foundation/elements','utilities/helpers','primitives/form','primitives/filter-bar','primitives/overlay','primitives/modal','primitives/drawer','primitives/tooltip','primitives/tabs']:[];
+(css.length?css.map(function(name){return '../src/css/'+name+'.css';}):['../dist/webblocks-ui.css']).forEach(function(path){var sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=path+'?v=2.51.0-2';document.head.append(sheet);});
+var paths=bundle==='source'?['utils/dom','utils/overlay','modal','drawer','tabs','tooltip','slider'].map(function(name){return '../src/js/'+name+'.js';}):['../dist/webblocks-ui.js'];
+paths.forEach(function(path){var script=document.createElement('script');script.src=path+'?v=2.51.0-2';script.async=false;document.head.append(script);});
+</script><script defer src="accessibility.js?v=2.51.0-2"></script></head><body><main class="wb-container wb-py-4"><h1>Accessibility fixture</h1><p id="summary" role="status">Running.</p><div id="sandbox"></div><button id="outside">Outside control</button><button type="button" data-wb-toggle="modal" data-wb-target="#manual-editor">Open editing modal</button></main>
+<div class="wb-modal" id="manual-editor" role="dialog" aria-modal="true" aria-label="Editing example"><div class="wb-modal-dialog"><div class="wb-modal-body"><button type="button" data-wb-dismiss="modal">Close</button><div contenteditable="true" role="textbox" aria-label="Editable text">Edit this synthetic text, then Tab.</div><button type="button">After editor</button></div></div></div>
+</body></html>

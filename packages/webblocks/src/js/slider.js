@@ -67,7 +67,8 @@
       dot.className = 'wb-slider-dot';
       dot.type = 'button';
       dot.setAttribute('data-wb-slider-dot', String(index));
-      dot.setAttribute('aria-label', 'Show slide ' + (index + 1));
+      var label = state.root.getAttribute('data-wb-slider-label') || 'Show slide {index}';
+      dot.setAttribute('aria-label', label.replace(/\{index\}/g, String(index + 1)).replace(/\{count\}/g, String(state.slides.length)));
       state.parts.dots.appendChild(dot);
       state.generatedDots.push(dot);
     });

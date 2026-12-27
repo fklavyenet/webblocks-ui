@@ -51,7 +51,7 @@
 .wb-search-bar-input {
   width: 100%;
   padding: 0.45em 0.85em 0.45em 2.2em;
-  border: 1px solid var(--wb-border);
+  border: 1px solid var(--wb-control-border);
   border-radius: var(--wb-r-md);
   background: var(--wb-surface);
   color: var(--wb-text);
@@ -67,7 +67,7 @@
 }
 
 .wb-search-bar-input:focus {
-  border-color: var(--wb-primary);
+  border-color: var(--wb-accent-text);
   box-shadow: 0 0 0 3px var(--wb-primary-soft);
 }
 
@@ -178,7 +178,7 @@
 
 .wb-filter-select {
   padding: 0.4em 2em 0.4em 0.75em;
-  border: 1px solid var(--wb-border);
+  border: 1px solid var(--wb-control-border);
   border-radius: var(--wb-r-md);
   background: var(--wb-surface);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a6a84' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
@@ -194,7 +194,7 @@
 }
 
 .wb-filter-select:focus {
-  border-color: var(--wb-primary);
+  border-color: var(--wb-accent-text);
   box-shadow: 0 0 0 3px var(--wb-primary-soft);
 }
 
@@ -202,7 +202,7 @@
    Change only the fill color so select arrows and focus rings stay intact.
    Disabled and invalid controls retain their existing presentation. */
 .wb-filter-bar .wb-field.is-filtered > :is(.wb-input, .wb-select, .wb-filter-select):not(:disabled, [aria-invalid="true"], .wb-input-error, .wb-select-error) {
-  border-color: var(--wb-accent);
+  border-color: var(--wb-accent-text);
   background-color: var(--wb-accent-soft);
 }
 
@@ -314,4 +314,9 @@
   .wb-filter-bar-fields > .wb-filter-bar-search {
     flex: 2 1 18rem;
   }
+}
+
+@media (forced-colors: active) {
+  .wb-search-bar-input, .wb-filter-select { border-color: ButtonText; }
+  .wb-search-bar-input:focus, .wb-filter-select:focus { outline: 2px solid Highlight; outline-offset: 2px; }
 }

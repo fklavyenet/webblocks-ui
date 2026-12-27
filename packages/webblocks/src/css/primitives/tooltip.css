@@ -34,7 +34,7 @@
   line-height: 1.4;
   border-radius: var(--wb-r-md);
   box-shadow: var(--wb-shadow-md);
-  pointer-events: none;
+  pointer-events: auto;
   animation: wb-tooltip-in 0.12s ease;
 }
 

@@ -84,6 +84,11 @@
       doc = win.document; sidebar = doc.querySelector('.wb-sidebar'); toggle = doc.getElementById('toggle');
       check(!win.WBSidebar.isOpen(sidebar) && !visible(), label + ': collapsed preference survives navigation/reload');
       check(toggle.getAttribute('aria-label') === 'Show sidebar' && toggle.dataset.wbTooltip === 'Show sidebar', label + ': reload restores collapsed action name');
+      frame.style.width = '390px';
+      await new Promise(resolve => win.requestAnimationFrame(resolve));
+      toggle.click(); await settle();
+      check(win.WBSidebar.isOpen(sidebar), label + ': opening at the new mobile width survives pending resize');
+      win.WBSidebar.close(sidebar); await settle();
       await resize(390);
       check(visible() && sidebar.inert && !win.WBSidebar.isOpen(sidebar) && toggle.getAttribute('aria-expanded') === 'false', label + ': mobile starts closed despite desktop state');
       toggle.click();

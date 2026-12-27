@@ -19,11 +19,17 @@
     'select:not([disabled])',
     'textarea:not([disabled])',
     'details > summary:first-of-type',
+    '[contenteditable]:not([contenteditable="false"])',
+    'audio[controls], video[controls], iframe',
     '[tabindex]:not([tabindex="-1"])'
   ].join(', ');
 
   function isTabbable(element) {
-    if (element.tabIndex < 0 || element.matches(':disabled') ||
+    var implicitEditor = element.isContentEditable && !element.hasAttribute('tabindex') &&
+      !(element.parentElement && element.parentElement.isContentEditable);
+    var implicitMedia = /^(AUDIO|VIDEO)$/.test(element.tagName) && element.controls &&
+      !element.hasAttribute('tabindex');
+    if ((!implicitEditor && !implicitMedia && element.tabIndex < 0) || element.matches(':disabled') ||
         element.closest('[inert], [hidden]')) return false;
 
     // Closed details can still expose descendant boxes in some engines. Only

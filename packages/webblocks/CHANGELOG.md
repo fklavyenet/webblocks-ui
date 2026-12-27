@@ -6,6 +6,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.51.0] — 2026-12-27
+
+### Fixed
+- Include implicit editable surfaces and native focusable media in shared modal/drawer focus handling.
+- Initialize semantic tab relationships and roving focus, preserving authored labels, nested groups and existing activation APIs.
+- Make supplemental tooltips hoverable and dismissible, preserving existing descriptions and parent overlays; name icon-only documentation controls.
+- Preserve a mobile sidebar opened while an earlier breakpoint resize is still debounced.
+- Separate readable form-control boundaries from decorative borders and retain forced-colors behavior.
+
+### Added
+- Add localized slider-dot label templates and dependency-free source/dist accessibility regressions.
+- Document runtime ownership, compatibility and the limits of automated checks.
+
 ## [2.50.0] — 2026-12-25
 
 ### Added

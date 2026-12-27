@@ -25,148 +25,117 @@
 (function () {
   'use strict';
 
-  var timers = new WeakMap ? new WeakMap() : null;
-  var activeTarget = null;
+  var activeTarget = null, pendingTarget = null, showTimer = null, hideTimer = null;
+  var hoveredTarget = null, focusedTarget = null, tooltipHovered = false, suppressedTarget = null;
   var tooltip = document.createElement('div');
-  var tooltipBody = document.createElement('div');
-  var tooltipArrow = document.createElement('div');
-  var instance;
-
+  var body = document.createElement('div');
+  var arrow = document.createElement('div');
   tooltip.className = 'wb-tooltip';
   tooltip.setAttribute('role', 'tooltip');
   tooltip.hidden = true;
+  body.className = 'wb-tooltip-body';
+  arrow.className = 'wb-tooltip-arrow';
+  tooltip.appendChild(body); tooltip.appendChild(arrow);
+  WBDom.overlay.ensureId(tooltip, 'tooltip');
 
-  tooltipBody.className = 'wb-tooltip-body';
-  tooltipArrow.className = 'wb-tooltip-arrow';
-
-  tooltip.appendChild(tooltipBody);
-  tooltip.appendChild(tooltipArrow);
-
-  instance = WBDom.overlay.create({
-    kind: 'tooltip',
-    group: 'tooltip',
-    layer: 'anchored',
-    element: tooltip,
-    panel: tooltip,
-    portal: true,
-    position: 'anchored',
-    placement: 'top-center',
-    offset: 8,
-    viewportPadding: 8,
-    autoFocus: false,
-    returnFocus: false,
-    manageExpanded: false,
-    manageControls: false,
-    outsideClose: false,
-    escapeClose: false,
-    interactive: false,
-    onToggle: function (isOpen) {
-      tooltip.hidden = !isOpen;
+  function cancelShow() { clearTimeout(showTimer); showTimer = null; pendingTarget = null; }
+  function cancelHide() { clearTimeout(hideTimer); hideTimer = null; }
+  function describe(target, add) {
+    var ids = (target.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean).filter(function (id) { return id !== tooltip.id; });
+    if (add) ids.push(tooltip.id);
+    if (ids.length) target.setAttribute('aria-describedby', ids.join(' '));
+    else target.removeAttribute('aria-describedby');
+  }
+  var instance = WBDom.overlay.create({
+    kind: 'tooltip', group: 'tooltip', layer: 'anchored', element: tooltip, panel: tooltip,
+    portal: true, position: 'anchored', placement: 'top-center', offset: 8, viewportPadding: 8,
+    autoFocus: false, returnFocus: false, manageExpanded: false, manageControls: false,
+    outsideClose: false, escapeClose: true, interactive: true,
+    onToggle: function (open) { tooltip.hidden = !open; },
+    onAfterClose: function (_, reason) {
+      var target = activeTarget;
+      cancelHide();
+      if (target) {
+        describe(target, false);
+        if (reason === 'escape') suppressedTarget = target;
+        activeTarget = null;
+        WBDom.emit(target, 'wb:tooltip:hide');
+      }
+      tooltipHovered = false;
     }
   });
-
   WBDom.overlay.ensureLayer('anchored').appendChild(tooltip);
 
-  function getDelay(el) {
-    var d = parseInt(el.getAttribute('data-wb-tooltip-delay'), 10);
-    return isNaN(d) ? 0 : d;
-  }
-
-  function getPlacement(el) {
-    var placement = el.getAttribute('data-wb-tooltip-placement') || 'top';
-    if (placement === 'top' || placement === 'bottom') return placement + '-center';
-    if (placement === 'left' || placement === 'right') return placement + '-center';
-    return placement;
-  }
-
-  function clearTimer(el) {
-    if (!el || !timers) return;
-    clearTimeout(timers.get(el));
-    timers.delete(el);
-  }
-
-  function updateTooltipContent(el) {
-    tooltipBody.textContent = el.getAttribute('data-wb-tooltip') || '';
-    tooltip.classList.toggle('wb-tooltip-wrap', el.hasAttribute('data-wb-tooltip-wrap'));
-  }
-
-  // ── Programmatic show/hide ────────────────────────────────
-
-  function show(el) {
-    if (!el) return;
-    clearTimer(el);
-    activeTarget = el;
-    updateTooltipContent(el);
-    instance.trigger = el;
-    instance.placement = getPlacement(el);
+  function show(target) {
+    if (!target || !target.getAttribute('data-wb-tooltip')) return;
+    cancelShow(); cancelHide();
+    if (activeTarget && activeTarget !== target) hide(activeTarget);
+    activeTarget = target;
+    body.textContent = target.getAttribute('data-wb-tooltip');
+    tooltip.classList.toggle('wb-tooltip-wrap', target.hasAttribute('data-wb-tooltip-wrap'));
+    var placement = target.getAttribute('data-wb-tooltip-placement') || 'top';
+    instance.placement = /^(top|bottom|left|right)$/.test(placement) ? placement + '-center' : placement;
+    instance.trigger = target;
+    describe(target, true);
     WBDom.overlay.open(instance);
-    WBDom.emit(el, 'wb:tooltip:show');
+    WBDom.emit(target, 'wb:tooltip:show');
   }
-
-  function hide(el) {
-    if (el) clearTimer(el);
-    if (el && activeTarget && el !== activeTarget) return;
-    if (!activeTarget) return;
-    var target = activeTarget;
-    activeTarget = null;
-    WBDom.overlay.close(instance, 'tooltip-hide');
-    WBDom.emit(target, 'wb:tooltip:hide');
+  function hide(target) {
+    if (!target || pendingTarget === target) cancelShow();
+    if (target && activeTarget && target !== activeTarget) return;
+    cancelHide();
+    if (activeTarget) WBDom.overlay.close(instance, 'tooltip-hide');
   }
-
-  function hideAll() {
-    hide(activeTarget);
+  function releaseSuppression() {
+    if (suppressedTarget && hoveredTarget !== suppressedTarget && focusedTarget !== suppressedTarget) suppressedTarget = null;
   }
-
-  function scheduleShow(el) {
-    if (!el) return;
-
-    var delay = getDelay(el);
-    clearTimer(el);
-
-    if (delay <= 0) {
-      show(el);
-      return;
-    }
-
-    if (!timers) return;
-    timers.set(el, setTimeout(function () {
-      show(el);
-    }, delay));
+  function scheduleShow(target) {
+    cancelHide();
+    if (!target || target === suppressedTarget) return;
+    cancelShow();
+    var delay = parseInt(target.getAttribute('data-wb-tooltip-delay'), 10) || 0;
+    if (delay <= 0) { show(target); return; }
+    pendingTarget = target;
+    showTimer = setTimeout(function () {
+      if (target.isConnected && target !== suppressedTarget) show(target);
+    }, delay);
   }
-
-  // ── Delayed hover (optional enhancement) ─────────────────
-  // Only activates on elements with data-wb-tooltip-delay set.
-
-  document.addEventListener('mouseover', function (e) {
-    var el = e.target.closest('[data-wb-tooltip]');
-    if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
-    scheduleShow(el);
+  function scheduleHide() {
+    releaseSuppression();
+    if (pendingTarget && hoveredTarget !== pendingTarget && focusedTarget !== pendingTarget) cancelShow();
+    if (!activeTarget || hoveredTarget === activeTarget || focusedTarget === activeTarget || tooltipHovered) return;
+    cancelHide();
+    // Allow crossing the small anchor gap without requiring a precise pointer path.
+    hideTimer = setTimeout(function () { hide(activeTarget); }, 180);
+  }
+  document.addEventListener('mouseover', function (event) {
+    var target = event.target.closest('[data-wb-tooltip]');
+    if (!target || (event.relatedTarget && target.contains(event.relatedTarget))) return;
+    hoveredTarget = target; scheduleShow(target);
+  });
+  document.addEventListener('mouseout', function (event) {
+    var target = event.target.closest('[data-wb-tooltip]');
+    if (!target || (event.relatedTarget && target.contains(event.relatedTarget))) return;
+    if (hoveredTarget === target) hoveredTarget = null;
+    if (event.relatedTarget && tooltip.contains(event.relatedTarget)) tooltipHovered = true;
+    scheduleHide();
+  });
+  tooltip.addEventListener('mouseover', function () { tooltipHovered = true; cancelHide(); });
+  tooltip.addEventListener('mouseout', function (event) {
+    if (event.relatedTarget && tooltip.contains(event.relatedTarget)) return;
+    tooltipHovered = false; scheduleHide();
+  });
+  document.addEventListener('focusin', function (event) {
+    var target = event.target.closest('[data-wb-tooltip]');
+    if (!target) return;
+    focusedTarget = target; scheduleShow(target);
+  });
+  document.addEventListener('focusout', function (event) {
+    var target = event.target.closest('[data-wb-tooltip]');
+    if (!target || (event.relatedTarget && target.contains(event.relatedTarget))) return;
+    if (focusedTarget === target) focusedTarget = null;
+    scheduleHide();
   });
 
-  document.addEventListener('mouseout', function (e) {
-    var el = e.target.closest('[data-wb-tooltip]');
-    if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
-    hide(el);
-  });
-
-  document.addEventListener('focusin', function (e) {
-    var el = e.target.closest('[data-wb-tooltip]');
-    if (!el) return;
-    scheduleShow(el);
-  });
-
-  document.addEventListener('focusout', function (e) {
-    var el = e.target.closest('[data-wb-tooltip]');
-    if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
-    hide(el);
-  });
-
-  // ── Public API ────────────────────────────────────────────
-
-  window.WBTooltip = {
-    show:    show,
-    hide:    hide,
-    hideAll: hideAll
-  };
-
+  window.WBTooltip = { show: show, hide: hide, hideAll: function () { cancelShow(); hide(); } };
 })();

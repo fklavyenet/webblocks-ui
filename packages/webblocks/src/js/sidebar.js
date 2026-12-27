@@ -129,6 +129,8 @@
         } catch (error) { /* In-memory interaction still works. */ }
       }
     } else {
+      // A user action at the new mobile width wins over a pending resize debounce.
+      if (mobile.matches) viewportStates.set(sidebar, true);
       sidebar.classList.toggle('is-open', expanded);
       var backdrop = getBackdrop(sidebar);
       if (backdrop) backdrop.classList.toggle('is-open', expanded);
