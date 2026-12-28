@@ -19,6 +19,7 @@
   /* ── Border ───────────────────────────────────────────── */
   --wb-border: #d6e0ee;
   --wb-control-border: color-mix(in srgb, var(--wb-text) 62%, var(--wb-surface));
+  --wb-control-error-border: color-mix(in srgb, var(--wb-danger) 50%, var(--wb-text));
 
   /* ── Accent (rich token set — driven by data-accent) ─────
      Default = blue; overridden per-accent in accents.css.

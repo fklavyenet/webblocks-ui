@@ -57,6 +57,7 @@ window.addEventListener('load', async function () {
     var inside=parent.querySelector('button');inside.focus();await settle();key(inside,'Escape');await settle();check('first Escape dismisses tooltip, retains parent modal',tip.hidden && parent.classList.contains('is-open'));key(inside,'Escape');await settle();check('second Escape closes parent modal',!parent.classList.contains('is-open'));parent.remove();
     var slider=document.createElement('div');slider.className='wb-slider';slider.setAttribute('data-wb-slider-label','Diapositive {index} sur {count}');slider.innerHTML='<div class="wb-slider-viewport"><div class="wb-slider-track"><article class="wb-slide">One</article><article class="wb-slide">Two</article></div></div><div class="wb-slider-dots"></div>';sandbox.append(slider);WBSlider.init(slider);
     check('generated slide labels use localized host template',slider.querySelector('[data-wb-slider-dot]').getAttribute('aria-label')==='Diapositive 1 sur 2');WBSlider.destroy(slider);slider.remove();
+    var routeNav=document.createElement('nav');routeNav.className='wb-tabs';routeNav.innerHTML='<div class="wb-tabs-nav"><a class="wb-tabs-btn" href="#route" aria-current="page">Route</a></div>';sandbox.append(routeNav);WBTabs.init(routeNav);check('route navigation does not become a tablist',!routeNav.querySelector('[role="tablist"], [role="tab"]'));routeNav.remove();
     var canvas=document.createElement('canvas');canvas.width=canvas.height=1;var context=canvas.getContext('2d',{willReadFrequently:true});
     function rgba(color){context.clearRect(0,0,1,1);context.fillStyle=color;context.fillRect(0,0,1,1);return Array.from(context.getImageData(0,0,1,1).data);}
     function luminance(rgb){var v=rgb.slice(0,3).map(function(x){x/=255;return x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4);});return .2126*v[0]+.7152*v[1]+.0722*v[2];}
@@ -77,6 +78,21 @@ window.addEventListener('load', async function () {
         if(className==='wb-file') control.type='file';if(className==='wb-color') control.type='color';sandbox.append(control);
         var style=getComputedStyle(control);check('field type '+mode+'/'+accent+'/'+className,contrast(style.borderTopColor,style.backgroundColor)>=3);
         control.focus();style=getComputedStyle(control);check('focused field '+mode+'/'+accent+'/'+className,contrast(style.borderTopColor,style.backgroundColor)>=3);
+        control.remove();
+      }
+    }
+    for (var mode of ['light','dark']) for (var preset of ['modern','minimal','corporate','playful','editorial']) {
+      document.documentElement.dataset.mode=mode;document.documentElement.dataset.preset=preset;
+      for (var className of ['wb-input','wb-select','wb-textarea','wb-file','wb-color']) {
+        var control=document.createElement(className==='wb-select'?'select':className==='wb-textarea'?'textarea':'input');control.className=className+' '+className+'-error';control.setAttribute('aria-invalid','true');
+        if(className==='wb-file')control.type='file';if(className==='wb-color')control.type='color';sandbox.append(control);
+        for(var state of ['rest','focus']) {
+          if(state==='focus')control.focus();
+          for(var surface of ['--wb-surface','--wb-surface-2','--wb-surface-3']) {
+            var probe=document.createElement('div');probe.style.background='var('+surface+')';sandbox.append(probe);
+            check('error boundary '+mode+'/'+preset+'/'+className+'/'+state+'/'+surface,contrast(getComputedStyle(control).borderTopColor,getComputedStyle(probe).backgroundColor)>=3);probe.remove();
+          }
+        }
         control.remove();
       }
     }

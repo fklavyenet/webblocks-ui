@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.52.1] — 2026-12-28
+
+### Fixed
+- Keep input, select, textarea, file and color error boundaries readable in light/dark themes and focus states with the dedicated `--wb-control-error-border` token.
+- Preserve ordinary route-link navigation without injecting tablist semantics when no in-page tab/panel pairs exist.
+- Extend source/dist accessibility regressions across error states, presets and adjacent surfaces. Existing APIs and markup remain compatible.
+
 ## [2.52.0] — 2026-12-27
 
 ### Added

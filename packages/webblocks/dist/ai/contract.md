@@ -1,6 +1,6 @@
 # WebBlocks UI AI Contract
 
-Version: v2.52.0
+Version: v2.52.1
 
 This is the canonical downstream AI usage contract for WebBlocks UI. Downstream projects should reference the copy shipped with the pinned WebBlocks UI release.
 
@@ -668,3 +668,5 @@ keep saved-state feedback and persistence separate. Existing filled and outline
 cards retain their hidden controls and historical appearance. Pin v2.52.0 or
 later before adopting this modifier; never override the hidden-input rules in a
 consumer stylesheet.
+
+Error input/select/textarea/file/color boundaries use `--wb-control-error-border`, including focus, to retain readable error state in light and dark themes. Route-link navigation styled with tab classes is not initialized as a tablist unless it contains paired in-page tab controls and panels.

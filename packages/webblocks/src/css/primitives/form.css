@@ -124,12 +124,12 @@ fieldset.wb-fieldset > legend {
 .wb-input-error,
 .wb-select-error,
 .wb-textarea-error {
-  border-color: var(--wb-danger);
+  border-color: var(--wb-control-error-border);
 }
 .wb-input-error:focus,
 .wb-select-error:focus,
 .wb-textarea-error:focus {
-  border-color: var(--wb-danger);
+  border-color: var(--wb-control-error-border);
   box-shadow: 0 0 0 3px var(--wb-danger-soft);
 }
 
@@ -183,11 +183,11 @@ fieldset.wb-fieldset > legend {
 }
 
 .wb-file-error {
-  border-color: var(--wb-danger);
+  border-color: var(--wb-control-error-border);
 }
 
 .wb-file-error:focus {
-  border-color: var(--wb-danger);
+  border-color: var(--wb-control-error-border);
   box-shadow: 0 0 0 3px var(--wb-danger-soft);
 }
 
@@ -230,11 +230,11 @@ fieldset.wb-fieldset > legend {
 }
 
 .wb-color-error {
-  border-color: var(--wb-danger);
+  border-color: var(--wb-control-error-border);
 }
 
 .wb-color-error:focus {
-  border-color: var(--wb-danger);
+  border-color: var(--wb-control-error-border);
   box-shadow: 0 0 0 3px var(--wb-danger-soft);
 }
 

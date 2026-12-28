@@ -224,7 +224,7 @@ Use this checklist after downstream UI changes that use WebBlocks UI.
 - [ ] Modal Tab/Shift+Tab includes implicit editing surfaces, native media controls and frames, preserving exclusions and focus return.
 - [ ] Initial and dynamic tabs expose roles, selected state and labelled/controlled panels; nested groups and disabled controls stay independent.
 - [ ] Tooltips preserve descriptions, stay hoverable and dismiss before their parent without moving focus; icon-only controls retain authored names.
-- [ ] Field boundaries reach 3:1 against adjacent surfaces in supported themes/states, with native forced-color behavior.
+- [ ] Field boundaries, including resting/focused error input/select/textarea/file/color controls, reach 3:1 against adjacent surfaces in supported themes/states, with native forced-color behavior. Route-link navigation without tab/panel pairs retains its authored semantics.
 - [ ] Generated slider-dot labels use the host locale. Source/dist accessibility fixtures and relevant existing regressions pass.
 
 ## Visible choice cards
