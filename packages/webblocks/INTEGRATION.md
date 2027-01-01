@@ -1329,6 +1329,26 @@ Notes:
 - right alignment can use `wb-dropdown-end` on the wrapper or `wb-dropdown-menu-end` on the menu
 - with JS enabled, the active visible dropdown menu node is rendered under the shared runtime’s anchored layer so it does not clip inside cards, shells, or other local containers; native dropdown panels stay in source DOM; legacy panels within a managed native surface use its child layer
 
+#### Dropdown keyboard navigation (v2.52.2+)
+
+To pick up the fix, update the pinned WebBlocks UI assets to `v2.52.2`
+or later. Existing dropdown markup and public APIs require no changes.
+
+On a standard dropdown trigger, Down focuses the first available item and Up
+focuses the last, opening the panel if needed. After a click, either key works
+from the trigger. Up and Down wrap within the panel. Home and End move to the
+first and last items while open. Hidden, inert and disabled items are skipped.
+
+Use `a.wb-dropdown-item[href]` or `button.wb-dropdown-item`, including submit
+buttons inside separate forms. Moving focus leaves the current selection intact.
+Links and buttons retain native activation. Escape returns focus to the trigger.
+Tab and Shift+Tab close a standard menu and continue from its trigger in page
+order. Rich panels with additional controls keep native Tab navigation and
+field keyboard behavior. Flat menus retain their authored roles and tab order.
+
+See the [keyboard checks](tests/dropdown-keyboard.html) for both manual
+popovers and regular panels. Append `?source=1` to test source modules.
+
 #### Dropdown states
 
 Neutral dropdown invokers (`wb-btn-ghost`, `wb-btn-secondary`, the legacy

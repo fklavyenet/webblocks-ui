@@ -114,6 +114,7 @@ Use this checklist after downstream UI changes that use WebBlocks UI.
 
 - [ ] Dropdown invokers retain a visible ARIA-owned open fill after hover ends; menu row hover, selected/check and keyboard focus states remain distinct in light/dark modes. Disabled/semantic variants, submenu arrows, native/legacy overlays and host selection semantics are preserved without duplicate checks or local state/style patches.
 - [ ] Preset/accent dropdowns use the shipped `wb-theme-switcher` palette-icon + chevron trigger.
+- [ ] Standard dropdowns support arrow entry from closed and clicked triggers, wrapping, Home/End, Escape and both Tab directions. Check visible focus without scrolling, selection changes or unintended submissions. Run `tests/dropdown-keyboard.html` with source and dist for form buttons, links, disabled/hidden items and mixed controls.
 - [ ] Custom CSS/JS was added only after shipped composition proved insufficient.
 - [ ] Any custom CSS/JS has a narrow role and does not create a parallel UI layer.
 - [ ] Navigation groups use `data-wb-nav-group` on the container and do not duplicate the shipped toggle behavior.
