@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dropdown keyboard checks - WebBlocks UI</title>
+  <link rel="stylesheet" href="../dist/webblocks-ui.css">
+  <link rel="stylesheet" href="../dist/webblocks-icons.css">
+</head>
+<body>
+<main class="wb-container wb-py-6 wb-stack wb-stack-4" style="min-height: 180vh">
+  <h1>Dropdown keyboard checks</h1>
+  <p id="summary" role="status">Running checks.</p>
+  <p>Click DE, then press Down or Up. Check the focus outline, page position and current language.
+    Try Enter and Space separately. Tab and Shift+Tab should continue to the adjacent buttons.</p>
+  <nav class="wb-navbar" aria-label="Keyboard examples">
+    <button class="wb-btn" type="button" id="before">Before</button>
+    <div class="wb-language-switcher wb-language-switcher--code wb-dropdown wb-dropdown-end">
+      <button class="wb-btn wb-btn-ghost wb-language-switcher-trigger" type="button" id="language"
+              data-wb-toggle="dropdown" data-wb-target="#languages" aria-expanded="false" aria-label="Choose language">
+        <span class="wb-language-switcher-code">DE</span>
+        <i class="wb-icon wb-icon-chevron-down wb-language-switcher-chevron" aria-hidden="true"></i>
+      </button>
+      <div id="languages" class="wb-dropdown-menu" popover="manual">
+        <form><button type="submit" class="wb-dropdown-item" id="en" lang="en"><span class="wb-language-switcher-item-code">EN</span>English</button></form>
+        <form><button type="submit" class="wb-dropdown-item is-active" id="de" lang="de" aria-current="true"><span class="wb-language-switcher-item-code">DE</span>Deutsch</button></form>
+        <form><button type="submit" class="wb-dropdown-item" id="tr" lang="tr"><span class="wb-language-switcher-item-code">TR</span>Türkçe</button></form>
+      </div>
+    </div>
+    <button class="wb-btn" type="button" id="after">After</button>
+    <div class="wb-dropdown">
+      <button type="button" id="actions" class="wb-btn" data-wb-toggle="dropdown" aria-expanded="false">Actions</button>
+      <div class="wb-dropdown-menu" id="links">
+        <a class="wb-dropdown-item" href="#before" id="first">First link</a>
+        <button type="button" class="wb-dropdown-item" disabled>Disabled</button>
+        <a class="wb-dropdown-item" aria-disabled="true" href="#after">Disabled link</a>
+        <button type="button" class="wb-dropdown-item" hidden>Hidden</button>
+        <div inert><button type="button" class="wb-dropdown-item">Inert</button></div>
+        <button type="button" class="wb-dropdown-item" style="visibility: hidden">Invisible</button>
+        <button type="button" class="wb-dropdown-item" id="last">Last button</button>
+      </div>
+    </div>
+    <button class="wb-btn" type="button" id="next">Next</button>
+  </nav>
+  <p id="status"></p>
+  <ol class="wb-marker-list" id="failures"></ol>
+</main>
+<script>
+  var source = new URLSearchParams(location.search).has('source');
+  var paths = source ? ['utils/dom', 'utils/overlay', 'dropdown'].map(function (name) {
+    return '../src/js/' + name + '.js';
+  }) : ['../dist/webblocks-ui.js'];
+  paths.forEach(function (path) {
+    var script = document.createElement('script');
+    script.src = path;
+    script.async = false;
+    document.head.appendChild(script);
+  });
+
+  var submissions = [];
+  function report() {
+    var active = document.activeElement;
+    document.getElementById('status').textContent = (source ? 'Source' : 'Dist') +
+      ' | Focus: ' + (active.id || active.tagName) + ' | Outline: ' +
+      (active.matches(':focus-visible') ? getComputedStyle(active).outlineWidth : 'none') +
+      ' | Scroll: ' + scrollY + ' | Submissions: ' + submissions.length + ' ' + submissions.join(', ');
+  }
+  document.addEventListener('submit', function (event) {
+    event.preventDefault();
+    submissions.push(event.submitter.id);
+    report();
+  });
+  document.addEventListener('focusin', report);
+  window.addEventListener('scroll', report);
+  window.addEventListener('load', function () {
+    var summary = document.getElementById('summary');
+    var failures = document.getElementById('failures');
+    var count = 0;
+    function check(ok, label) {
+      count++;
+      if (ok) return;
+      var failure = document.createElement('li');
+      failure.textContent = label;
+      failures.append(failure);
+    }
+
+    function key(name, shift) {
+      var event = new KeyboardEvent('keydown', { key: name, shiftKey: !!shift, bubbles: true, cancelable: true });
+      document.activeElement.dispatchEvent(event);
+      return event.defaultPrevented;
+    }
+
+    function exercise(triggerId, panelId, ids) {
+      var trigger = document.getElementById(triggerId);
+      var panel = document.getElementById(panelId);
+      var first = ids[0], last = ids[ids.length - 1];
+      function expectKey(name, expected) {
+        var from = document.activeElement.id;
+        check(key(name) && document.activeElement.id === expected && panel.classList.contains('is-open'),
+          panelId + ' ' + from + ' + ' + name + ' focuses ' + expected + ' and prevents scrolling');
+      }
+      function escape() {
+        key('Escape');
+        check(document.activeElement === trigger && trigger.getAttribute('aria-expanded') === 'false' &&
+          !panel.classList.contains('is-open'), panelId + ' Escape closes and restores focus');
+      }
+
+      trigger.focus();
+      check(!key('Home') && !key('End'), panelId + ' closed trigger leaves Home and End alone');
+      trigger.click();
+      check(document.activeElement === trigger && trigger.getAttribute('aria-expanded') === 'true',
+        panelId + ' click leaves focus on the trigger');
+      check(!panel.matches('[role], [tabindex], .wb-dropdown-menu--cascade') &&
+        !panel.querySelector('[role], [tabindex]') && !trigger.hasAttribute('aria-haspopup'),
+        panelId + ' keeps native semantics and tab order');
+      expectKey('ArrowDown', first);
+      ids.slice(1).forEach(function (id) { expectKey('ArrowDown', id); });
+      expectKey('ArrowDown', first);
+      expectKey('ArrowUp', last);
+      expectKey('ArrowUp', ids[ids.length - 2]);
+      expectKey('End', last);
+      expectKey('Home', first);
+      check(!key('Enter') && !key(' ') && !key('ArrowRight') && !key('ArrowLeft'),
+        panelId + ' retains native activation and ignores submenu keys');
+      escape();
+      trigger.click();
+      expectKey('ArrowUp', last);
+      escape();
+      ['Home', 'End'].forEach(function (name) {
+        trigger.click();
+        expectKey(name, name === 'Home' ? first : last);
+        escape();
+      });
+      [false, true].forEach(function (back) {
+        expectKey(back ? 'ArrowUp' : 'ArrowDown', back ? last : first);
+        // The browser performs sequential navigation only for real key presses.
+        check(!key('Tab', back) && document.activeElement === trigger && !panel.classList.contains('is-open'),
+          panelId + (back ? ' Shift+Tab' : ' Tab') + ' closes and leaves the next stop to the browser');
+        trigger.click();
+        check(!key('Tab', back) && !panel.classList.contains('is-open'),
+          panelId + ' Tab from the open trigger also exits');
+      });
+    }
+
+    try {
+      exercise('language', 'languages', ['en', 'de', 'tr']);
+      check(!submissions.length && document.getElementById('de').matches('.is-active[aria-current="true"]') &&
+        document.querySelectorAll('#languages .is-active, #languages [aria-current]').length === 1,
+        'Navigation preserves the current language without submitting a form');
+      exercise('actions', 'links', ['first', 'last']);
+
+      var links = document.getElementById('links');
+      var first = document.getElementById('first'), last = document.getElementById('last');
+      first.setAttribute('aria-disabled', 'true');
+      last.disabled = true;
+      check(key('ArrowDown') && document.activeElement.id === 'actions' && links.classList.contains('is-open'),
+        'An empty set of usable items keeps focus on the trigger');
+      first.removeAttribute('aria-disabled');
+      check(key('ArrowUp') && document.activeElement === first, 'Re-evaluates available items on each key');
+      last.disabled = false;
+      check(key('ArrowDown') && document.activeElement === last, 'Newly enabled items become reachable');
+      key('Escape');
+
+      var fields = document.createElement('div');
+      fields.innerHTML = '<input aria-label="Search"><textarea aria-label="Notes"></textarea>' +
+        '<select aria-label="Sort"><option>Title</option></select><div contenteditable>Text</div>' +
+        '<button type="button">Other control</button>';
+      links.append(fields);
+      WBDropdown.open(links);
+      first.focus();
+      check(!key('Tab') && links.classList.contains('is-open'), 'Tab can reach controls in a mixed panel');
+      Array.from(fields.children).forEach(function (control) {
+        control.focus();
+        ['ArrowDown', 'ArrowUp', 'Home', 'End', 'Tab', ' '].forEach(function (name) {
+          check(!key(name) && document.activeElement === control, control.tagName + ' keeps ' + name);
+        });
+      });
+      fields.remove();
+      WBDropdown.close(links);
+      document.getElementById('before').focus();
+      summary.textContent = (failures.children.length ? 'FAIL' : 'PASS') + ' — ' + count +
+        ' checks, ' + failures.children.length + ' failures.';
+      report();
+    } catch (error) {
+      summary.textContent = 'FAIL — ' + error.message;
+    }
+  });
+</script>
+</body>
+</html>
