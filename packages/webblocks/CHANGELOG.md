@@ -6,6 +6,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.52.2] — 2027-01-01
+
+### Fixed
+- Let Down and Up enter standard dropdowns from the trigger, including after a mouse click. Arrow keys wrap between available links and buttons. Home and End reach the first and last items in an open menu.
+- Keep keyboard focus separate from selection and form submission. Escape restores trigger focus. Tab and Shift+Tab leave action menus in page order, while rich panels retain native control navigation.
+- Cover native popovers, regular panels and language options in separate forms with source and distribution regression tests. Existing markup and APIs remain compatible.
+
 ## [2.52.1] — 2026-12-28
 
 ### Fixed

@@ -1,6 +1,6 @@
 # WebBlocks UI AI Contract
 
-Version: v2.52.1
+Version: v2.52.2
 
 This is the canonical downstream AI usage contract for WebBlocks UI. Downstream projects should reference the copy shipped with the pinned WebBlocks UI release.
 
@@ -341,6 +341,7 @@ for this rollout.
 - Use `wb-user-menu` for authenticated account actions and choose `--full`, `--compact`, or `--avatar`; add `--responsive` when it should collapse on narrow screens.
 - Render `wb-auth-entry` and `wb-user-menu` as mutually exclusive auth states; the host decides which state applies.
 - Reuse the shipped `wb-dropdown` runtime. Do not add project-local language/user dropdown JavaScript when the canonical composition fits.
+- From v2.52.2, Down and Up enter a standard dropdown even after a click. Use native `a.wb-dropdown-item[href]` or `button.wb-dropdown-item`, including submit buttons in separate forms. Focus moves without changing selection or submitting a form. Keep native activation and field keys. No submenu hooks, menu roles or host keyboard handler are required.
 - Neutral dropdown invokers use runtime-owned `aria-expanded="true"` for a persistent accent fill/border, separate from hover and keyboard focus. Menu rows use full-row hover, an inset focus outline and a persistent `is-active` selection fill with a decorative check. Existing `wb-icon-check` content suppresses the automatic mark; submenu arrows remain independent. Hosts still provide selection semantics and own locale availability. Never use `is-active` to mirror an invoker's open state or copy this CSS into a consumer.
 - Hosts own locale URLs and labels, current-language state, guest/authenticated state, login URLs, user identity, authorization, conditional items, CSRF, and POST logout behavior.
 - Language code casing is content-defined; do not generate it with CSS text transformation.
